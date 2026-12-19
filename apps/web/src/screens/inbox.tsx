@@ -106,9 +106,9 @@ export function InboxScreen() {
                 </div>
               </>
             )}
-            <div aria-live="polite" role={status?.tone === "error" ? "alert" : "status"}>
+            <div aria-live="polite">
               {status && (
-                <div className={cx("text-sm", status.tone === "error" ? "text-danger" : "text-ok")}>
+                <div role={status.tone === "error" ? "alert" : undefined} className={cx("text-sm", status.tone === "error" ? "text-danger" : "text-ok")}>
                   <p className="m-0">{status.text}</p>
                   {status.problems && <ul className="m-0 mt-1 pl-5">{status.problems.map((p, i) => <li key={i}>{p}</li>)}</ul>}
                 </div>
@@ -142,7 +142,7 @@ function PersonActions({ thread, brandId }: { thread: Thread; brandId: string })
     <>
       <Button variant="solid" onClick={() => setMsg(t("actions.consultDone", { person: thread.person }))}>{t("actions.consult")}</Button>
       <Button onClick={() => setMsg(t("actions.whatsappDone", { person: thread.person }))}>{t("actions.whatsapp")}</Button>
-      <Button variant="ghost" disabled={saved} className="justify-start px-0" onClick={() => { repo.addIdea(brandId, thread.text.replace(/^“|”$/g, ""), "ai-client-questions"); setSaved(true); setMsg(t("actions.ideaDone")); }}>{t("actions.idea")}</Button>
+      <Button variant="ghost" disabled={saved} className="justify-start !px-0" onClick={() => { repo.addIdea(brandId, thread.text.replace(/^“|”$/g, ""), "ai-client-questions"); setSaved(true); setMsg(t("actions.ideaDone")); }}>{t("actions.idea")}</Button>
       <p aria-live="polite" className="m-0 text-xs text-ok">{msg}</p>
       {saved && <LinkButton href={`/b/${brandId}/ideas`} variant="outline">{t("actions.ideaLink")}</LinkButton>}
     </>

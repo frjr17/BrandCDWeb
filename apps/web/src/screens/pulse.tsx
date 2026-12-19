@@ -41,12 +41,12 @@ export function PulseScreen() {
 
   const IdeaAction = ({ x, big }: { x: TrendItem; big?: boolean }) => inIdeas(x)
     ? <span className={cx("inline-flex min-h-11 items-center text-[13px] font-semibold text-muted", big && "px-1")}>{t("actions.inIdeas")}</span>
-    : <Button variant={big ? "primary" : "ghost"} className={big ? undefined : "self-start px-0 text-[13px] text-ink"} onClick={() => addIdea(x)}>{t("actions.idea")}</Button>;
+    : <Button variant={big ? "primary" : "ghost"} className={big ? undefined : "self-start !px-0 text-[13px] text-ink"} onClick={() => addIdea(x)}>{t("actions.idea")}</Button>;
 
   const cardAction = (x: TrendItem) => x.action === "studio"
-    ? <LinkButton href={`/b/${brand.id}/studio`} variant="ghost" className="self-start px-0 text-[13px] text-ink">{t("actions.studio")}</LinkButton>
+    ? <LinkButton href={`/b/${brand.id}/studio`} variant="ghost" className="self-start !px-0 text-[13px] text-ink">{t("actions.studio")}</LinkButton>
     : x.action === "carousel"
-      ? <LinkButton href={`/b/${brand.id}/carousel`} variant="ghost" className="self-start px-0 text-[13px] text-ink">{t("actions.carousel")}</LinkButton>
+      ? <LinkButton href={`/b/${brand.id}/carousel`} variant="ghost" className="self-start !px-0 text-[13px] text-ink">{t("actions.carousel")}</LinkButton>
       : <IdeaAction x={x} />;
 
   return (
@@ -129,7 +129,7 @@ export function PulseScreen() {
           <Card as="section" aria-labelledby="pulse-src" className="flex flex-col gap-2 text-[13px]">
             <h2 id="pulse-src" className="m-0 text-base">{t("sources.title")}</h2>
             <span className="text-muted">{t("sources.body")}</span>
-            <LinkButton href={`/b/${brand.id}/brand-kit`} variant="ghost" className="self-start px-0 text-ink">{t("sources.edit")}</LinkButton>
+            <LinkButton href={`/b/${brand.id}/brand-kit`} variant="ghost" className="self-start !px-0 text-ink">{t("sources.edit")}</LinkButton>
           </Card>
         </aside>
       </div>
