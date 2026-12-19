@@ -36,7 +36,7 @@ export function PublishScreen() {
     );
   }
 
-  const net = tab && post.networks.includes(tab) ? tab : post.networks[0];
+  const net = tab && post.networks.includes(tab) ? tab : (post.networks[0] ?? "instagram");
   const when = new Date(`${post.scheduledAt}:00Z`);
   const approvedOk = (post.state === "approved" || post.state === "scheduled") && canPublish({ ...post, state: "scheduled" }).ok;
   const gate = approvedOk ? undefined : canPublish({ ...post, state: "scheduled" }).reason === "edited after approval" ? t("reason.edited")

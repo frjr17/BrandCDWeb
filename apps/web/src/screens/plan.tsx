@@ -39,7 +39,7 @@ export function PlanScreen() {
     <>
       <PageHeader kicker={<>{t("kicker", { brand: brand.name })}{brand.id !== "legality" && <Pill className="ml-2 align-middle normal-case tracking-normal">{t("sample")}</Pill>}</>} title={monthTitle}>
         <Button onClick={() => { setDraft(shares); setEditing(!editing); setStatus(""); }} aria-pressed={editing}>{t("editTopics")}</Button>
-        <LinkButton href={`/b/${brand.id}/ideas`} variant="primary">{t("fill")}</LinkButton>
+        <LinkButton href={`/b/${brand.id}/ideas`} variant="primary" className="text-on!">{t("fill")}</LinkButton>
       </PageHeader>
 
       <section aria-label={t("topicsLabel")} className="flex flex-col gap-3">

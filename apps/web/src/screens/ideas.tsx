@@ -82,7 +82,7 @@ export function IdeasScreen() {
           className="inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-full border border-line bg-transparent px-4 text-[13px] text-muted">
           {t("brandLook")} <strong className="text-ink">{look ? brand.name : t("lookOff")}</strong>
         </button>
-        <LinkButton href={`/b/${brand.id}/studio`} variant="primary">{t("newPost")}</LinkButton>
+        <LinkButton href={`/b/${brand.id}/studio`} variant="primary" className="text-on!">{t("newPost")}</LinkButton>
       </PageHeader>
 
       <section aria-label={t("addSection")} className="flex flex-wrap items-center gap-3 rounded-r border border-line bg-s1 p-3.5">
@@ -148,7 +148,7 @@ export function IdeasScreen() {
                       </div>
                     )}
                     <div className="flex flex-wrap gap-2.5">
-                      {reel ? <LinkButton href={`/b/${brand.id}/studio`} variant="primary">{t("upload")}</LinkButton>
+                      {reel ? <LinkButton href={`/b/${brand.id}/studio`} variant="primary" className="text-on!">{t("upload")}</LinkButton>
                         : <LinkButton href={`/b/${brand.id}/calendar`} variant="solid" className="text-bg!">{t("generate")}</LinkButton>}
                       {reel ? <Button onClick={() => setStatus(t("sentShot"))}>{t("sendShot")}</Button>
                         : <Button onClick={() => setStatus(t("tweakStatus"))}>{t("tweak")}</Button>}

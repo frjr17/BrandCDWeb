@@ -32,7 +32,7 @@ export function CalendarScreen() {
   const onHold = posts.filter((p) => p.state === "on_hold");
   if (!brand) return null;
 
-  const at = (p: Post, o: Intl.DateTimeFormatOptions) => f.dateTime(postDate(p), { timeZone: "UTC", ...o });
+  const at = (p: Post, o: { weekday?: "short"; month?: "short"; day?: "numeric"; hour?: "numeric"; minute?: "2-digit" }) => f.dateTime(postDate(p), { timeZone: "UTC", ...o });
   const time = (p: Post) => at(p, { hour: "numeric", minute: "2-digit" });
   const nets = (p: Post) => p.networks.map((n) => SHORT[n]).join(" ");
   const start = utc(cursor);
@@ -54,7 +54,7 @@ export function CalendarScreen() {
     let d = utc(cursor);
     todo.forEach((p) => {
       while (taken.has(isoDay(d))) d = addDays(d, 1);
-      const when = `${isoDay(d)}T${BEST_TIMES[p.networks[0]] ?? "12:00"}`;
+      const when = `${isoDay(d)}T${BEST_TIMES[p.networks[0] ?? "instagram"] ?? "12:00"}`;
       taken.add(isoDay(d));
       repo.patchPost(p.id, { scheduledAt: when });
     });
