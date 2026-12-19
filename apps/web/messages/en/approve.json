@@ -1,0 +1,35 @@
+{
+ "none": "Nothing to approve",
+ "noneBody": "This link has no posts waiting for your approval.",
+ "counter": "{brand} · {n} of {total}",
+ "by": "Client",
+ "approved": {
+  "title": "Thank you",
+  "body": "\"{title}\" is approved. The team will schedule it."
+ },
+ "changes": {
+  "title": "Thank you",
+  "body": "We sent your comments on \"{title}\". The team will make the changes."
+ },
+ "preview": "Reel preview",
+ "play": "Play",
+ "pause": "Pause",
+ "scrub": "Video position",
+ "markerAt": "Comment at {time}",
+ "comments": "Comments",
+ "commentLabel": "Comment at {time}",
+ "commentPlaceholder": "Comment at {time}…",
+ "send": "Send",
+ "net": {
+  "instagram": "Instagram",
+  "tiktok": "TikTok",
+  "linkedin": "LinkedIn",
+  "facebook": "Facebook"
+ },
+ "requestChanges": "Request changes",
+ "approve": "Approve",
+ "confirmApprove": "Approve this post? It will be ready to schedule.",
+ "confirmChanges": "Request changes? The team will see your comments.",
+ "back": "Back",
+ "confirm": "Confirm"
+}

@@ -1,0 +1,57 @@
+{
+ "kicker": "{state} · {kind} · {time}",
+ "kickerEmpty": "{brand} · Publicación",
+ "title": "Revisa cada red y publica",
+ "empty": "No hay publicaciones con fecha para revisar en esta marca.",
+ "scheduleAll": "Programar las {count}",
+ "scheduledBtn": "Programada",
+ "blocked": "No se puede programar: {reason}",
+ "ready": "Aprobación vigente. Lista para programar.",
+ "toCalendar": "Ir al calendario",
+ "scheduledMsg": "Publicación programada en {count} redes.",
+ "reason": {
+  "edited": "se editó después de la aprobación; hay que aprobarla de nuevo.",
+  "notApproved": "falta la aprobación.",
+  "state": "estado actual: {state}. Necesita la aprobación del cliente."
+ },
+ "previews": "Vistas previas",
+ "settings": "Ajustes de la publicación",
+ "networkTabs": "Red",
+ "net": {
+  "instagram": "Instagram Reels",
+  "tiktok": "TikTok",
+  "facebook": "Facebook Reels",
+  "linkedin": "LinkedIn"
+ },
+ "coverFrame": "Fotograma de portada",
+ "more": "más",
+ "notes": {
+  "instagram": "El texto se corta en la línea 2 y el gancho se ve",
+  "facebook": "Se ve bien",
+  "ok": "Se ve bien",
+  "tiktokWarn": "«65 años» queda debajo de los botones. ¿Subirlo?"
+ },
+ "cover": "Fotograma de portada",
+ "frame": "Fotograma {n}",
+ "caption": "Texto",
+ "hashtags": "Hashtags",
+ "firstComment": "Primer comentario",
+ "altText": "Texto alternativo",
+ "editWarn": "Editar una publicación aprobada la devuelve a borrador y habrá que aprobarla de nuevo.",
+ "resetDone": "La publicación volvió a borrador. Envíala de nuevo para aprobación.",
+ "captionHint": "Los cambios se guardan en la publicación.",
+ "rules": "Reglas de marca",
+ "rulesOk": "Cumple las reglas de marca",
+ "rulesFix": "{count} por corregir",
+ "rulesReview": "{count} afirmación que necesita revisión",
+ "claim": "Afirmación que necesita revisión",
+ "log": "Registro de publicación · última publicación",
+ "logState": {
+  "live": "En vivo desde las {time}",
+  "processing": "Procesando…",
+  "failed": "Falló: la conexión venció"
+ },
+ "results": "Ver resultados",
+ "retry": "Reconectar y reintentar",
+ "retried": "{net} reconectada y publicada."
+}

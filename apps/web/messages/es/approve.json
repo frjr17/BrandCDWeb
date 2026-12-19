@@ -1,0 +1,35 @@
+{
+ "none": "No hay nada por aprobar",
+ "noneBody": "Este enlace no tiene publicaciones esperando tu aprobación.",
+ "counter": "{brand} · {n} de {total}",
+ "by": "Cliente",
+ "approved": {
+  "title": "Gracias",
+  "body": "«{title}» quedó aprobada. El equipo la programará."
+ },
+ "changes": {
+  "title": "Gracias",
+  "body": "Enviamos tus comentarios sobre «{title}». El equipo hará los cambios."
+ },
+ "preview": "Vista previa del reel",
+ "play": "Reproducir",
+ "pause": "Pausar",
+ "scrub": "Posición del video",
+ "markerAt": "Comentario en {time}",
+ "comments": "Comentarios",
+ "commentLabel": "Comentario en {time}",
+ "commentPlaceholder": "Comentar en {time}…",
+ "send": "Enviar",
+ "net": {
+  "instagram": "Instagram",
+  "tiktok": "TikTok",
+  "linkedin": "LinkedIn",
+  "facebook": "Facebook"
+ },
+ "requestChanges": "Pedir cambios",
+ "approve": "Aprobar",
+ "confirmApprove": "¿Aprobar esta publicación? Quedará lista para programarse.",
+ "confirmChanges": "¿Pedir cambios? El equipo verá tus comentarios.",
+ "back": "Volver",
+ "confirm": "Confirmar"
+}

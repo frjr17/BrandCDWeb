@@ -1,0 +1,77 @@
+{
+ "kicker": "{brand} · Calendario",
+ "title": "Aprueba y se publica",
+ "viewLabel": "Vista del calendario",
+ "views": {
+  "week": "Semana",
+  "month": "Mes",
+  "list": "Lista"
+ },
+ "autoFill": "Autocompletar mejores horarios",
+ "holdTitle": "{count} publicaciones en pausa",
+ "holdBody": "La conexión de una red venció. Reconecta para reanudarlas.",
+ "holdLink": "Ver estado de la conexión",
+ "waiting": "Esperando tu aprobación",
+ "waitingCount": "{count} esperando",
+ "emptyWaiting": "No hay publicaciones esperando aprobación.",
+ "cover": "Portada del reel",
+ "faceOn": "Con rostro",
+ "bestTime": "mejor horario para esta audiencia",
+ "kind": {
+  "reel": "Reel",
+  "carousel": "Carrusel",
+  "text": "Texto",
+  "story": "Story",
+  "card": "Tarjeta"
+ },
+ "thumb": {
+  "reel": "Reel",
+  "carousel": "Lámina 1",
+  "text": "Imagen",
+  "story": "Story",
+  "card": "Tarjeta"
+ },
+ "net": {
+  "instagram": "Instagram",
+  "tiktok": "TikTok",
+  "linkedin": "LinkedIn",
+  "facebook": "Facebook"
+ },
+ "adapted": "Texto adaptado por red",
+ "approve": "Aprobar y programar",
+ "openEditor": "Abrir en el editor",
+ "request": "Pedir cambios",
+ "review": "Revisar",
+ "approvedMsg": "«{title}» aprobada y programada.",
+ "changesMsg": "Cambios solicitados para «{title}».",
+ "autoNone": "No hay borradores sin fecha para completar.",
+ "autoDone": "{count} borradores programados en sus mejores horarios.",
+ "gap": "+ Hueco: la IA sugiere una publicación",
+ "gapDone": "Idea creada en Ideas",
+ "gapMsg": "Se creó una idea de borrador en Ideas.",
+ "gapIdea": "Idea para el hueco del {date}",
+ "prevWeek": "Semana anterior",
+ "nextWeek": "Semana siguiente",
+ "prevMonth": "Mes anterior",
+ "nextMonth": "Mes siguiente",
+ "legend": {
+  "ok": "Aprobada",
+  "accent": "Requiere aprobación",
+  "muted": "Publicada"
+ },
+ "state": {
+  "draft": "Borrador",
+  "needs_check": "Por revisar",
+  "ready_for_client": "Requiere aprobación",
+  "changes_requested": "Cambios solicitados",
+  "approved": "Aprobada",
+  "scheduled": "Programada",
+  "publishing": "Publicando",
+  "published": "Publicada",
+  "failed": "Falló",
+  "on_hold": "En pausa"
+ },
+ "emptyWeek": "No hay publicaciones en este periodo.",
+ "unscheduled": "Sin fecha",
+ "toPublish": "Ir a la vista previa y publicación"
+}

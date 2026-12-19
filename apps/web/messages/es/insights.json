@@ -1,0 +1,27 @@
+{
+  "kicker": "{brand} · Métricas · {sample}",
+  "title": "Cómo nos fue en los últimos {days} días",
+  "range": { "label": "Rango de fechas", "7": "7 d", "30": "30 d", "90": "90 d" },
+  "export": "Exportar informe", "exported": "Informe descargado como {file}.",
+  "csv": { "section": "Sección", "label": "Etiqueta", "value": "Valor", "detail": "Detalle", "kpi": "Indicador", "weekly": "Alcance por semana", "network": "Por red", "top": "Mejores publicaciones", "range": "Rango" },
+  "kpi": {
+    "label": { "reach": "Alcance", "engagement": "Tasa de interacción", "followers": "Seguidores nuevos", "consults": "Solicitudes de consulta desde redes" },
+    "vsPrev": "{delta} frente a los {days} d anteriores",
+    "note": { "consults": "WhatsApp + clics en el enlace" }
+  },
+  "stats": "Cifras clave",
+  "weekly": { "title": "Alcance por semana", "scope": "Todas las redes", "alt": "Alcance semanal que sube de unos {first} a {last} en {count} semanas. Semana más alta: {peak}.", "peak": "Semana más alta: el reel a cámara «¿Invertir sin vivir aquí?»", "tableCaption": "Alcance por semana, todas las redes", "week": "Semana del", "reach": "Alcance" },
+  "networks": { "title": "Por red", "network": "Red", "reach": "Alcance", "eng": "Inter." },
+  "top": { "title": "Mejores publicaciones", "reach": "{value} de alcance", "saves": "{value} guardados", "replies": "{value} respuestas" },
+  "learned": {
+    "title": "Qué significa esto para el próximo mes",
+    "a": "Los reels a cámara alcanzan unas 3 veces más que las publicaciones sin rostro. Los guardados son más altos en los carruseles prácticos.",
+    "b": "Los comentarios siguen preguntando por costos y tiempos de la Visa de Pensionado.",
+    "ideas": "Convertir en 3 ideas nuevas", "ideasDone": "Se añadieron 3 ideas nuevas a tu bandeja de ideas.", "ideasLink": "Abrir Ideas",
+    "reply": "Responder {count} comentarios abiertos"
+  },
+  "ideas": {
+    "es": ["Qué pesa más en la Visa de Pensionado: costos y tiempos reales", "Reel a cámara: 3 preguntas que nos hacen cada semana sobre costos", "Carrusel: paso a paso para preparar su expediente"],
+    "en": ["What really matters for the Pensionado visa: real costs and timelines", "Face-on reel: the 3 cost questions we get every week", "Carousel: how to prepare your file, step by step"]
+  }
+}

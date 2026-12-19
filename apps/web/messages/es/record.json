@@ -1,0 +1,10 @@
+{
+  "camera": "Cámara frontal", "cameraDenied": "No pudimos abrir la cámara. Revisa el permiso del navegador o usa otro dispositivo.", "cameraWait": "Abriendo la cámara…",
+  "close": "Cerrar", "take": "Toma {n} · {shot}",
+  "shots": { "1": "A cámara", "2": "B-roll oficina", "3": "Documentos", "4": "Skyline" },
+  "shotList": "Lista de tomas",
+  "teleprompter": "TELEPROMPTER · GUION DE LA IA", "script": "¿Cree que necesita tener 65 años para la Visa de Pensionado? Es uno de los mitos más comunes. Hoy le explico tres. Primero: no existe una edad mínima. Lo que se exige es una pensión vitalicia de un monto determinado. Segundo: no necesita vivir en el país para iniciar el trámite. Tercero: cada caso es distinto, por eso conviene revisar su situación antes de decidir. Agende su consulta.",
+  "speed": "Velocidad", "speedLabel": "Velocidad del teleprompter", "reducedMotion": "Movimiento reducido activado: desplace el guion con el dedo.",
+  "record": "Grabar", "stop": "Detener", "timer": "{time} / ~0:40", "uploadNote": "Se sube solo a Studio", "uploadMock": "Por ahora las tomas quedan en este teléfono; la subida a Studio llega después.",
+  "noRecorder": "Este navegador no puede grabar video.", "recording": "Grabando", "clips": "Tomas grabadas ({count})", "noClips": "Aún no hay tomas.", "clipItem": "Toma {n} · {shot} · {time}", "view": "Ver"
+}
