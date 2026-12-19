@@ -241,8 +241,16 @@ Answered 12-19-2026. "As recommended" means the recommendation in the table stan
 
 ## 7. Status
 
-| Phase | Status | Notes |
-|-------|--------|-------|
-| P0 Canvas + plan | Done 12-19-2026 | Logos saved in `public/brand/` |
-| P1 | Blocked on decisions | |
-| P2-P8 | Not started | |
+Last updated 12-19-2026. Details of what was and was not verified: `docs/VALIDATION.md`.
+
+| Phase | Status | What exists | What is left |
+|-------|--------|-------------|--------------|
+| P0 Canvas + plan | Done | Plan, decisions, logos | |
+| P1 Shell + all screens (mock) | **Done, one criterion open** | Monorepo, CI files, tokens with contrast guard, shell, 15 screens in es/en, brand look toggle, PWA, 91 E2E/a11y tests | Automated pixel comparison with the canvas; Spanish versions of seed content |
+| P2 Auth, roles, brand kit | **Partial** | Role matrix, Firestore/Storage rules + 9 emulator tests, signed approver links (expiry, revoke, brand scope), brand-kit extractor (schema-validated, falls back to manual) | Firebase project; sign-in UI; Firestore repo behind `Repo`; invites; wire extractor to the upload; real approver route |
+| P3 Ideas, proposals, plan | **Partial** | UI with mock; `suggestIdeas`, `brandCheck` (deterministic + model pass, blocks "!"), usage budget meter, provider switch (Claude default, OpenAI, Google) | Call the AI layer from the UI via server routes (needs auth first); month-fill generation; eval fixtures |
+| P4 Studio + carousel | **Partial** | Studio and Carousel UI; EDL type and schema; **real worker**: Whisper transcription, silence cut, captions, B-roll, music, 3 aspect ratios (tested end to end) | Upload to storage, job queue, LLM-driven re-cut, UI-to-worker wiring, slide rendering to images |
+| P5 Approval, calendar, publishing | **Partial** | Calendar, Publish, phone approval UI; post state machine; publish gate; mock publish adapters; idempotent scheduler tick | Real approval link flow, reminders, Cloud Scheduler job, live adapters (out of scope by D16) |
+| P6 Inbox + insights | **Partial (UI + mocks)** | Both screens, reply check against brand rules, CSV export | Ingestion, consent/deletion, report PDF |
+| P7 Pulse | **Partial (UI + logic)** | Screen, deterministic scoring with explanation, hidden filters, alert dedupe, Instagram hashtag quota planner | Collectors (mock only by D16), history storage |
+| P8 Desktop | **Scaffold, unbuilt** | Tauri project, `render_edl` command, docs | Rust toolchain, static export, compile, rpm, sidecar |
