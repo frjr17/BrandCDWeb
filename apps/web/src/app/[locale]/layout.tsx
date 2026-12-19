@@ -6,6 +6,7 @@ import type { Metadata, Viewport } from "next";
 import "../globals.css";
 import { routing } from "@/i18n/routing";
 import { PwaRegister } from "@/components/pwa";
+import { AuthProvider } from "@/lib/auth";
 import { RepoProvider, ThemeScope } from "@/lib/providers";
 
 export const metadata: Metadata = { title: { default: "Brand CD", template: "%s · Brand CD" }, description: "AI social media studio for agencies", manifest: "/manifest.webmanifest", icons: { icon: "/brand/app-icon.svg", apple: "/icons/apple-touch-icon.png" } };
@@ -20,7 +21,7 @@ export default async function LocaleLayout({ children, params }: { children: Rea
       <body>
         <NextIntlClientProvider>
           <PwaRegister />
-          <RepoProvider><ThemeScope>{children}</ThemeScope></RepoProvider>
+          <AuthProvider><RepoProvider><ThemeScope>{children}</ThemeScope></RepoProvider></AuthProvider>
         </NextIntlClientProvider>
       </body>
     </html>

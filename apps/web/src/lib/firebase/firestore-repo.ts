@@ -36,7 +36,7 @@ export function createFirestoreRepo(db: Firestore, brandIds: string[] | "all", o
   const first: Promise<void>[] = [];
   if (brandIds === "all") {
     first.push(new Promise<void>((res) => {
-      let seen = new Set<string>();
+      const seen = new Set<string>();
       unsub.push(onSnapshot(collection(db, "brands"), (q) => {
         set({ ...s, brands: q.docs.map((d) => ({ ...d.data(), id: d.id }) as Brand) });
         q.docs.forEach((d) => { if (!seen.has(d.id)) { seen.add(d.id); watchBrand(d.id); } });

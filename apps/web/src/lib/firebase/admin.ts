@@ -4,6 +4,7 @@ import { getAuth } from "firebase-admin/auth";
 import { getFirestore } from "firebase-admin/firestore";
 import { firebaseConfig, firestoreDatabaseId, tenantId } from "./config";
 import type { Role } from "@brandcd/domain";
+import { claimsFor } from "../claims";
 
 /**
  * Server-side Firebase. Credentials: FIREBASE_SERVICE_ACCOUNT (JSON string) if set, otherwise Application Default
@@ -23,12 +24,6 @@ export function adminAuth() {
   return tenantId ? a.tenantManager().authForTenant(tenantId) : a;
 }
 
-export type MemberClaims = { bcd_role: Role; bcd_brands: string[] };
-/** The only place that writes claims. Keep `*` for "all brands"; approvers get exactly one brand. */
-export function claimsFor(role: Role, brandIds: string[] | "all"): MemberClaims {
-  if (role === "approver" && (brandIds === "all" || brandIds.length !== 1)) throw new Error("An approver belongs to exactly one brand");
-  return { bcd_role: role, bcd_brands: brandIds === "all" ? ["*"] : brandIds };
-}
 export async function setMemberClaims(uid: string, role: Role, brandIds: string[] | "all") {
   await adminAuth().setCustomUserClaims(uid, claimsFor(role, brandIds));
 }
