@@ -1,0 +1,40 @@
+rules_version = '2';
+// Roles live in the auth token (custom claims), set server-side when a member is invited (D4/D6):
+//   role: 'owner' | 'editor' | 'approver'     brands: ['legality'] or ['*'] (all brands)
+// Approvers are signed in by a magic link that mints a token with role 'approver' and exactly one brand.
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() { return request.auth != null; }
+    function role() { return request.auth.token.role; }
+    function canSee(brandId) { return signedIn() && (('*' in request.auth.token.brands) || (brandId in request.auth.token.brands)); }
+    function staff(brandId) { return canSee(brandId) && (role() == 'owner' || role() == 'editor'); }
+    function owner() { return signedIn() && role() == 'owner' && ('*' in request.auth.token.brands); }
+
+    match /brands/{brandId} {
+      allow read: if canSee(brandId);                       // approvers read only their own brand doc
+      allow create: if owner();
+      allow update: if staff(brandId) && !('agencyOwner' in request.resource.data.diff(resource.data).affectedKeys());
+      allow delete: if owner();
+
+      // Posts: staff do everything; approvers read posts waiting for them and may only approve/request changes/comment.
+      match /posts/{postId} {
+        allow read: if staff(brandId) || (canSee(brandId) && role() == 'approver' && resource.data.state in ['ready_for_client', 'approved', 'changes_requested', 'scheduled', 'published']);
+        allow create, delete: if staff(brandId);
+        allow update: if staff(brandId) || (
+          canSee(brandId) && role() == 'approver' && resource.data.state == 'ready_for_client'
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['state', 'approvedAt', 'comments'])
+          && request.resource.data.state in ['approved', 'changes_requested']);
+      }
+      // Everything else under a brand is staff only (ideas, plan, threads, insights, trends, kit assets, jobs).
+      match /{collection}/{doc=**} {
+        allow read, write: if staff(brandId);
+      }
+    }
+    match /members/{uid} {
+      allow read: if signedIn() && (request.auth.uid == uid || owner());
+      allow write: if owner();
+    }
+    match /approvalLinks/{id} { allow read, write: if false; }   // server only (Admin SDK bypasses rules)
+    match /{document=**} { allow read, write: if false; }
+  }
+}

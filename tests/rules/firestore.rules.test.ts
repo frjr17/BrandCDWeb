@@ -1,0 +1,75 @@
+import { readFileSync } from "node:fs";
+import { initializeTestEnvironment, assertFails, assertSucceeds, type RulesTestEnvironment } from "@firebase/rules-unit-testing";
+import { doc, getDoc, setDoc, updateDoc, collection, getDocs } from "firebase/firestore";
+import { afterAll, beforeAll, beforeEach, describe, it } from "vitest";
+
+let env: RulesTestEnvironment;
+const claims = (role: string, brands: string[]) => ({ role, brands });
+beforeAll(async () => {
+  env = await initializeTestEnvironment({ projectId: "brand-cd-rules", firestore: { rules: readFileSync("firebase/firestore.rules", "utf8"), host: "127.0.0.1", port: 8080 } });
+});
+afterAll(async () => { await env?.cleanup(); });
+beforeEach(async () => {
+  await env.clearFirestore();
+  await env.withSecurityRulesDisabled(async (ctx) => {
+    const db = ctx.firestore();
+    for (const b of ["legality", "aldia"]) {
+      await setDoc(doc(db, `brands/${b}`), { name: b });
+      await setDoc(doc(db, `brands/${b}/posts/p1`), { state: "ready_for_client", caption: "x" });
+      await setDoc(doc(db, `brands/${b}/posts/p2`), { state: "draft", caption: "y" });
+      await setDoc(doc(db, `brands/${b}/ideas/i1`), { title: "idea" });
+      await setDoc(doc(db, `brands/${b}/threads/t1`), { text: "dm" });
+    }
+  });
+});
+const as = (role: string, brands: string[]) => env.authenticatedContext("u1", claims(role, brands)).firestore();
+
+describe("approver scope (the rule that matters most)", () => {
+  it("reads only its own brand and only posts waiting for it", async () => {
+    const db = as("approver", ["legality"]);
+    await assertSucceeds(getDoc(doc(db, "brands/legality")));
+    await assertFails(getDoc(doc(db, "brands/aldia")));
+    await assertSucceeds(getDoc(doc(db, "brands/legality/posts/p1")));
+    await assertFails(getDoc(doc(db, "brands/legality/posts/p2"))); // draft
+    await assertFails(getDoc(doc(db, "brands/aldia/posts/p1")));
+  });
+  it("cannot read ideas, inbox or any other collection", async () => {
+    const db = as("approver", ["legality"]);
+    await assertFails(getDoc(doc(db, "brands/legality/ideas/i1")));
+    await assertFails(getDocs(collection(db, "brands/legality/threads")));
+  });
+  it("can approve, request changes and comment, nothing else", async () => {
+    const db = as("approver", ["legality"]);
+    await assertSucceeds(updateDoc(doc(db, "brands/legality/posts/p1"), { state: "approved", approvedAt: "2026-12-16T10:00:00Z" }));
+  });
+  it("cannot edit the caption, schedule, or approve another brand", async () => {
+    const db = as("approver", ["legality"]);
+    await assertFails(updateDoc(doc(db, "brands/legality/posts/p1"), { caption: "hacked" }));
+    await assertFails(updateDoc(doc(db, "brands/legality/posts/p1"), { state: "scheduled" }));
+    await assertFails(updateDoc(doc(db, "brands/aldia/posts/p1"), { state: "approved" }));
+    await assertFails(setDoc(doc(db, "brands/legality/posts/new"), { state: "draft" }));
+  });
+});
+describe("staff", () => {
+  it("editor on all brands edits content but cannot create brands", async () => {
+    const db = as("editor", ["*"]);
+    await assertSucceeds(updateDoc(doc(db, "brands/aldia/posts/p2"), { caption: "z" }));
+    await assertSucceeds(getDocs(collection(db, "brands/legality/threads")));
+    await assertFails(setDoc(doc(db, "brands/new"), { name: "n" }));
+  });
+  it("editor limited to one brand is limited", async () => {
+    const db = as("editor", ["legality"]);
+    await assertFails(getDoc(doc(db, "brands/aldia/ideas/i1")));
+  });
+  it("owner of all brands creates brands and manages members", async () => {
+    const db = as("owner", ["*"]);
+    await assertSucceeds(setDoc(doc(db, "brands/new"), { name: "n" }));
+    await assertSucceeds(setDoc(doc(db, "members/u9"), { role: "editor" }));
+  });
+  it("anonymous and signed-out users get nothing", async () => {
+    await assertFails(getDoc(doc(env.unauthenticatedContext().firestore(), "brands/legality")));
+  });
+  it("approval links are server only", async () => {
+    await assertFails(getDoc(doc(as("owner", ["*"]), "approvalLinks/x")));
+  });
+});

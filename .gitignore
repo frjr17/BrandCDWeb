@@ -18,3 +18,6 @@ tsconfig.tsbuildinfo
 *.tsbuildinfo
 apps/web/src/i18n/generated
 next-env.d.ts
+firestore-debug.log
+firebase-debug.log
+ui-debug.log

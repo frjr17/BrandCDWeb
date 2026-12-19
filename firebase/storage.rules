@@ -1,0 +1,15 @@
+rules_version = '2';
+// Media is stored under brands/{brandId}/... Only staff of that brand read and write it; approvers get signed URLs from the server.
+service firebase.storage {
+  match /b/{bucket}/o {
+    function staff(brandId) {
+      return request.auth != null && (request.auth.token.role in ['owner', 'editor'])
+        && ('*' in request.auth.token.brands || brandId in request.auth.token.brands);
+    }
+    match /brands/{brandId}/{allPaths=**} {
+      allow read: if staff(brandId);
+      allow write: if staff(brandId) && request.resource.size < 2 * 1024 * 1024 * 1024;
+    }
+    match /{allPaths=**} { allow read, write: if false; }
+  }
+}
