@@ -31,5 +31,8 @@
  "confirmApprove": "Approve this post? It will be ready to schedule.",
  "confirmChanges": "Request changes? The team will see your comments.",
  "back": "Back",
- "confirm": "Confirm"
+ "confirm": "Confirm",
+ "linkExpired": "This link has expired. Ask your agency for a new one.",
+ "linkInvalid": "This link isn’t valid or was revoked. Ask your agency for a new one.",
+ "linkLoading": "Loading…"
 }

@@ -8,18 +8,18 @@ const mmss = (s: number) => `${Math.floor(s / 60)}:${String(Math.floor(s) % 60).
 type Phase = "review" | "confirmApprove" | "confirmChanges" | "approved" | "changes";
 
 /**
- * TODO(P2): replace this mock token resolution with a signed, expiring approval link
- * scoped to one brand and one post set. In P1 any token resolves to the first
- * `ready_for_client` Legality post. This screen must never render nav or other brands.
+ * Demo mode (auth not required): any token resolves to the first `ready_for_client` Legality post.
+ * Real mode: `ApproveLive` wraps this with a repo fed by the signed approval link (see approve-live.tsx).
+ * This screen must never render nav or other brands.
  */
-export function ApproveScreen() {
+export function ApproveScreen({ brandId = "legality" }: { brandId?: string } = {}) {
   const t = useTranslations("approve");
   const f = useFormatter();
   const repo = useRepo();
   const { dark } = useTheme();
   const { posts, brands } = useData();
   const [{ id, index, total }] = useState(() => {
-    const q = posts.filter((p) => p.brandId === "legality" && p.state === "ready_for_client");
+    const q = posts.filter((p) => p.brandId === brandId && p.state === "ready_for_client");
     return { id: q[0]?.id, index: 1, total: q.length };
   });
   const post = posts.find((p) => p.id === id);

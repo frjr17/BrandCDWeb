@@ -31,5 +31,8 @@
  "confirmApprove": "¿Aprobar esta publicación? Quedará lista para programarse.",
  "confirmChanges": "¿Pedir cambios? El equipo verá tus comentarios.",
  "back": "Volver",
- "confirm": "Confirmar"
+ "confirm": "Confirmar",
+ "linkExpired": "Este enlace venció. Pide uno nuevo a tu agencia.",
+ "linkInvalid": "Este enlace no es válido o fue revocado. Pide uno nuevo a tu agencia.",
+ "linkLoading": "Cargando…"
 }
