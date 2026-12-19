@@ -29,6 +29,6 @@ html { color-scheme: dark; }
 body { margin: 0; background: var(--bd-bg); color: var(--bd-ink); font-family: var(--bd-body); font-size: 14px; line-height: 1.45; }
 .font-display { font-weight: var(--bd-display-w); }
 :where(a, button, input, textarea, select, [tabindex]):focus-visible { outline: 2px solid var(--bd-accent); outline-offset: 2px; }
-a { color: inherit; }
+@layer base { a { color: inherit; } }
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
