@@ -1,5 +1,5 @@
 "use client";
-import { useRef, useState } from "react";
+import { useState } from "react";
 import { useTranslations } from "next-intl";
 import type { Brand, Network } from "@brandcd/domain";
 import { useData, useRepo } from "@/lib/providers";
@@ -13,9 +13,9 @@ export function ConnectionError({ brand, network }: { brand: Brand; network?: Ne
   const t = useTranslations("states");
   const repo = useRepo();
   const { posts } = useData();
-  const net = useRef<Network | undefined>(network ?? brand.expired[0]);
+  const [net] = useState<Network | undefined>(network ?? brand.expired[0]);
   const [resumed, setResumed] = useState<number | null>(null);
-  const current = network ?? net.current ?? brand.expired[0];
+  const current = network ?? net ?? brand.expired[0];
   const held = posts.filter((p) => p.brandId === brand.id && p.state === "on_hold");
   if (!current) return null;
   const name = t(`networks.${current}`);
