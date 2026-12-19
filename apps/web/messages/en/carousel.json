@@ -1,0 +1,92 @@
+{
+ "kicker": "Studio · Carousel · {count} slides · Instagram, LinkedIn",
+ "title": "Mito / Realidad",
+ "send": "Send for approval",
+ "strip": "Slides",
+ "slideN": "Slide {n}",
+ "slideAria": "Slide {n}",
+ "edit": "Edit slide",
+ "myth": "Myth",
+ "fact": "Fact",
+ "template": "Template",
+ "templateValue": "Myth / fact · Legality",
+ "background": "Background",
+ "backgroundValue": "Solid · Verde 200",
+ "ask": "Ask the AI",
+ "shorter": "Shorter",
+ "english": "English version",
+ "spanish": "Spanish version",
+ "addPhoto": "Add a photo slide",
+ "applyAll": "Apply style to all",
+ "photo": "Photo placeholder",
+ "photoLabel": "PHOTO",
+ "photoAdded": "Photo slide added as slide {n}.",
+ "shortened": "Fact shortened.",
+ "englishOn": "Showing the English version of slide {n}.",
+ "englishOff": "Back to the Spanish version of slide {n}.",
+ "applied": "Style applied to all {count} slides.",
+ "claimTag": "Claim that needs review",
+ "claimNeeds": "Needs the Approver’s check before approval",
+ "askApprover": "Ask Approver to check",
+ "requested": "Requested: the Approver will check slide {n}.",
+ "noClaim": "No claims to review on this slide.",
+ "fixes": "Brand rules to fix",
+ "slides": {
+  "1": {
+   "label": "GUÍA RÁPIDA",
+   "factLabel": "CLAVE",
+   "myth": "Visa de Pensionado: 3 mitos",
+   "fact": "Lo que se dice y lo que realmente se evalúa.",
+   "mythEn": "Visa de Pensionado: 3 myths",
+   "factEn": "What people say and what is really assessed."
+  },
+  "2": {
+   "label": "MITO 1",
+   "factLabel": "REALIDAD",
+   "myth": "“Necesito tener 65 años.”",
+   "fact": "No hay una edad mínima. Lo que se evalúa es la pensión vitalicia y su documentación.",
+   "mythEn": "“I need to be 65.”",
+   "factEn": "There is no minimum age. What is assessed is the lifetime pension and its paperwork."
+  },
+  "3": {
+   "label": "MITO 2",
+   "factLabel": "REALIDAD",
+   "myth": "“Debo vivir en Panamá todo el año.”",
+   "fact": "Cada caso tiene sus propias condiciones de permanencia. Conviene revisarlas antes de decidir.",
+   "mythEn": "“I must live in Panama all year.”",
+   "factEn": "Each case has its own residence conditions. Check them before you decide."
+  },
+  "4": {
+   "label": "MITO 3",
+   "factLabel": "REALIDAD",
+   "myth": "“Cualquier pensión sirve.”",
+   "fact": "Se evalúa que la pensión sea vitalicia y que pueda documentarse.",
+   "mythEn": "“Any pension will do.”",
+   "factEn": "The pension must be lifetime and it must be documentable."
+  },
+  "5": {
+   "label": "DOCUMENTOS",
+   "factLabel": "CLAVE",
+   "myth": "Qué documentos preparar",
+   "fact": "Constancia de la pensión, pasaporte y antecedentes penales, con sus trámites de apostilla.",
+   "mythEn": "Which documents to prepare",
+   "factEn": "Pension letter, passport and criminal record, with their apostille steps."
+  },
+  "6": {
+   "label": "PLAZOS",
+   "factLabel": "CLAVE",
+   "myth": "¿Cuánto tarda el trámite?",
+   "fact": "Depende de cada caso y de la autoridad. Conviene planificar con anticipación.",
+   "mythEn": "How long does it take?",
+   "factEn": "It depends on each case and on the authority. Plan ahead."
+  },
+  "7": {
+   "label": "SIGUIENTE PASO",
+   "factLabel": "CLAVE",
+   "myth": "¿Su caso encaja?",
+   "fact": "Agende una consulta y revisamos su documentación con usted.",
+   "mythEn": "Does your case fit?",
+   "factEn": "Book a consultation and we review your documents with you."
+  }
+ }
+}

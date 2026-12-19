@@ -42,7 +42,7 @@ export function CalendarScreen() {
   };
   const label = view === "month"
     ? f.dateTime(start, { month: "long", year: "numeric", timeZone: "UTC" })
-    : f.dateTimeRange(start, addDays(start, 6), { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" });
+    : `${f.dateTime(start, { month: "short", day: "numeric", timeZone: "UTC" })} – ${f.dateTime(addDays(start, 6), { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" })}`;
   const exp = waiting.find((p) => p.id === selected) ?? waiting[0];
 
   const approve = (p: Post) => { repo.setPostState(p.id, "approved"); repo.setPostState(p.id, "scheduled"); setStatus(t("approvedMsg", { title: p.title })); };
@@ -76,11 +76,13 @@ export function CalendarScreen() {
     );
   };
 
+  const on = (day: Date) => posts.filter((p) => p.scheduledAt?.startsWith(isoDay(day))).sort((a, b) => a.scheduledAt!.localeCompare(b.scheduledAt!));
   const days = Array.from({ length: 7 }, (_, i) => addDays(start, i));
+  const weekHasPosts = days.some((d) => on(d).length > 0);
+  const firstGap = weekHasPosts ? isoDay(days.find((d) => on(d).length === 0 && !gaps.includes(isoDay(d))) ?? start) : "";
   const monthFirst = new Date(Date.UTC(start.getUTCFullYear(), start.getUTCMonth(), 1));
   const gridStart = addDays(monthFirst, -((monthFirst.getUTCDay() + 6) % 7));
   const monthDays = Array.from({ length: 42 }, (_, i) => addDays(gridStart, i));
-  const on = (day: Date) => posts.filter((p) => p.scheduledAt?.startsWith(isoDay(day))).sort((a, b) => a.scheduledAt!.localeCompare(b.scheduledAt!));
   const wd = (d: Date) => f.dateTime(d, { weekday: "short", timeZone: "UTC" });
   const listed = [...posts].sort((a, b) => (a.scheduledAt ?? "9").localeCompare(b.scheduledAt ?? "9"));
 
@@ -167,7 +169,7 @@ export function CalendarScreen() {
                   return (
                     <div key={key} className={cx("flex min-h-[500px] flex-col gap-2 p-2", i < 6 && "border-r border-line")}>
                       {list.map(card)}
-                      {list.length === 0 && !gaps.includes(key) && cursor === CALENDAR_WEEK_START && (
+                      {list.length === 0 && !gaps.includes(key) && key === firstGap && (
                         <button type="button" onClick={() => gap(key)} className="min-h-11 cursor-pointer rounded-rs border border-dashed border-line bg-transparent p-2 text-xs text-muted hover:text-ink">{t("gap")}</button>
                       )}
                       {gaps.includes(key) && <span className="rounded-rs border border-dashed border-ok p-2 text-xs text-ok">{t("gapDone")}</span>}
