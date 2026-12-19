@@ -1,0 +1,14 @@
+{
+  "name": "@brandcd/worker",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "main": "src/index.ts",
+  "dependencies": { "@brandcd/domain": "*", "zod": "^4.0.0" },
+  "devDependencies": { "tsx": "^4.0.0", "typescript": "^5.9.0", "vitest": "^5.0.0", "@types/node": "*" },
+  "scripts": {
+    "typecheck": "tsc -p .",
+    "test": "vitest run --passWithNoTests",
+    "render": "tsx src/cli.ts"
+  }
+}
