@@ -152,7 +152,7 @@ export function BrandKitScreen() {
             <span aria-live="polite" className="text-[13px] text-ok">{added ? t("ruleAdded") : ""}</span>
           </Panel>
 
-          <Panel id="kit-templates" title={t("templates")} action={kit.templates.length > 0 ? <Link href={`/b/${brand.id}/carousel/post-carousel`} className="inline-flex min-h-11 items-center text-[13px] text-muted">{t("openEditor")}</Link> : null}>
+          <Panel id="kit-templates" title={t("templates")} action={kit.templates.length > 0 ? <Link href={`/b/${brand.id}/carousel`} className="inline-flex min-h-11 items-center text-[13px] text-muted">{t("openEditor")}</Link> : null}>
             {kit.templates.length === 0 ? <Empty>{t("emptyTemplates")}</Empty> : (
               <ul className="m-0 flex list-none flex-wrap gap-3 p-0 text-xs">
                 {kit.templates.map((tp) => (

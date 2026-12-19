@@ -64,7 +64,7 @@ export function AppShell({ children }: { children: ReactNode }) {
     <div className="flex min-h-screen flex-wrap">
       <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:z-50 focus:bg-accent focus:p-3 focus:text-on">{t("skip")}</a>
       <nav aria-label={t("main")} className="box-border flex flex-[1_1_232px] flex-col gap-5 border-r border-line bg-s1 px-4 py-6 lg:max-w-[260px]">
-        <Link href="/" className="block px-2.5 py-0.5"><img src={`/brand/lockup-on-${dark ? "dark" : "light"}.svg`} alt="Brand CD" className="block h-[30px] w-auto" /></Link>
+        <Link href="/" className="flex min-h-11 items-center px-2.5" aria-label="Brand CD"><img src={`/brand/lockup-on-${dark ? "dark" : "light"}.svg`} alt="" className="block h-[30px] w-auto" /></Link>
         <BrandSwitcher />
         <ul className="m-0 flex list-none flex-col gap-0.5 p-0">
           {NAV.map((k) => {

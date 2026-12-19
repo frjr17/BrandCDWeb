@@ -190,7 +190,7 @@ export function StudioScreen() {
           <Label htmlFor="ask" className="text-[13px]">{t("ai.askLabel")}</Label>
           <Textarea id="ask" rows={3} value={ask} onChange={(e) => setAsk(e.target.value)} className="resize-none" />
           <Button variant="primary" disabled={working} onClick={() => setJob({ status: "working", step: 0 })}>{working ? t("ai.recutting") : t("ai.recut")}</Button>
-          <div aria-live="polite" aria-label={t("progress.label")}>
+          <div aria-live="polite">
             {job.status !== "idle" && (
               <div className="flex flex-col gap-3 rounded-r border border-line bg-bg p-4">
                 <span className="text-[11px] font-bold tracking-[0.08em] text-muted">{t("progress.tag")}</span>

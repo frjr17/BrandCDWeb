@@ -10,7 +10,7 @@ test("brand look toggle re-skins the Ideas screen (canvas Main vs BrandMode)", a
 });
 test("language switch keeps the page", async ({ page }) => {
   await page.goto("/es/b/legality/plan");
-  await page.getByRole("link", { name: "EN" }).click();
+  await page.getByRole("link", { name: "EN", exact: true }).click();
   await expect(page).toHaveURL(/\/en\/b\/legality\/plan/);
 });
 test("adding an idea shows it in the inbox", async ({ page }) => {

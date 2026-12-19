@@ -6,6 +6,7 @@ test("approval link: approver sees only the approval screen and can approve", as
   await expect(page.getByRole("button", { name: "Aprobar" })).toBeVisible();
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
   await page.getByRole("button", { name: "Aprobar" }).click();
+  await page.getByRole("button", { name: "Confirmar" }).click();
   await expect(page.getByText(/gracias/i).first()).toBeVisible();
 });
 test("record page works without a camera (graceful fallback)", async ({ page }) => {
