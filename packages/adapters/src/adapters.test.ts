@@ -24,3 +24,21 @@ describe("mock publish adapter", () => {
     expect((await m.inbox.fetchThreads("legality")).length).toBe(4);
   });
 });
+
+import { runDuePosts } from "./jobs";
+describe("scheduler tick", () => {
+  const mk = (over = {}) => ({ ...scheduled, scheduledAt: "2026-12-22T18:30", ...over });
+  it("publishes once across repeated ticks and never without approval", async () => {
+    const adapters = createMockAdapters().publish;
+    const store = { done: new Map() };
+    const posts = [mk(), { ...mk({ id: "unapproved" }), approvedAt: undefined }];
+    const r1 = await runDuePosts("2026-12-22T18:31", posts, adapters, store);
+    expect(r1.filter((x) => x.post === scheduled.id).every((x) => x.outcome === "published")).toBe(true);
+    expect(r1.filter((x) => x.post === "unapproved").every((x) => x.outcome === "skipped")).toBe(true);
+    const r2 = await runDuePosts("2026-12-22T18:32", posts, adapters, store);
+    expect(r2.filter((x) => x.post === scheduled.id).every((x) => x.outcome === "duplicate")).toBe(true);
+  });
+  it("does nothing before the scheduled time", async () => {
+    expect(await runDuePosts("2026-12-22T18:00", [mk()], createMockAdapters().publish, { done: new Map() })).toEqual([]);
+  });
+});
