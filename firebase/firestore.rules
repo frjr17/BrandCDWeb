@@ -1,14 +1,15 @@
 rules_version = '2';
-// Roles live in the auth token (custom claims), set server-side when a member is invited (D4/D6):
-//   role: 'owner' | 'editor' | 'approver'     brands: ['legality'] or ['*'] (all brands)
+// Roles live in the auth token (custom claims), set server-side when a member is invited (D4/D6).
+// Claims are prefixed (bcd_) because the Firebase project is shared with other apps. Users live in an Identity Platform tenant.
+//   bcd_role: owner / editor / approver     bcd_brands: [legality] or [*] (all brands)
 // Approvers are signed in by a magic link that mints a token with role 'approver' and exactly one brand.
 service cloud.firestore {
   match /databases/{database}/documents {
     function signedIn() { return request.auth != null; }
-    function role() { return request.auth.token.role; }
-    function canSee(brandId) { return signedIn() && (('*' in request.auth.token.brands) || (brandId in request.auth.token.brands)); }
+    function role() { return request.auth.token.bcd_role; }
+    function canSee(brandId) { return signedIn() && (('*' in request.auth.token.bcd_brands) || (brandId in request.auth.token.bcd_brands)); }
     function staff(brandId) { return canSee(brandId) && (role() == 'owner' || role() == 'editor'); }
-    function owner() { return signedIn() && role() == 'owner' && ('*' in request.auth.token.brands); }
+    function owner() { return signedIn() && role() == 'owner' && ('*' in request.auth.token.bcd_brands); }
 
     match /brands/{brandId} {
       allow read: if canSee(brandId);                       // approvers read only their own brand doc

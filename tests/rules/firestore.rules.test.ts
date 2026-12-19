@@ -4,7 +4,7 @@ import { doc, getDoc, setDoc, updateDoc, collection, getDocs } from "firebase/fi
 import { afterAll, beforeAll, beforeEach, describe, it } from "vitest";
 
 let env: RulesTestEnvironment;
-const claims = (role: string, brands: string[]) => ({ role, brands });
+const claims = (role: string, brands: string[]) => ({ bcd_role: role, bcd_brands: brands });
 beforeAll(async () => {
   env = await initializeTestEnvironment({ projectId: "brand-cd-rules", firestore: { rules: readFileSync("firebase/firestore.rules", "utf8"), host: "127.0.0.1", port: 8080 } });
 });
@@ -48,6 +48,16 @@ describe("approver scope (the rule that matters most)", () => {
     await assertFails(updateDoc(doc(db, "brands/legality/posts/p1"), { state: "scheduled" }));
     await assertFails(updateDoc(doc(db, "brands/aldia/posts/p1"), { state: "approved" }));
     await assertFails(setDoc(doc(db, "brands/legality/posts/new"), { state: "draft" }));
+  });
+});
+describe("shared Firebase project", () => {
+  it("claims from another app (unprefixed role/brands) grant nothing in Brand CD", async () => {
+    const db = env.authenticatedContext("other", { role: "owner", brands: ["*"] }).firestore();
+    await assertFails(getDoc(doc(db, "brands/legality")));
+    await assertFails(setDoc(doc(db, "brands/x"), { name: "x" }));
+  });
+  it("a signed-in user without any Brand CD claim gets nothing", async () => {
+    await assertFails(getDoc(doc(env.authenticatedContext("nobody").firestore(), "brands/legality")));
   });
 });
 describe("staff", () => {

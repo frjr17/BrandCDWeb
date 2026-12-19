@@ -1,6 +1,10 @@
 {
-  "firestore": { "rules": "firebase/firestore.rules", "indexes": "firebase/firestore.indexes.json" },
-  "storage": { "rules": "firebase/storage.rules" },
+  "firestore": [
+    { "database": "brand-cd", "rules": "firebase/firestore.rules", "indexes": "firebase/firestore.indexes.json" }
+  ],
+  "storage": [
+    { "bucket": "nonprod-782ef-brand-cd", "rules": "firebase/storage.rules" }
+  ],
   "emulators": {
     "auth": { "port": 9099 }, "firestore": { "port": 8080 }, "storage": { "port": 9199 },
     "ui": { "enabled": false }, "singleProjectMode": true

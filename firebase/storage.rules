@@ -3,8 +3,8 @@ rules_version = '2';
 service firebase.storage {
   match /b/{bucket}/o {
     function staff(brandId) {
-      return request.auth != null && (request.auth.token.role in ['owner', 'editor'])
-        && ('*' in request.auth.token.brands || brandId in request.auth.token.brands);
+      return request.auth != null && (request.auth.token.bcd_role in ['owner', 'editor'])
+        && ('*' in request.auth.token.bcd_brands || brandId in request.auth.token.bcd_brands);
     }
     match /brands/{brandId}/{allPaths=**} {
       allow read: if staff(brandId);
