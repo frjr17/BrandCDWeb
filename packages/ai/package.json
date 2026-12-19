@@ -2,6 +2,7 @@
   "name": "@brandcd/ai",
   "version": "0.1.0",
   "private": true,
+  "dependencies": { "@brandcd/domain": "*" },
   "type": "module",
   "main": "src/index.ts",
   "types": "src/index.ts",
