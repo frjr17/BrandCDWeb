@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Approve and schedule</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=Instrument+Serif&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:inherit}a:hover{opacity:.85}
+</style>
+</helmet>
+<div style="min-height: 1000px; display: flex; flex-wrap: wrap; background: #0B0B0C; color: #F4F2EE; font-family: 'Inter Tight', Inter, system-ui, sans-serif; font-size: 14px; line-height: 1.45">
+  <nav aria-label="Main" style="flex: 1 1 232px; box-sizing: border-box; padding: 24px 16px; border-right: 1px solid #2C2C30; background: #141416; display: flex; flex-direction: column; gap: 22px">
+    <a href="Home.dc.html" style="display: block; padding: 2px 10px"><img src="/_blob/1cf1a60e13a3a4231bfa96d0c3cfe4a5" alt="Brand CD" style="display: block; height: 30px; width: auto"></a>
+    <button style="display: flex; align-items: center; gap: 10px; width: 100%; padding: 10px; border: 1px solid #2C2C30; border-radius: 12px; background: #1C1C1F; color: #F4F2EE; font: inherit; text-align: left; cursor: pointer">
+      <span style="width: 32px; height: 32px; flex: none; display: grid; place-items: center; border-radius: 8px; background: #0a202a; color: #e29f25; font-weight: 700; font-size: 12px; border: 1px solid #757575">LP</span>
+      <span style="display: flex; flex-direction: column; flex: 1"><span style="font-weight: 600">Legality Panamá</span><span style="font-size: 12px; color: #A6A39D">Switch brand</span></span>
+    </button>
+    <div style="display: flex; flex-direction: column; gap: 2px">
+      <a href="Home.dc.html" style="padding: 10px; color: #A6A39D; text-decoration: none">Home</a>
+      <a href="Pulse.dc.html" style="padding: 10px; color: #A6A39D; text-decoration: none">Pulse</a>
+      <a href="Main.dc.html" style="padding: 10px; color: #A6A39D; text-decoration: none">Ideas</a>
+      <a href="Plan.dc.html" style="padding: 10px; color: #A6A39D; text-decoration: none">Plan</a>
+      <a href="Studio.dc.html" style="padding: 10px; color: #A6A39D; text-decoration: none">Studio</a>
+      <a href="Calendar.dc.html" style="padding: 10px; border-radius: 8px; background: rgba(255,106,61,0.12); color: #F4F2EE; text-decoration: none; font-weight: 600">Calendar</a>
+      <a href="Inbox.dc.html" style="padding: 10px; color: #A6A39D; text-decoration: none">Inbox</a>
+      <a href="Insights.dc.html" style="padding: 10px; color: #A6A39D; text-decoration: none">Insights</a>
+      <a href="BrandKit.dc.html" style="padding: 10px; color: #A6A39D; text-decoration: none">Brand kit</a>
+    </div>
+  </nav>
+
+  <main style="flex: 999 1 560px; min-width: 0; box-sizing: border-box; padding: 28px 36px 40px; display: flex; flex-direction: column; gap: 22px">
+    <header style="display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-end; justify-content: space-between">
+      <div style="display: flex; flex-direction: column; gap: 6px">
+        <span style="font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: #A6A39D">Legality Panamá · Calendar</span>
+        <h1 style="margin: 0; font-family: 'Instrument Serif', Georgia, serif; font-weight: 400; font-size: 40px; line-height: 1.05">Approve, then it goes out</h1>
+      </div>
+      <div style="display: flex; gap: 10px; flex-wrap: wrap; align-items: center">
+        <span style="display: flex; gap: 4px; padding: 3px; border-radius: 8px; background: #141416; border: 1px solid #2C2C30; font-size: 13px"><span style="padding: 7px 12px; border-radius: 6px; background: #2C2C30; font-weight: 600">Week</span><span style="padding: 7px 12px; color: #A6A39D">Month</span><span style="padding: 7px 12px; color: #A6A39D">List</span></span>
+        <button style="padding: 11px 16px; border: 1px solid #2C2C30; border-radius: 8px; background: transparent; color: #F4F2EE; font: inherit; font-weight: 600; cursor: pointer">Auto-fill best times</button>
+      </div>
+    </header>
+
+    <div style="display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start">
+      <section aria-label="Waiting for approval" style="flex: 1 1 340px; min-width: 0; display: flex; flex-direction: column; gap: 12px">
+        <div style="display: flex; justify-content: space-between; align-items: baseline"><h2 style="margin: 0; font-size: 16px">Waiting for your approval</h2><span style="font-size: 12px; color: #A6A39D">3</span></div>
+
+        <article style="display: flex; flex-direction: column; gap: 12px; padding: 16px; border: 1px solid #FF6A3D; border-radius: 12px; background: #141416">
+          <div style="display: flex; gap: 14px">
+            <div data-picture-slot style="width: 86px; height: 152px; flex: none; border-radius: 8px; background: #2a2622; display: grid; place-items: center; text-align: center; font-size: 11px; color: #A6A39D">Reel cover</div>
+            <div style="display: flex; flex-direction: column; gap: 6px; min-width: 0">
+              <span style="font-size: 12px; color: #A6A39D">Reel · 0:45 · Face on</span>
+              <h3 style="margin: 0; font-size: 16px">Visa de Pensionado: 3 mitos</h3>
+              <p style="margin: 0; font-size: 13px; color: #A6A39D">¿Cree que necesita tener 65 años para la Visa de Pensionado? Le explicamos los 3 mitos más comunes. Agende su consulta.</p>
+              <span style="font-size: 13px">Tue Dec 22 · 6:30 p.m. <span style="color: #A6A39D">· best time for this audience</span></span>
+            </div>
+          </div>
+          <div style="display: flex; gap: 6px; flex-wrap: wrap; font-size: 12px">
+            <span style="padding: 5px 10px; border-radius: 999px; background: #F4F2EE; color: #0B0B0C; font-weight: 600">Instagram</span><span style="padding: 5px 10px; border-radius: 999px; border: 1px solid #2C2C30; color: #A6A39D">TikTok</span><span style="padding: 5px 10px; border-radius: 999px; border: 1px solid #2C2C30; color: #A6A39D">Facebook</span><span style="padding: 5px 10px; color: #A6A39D">Caption adapted per network</span>
+          </div>
+          <div style="display: flex; gap: 10px; flex-wrap: wrap">
+            <button style="flex: 1 1 120px; padding: 11px 14px; border: 0; border-radius: 8px; background: #FF6A3D; color: #0B0B0C; font: inherit; font-weight: 600; cursor: pointer">Approve + schedule</button>
+            <a href="Studio.dc.html" style="flex: 1 1 120px; text-align: center; padding: 11px 14px; border: 1px solid #2C2C30; border-radius: 8px; color: #F4F2EE; font-weight: 600; text-decoration: none">Open in editor</a>
+            <button style="flex: 1 1 120px; padding: 11px 14px; border: 1px solid #2C2C30; border-radius: 8px; background: transparent; color: #F4F2EE; font: inherit; font-weight: 600; cursor: pointer">Request changes</button>
+          </div>
+        </article>
+
+        <article style="display: flex; gap: 14px; align-items: center; padding: 14px; border: 1px solid #2C2C30; border-radius: 12px; background: #141416">
+          <div data-picture-slot style="width: 56px; height: 70px; flex: none; border-radius: 8px; background: #1e2a30; display: grid; place-items: center; font-size: 10px; color: #A6A39D">Slide 1</div>
+          <div style="display: flex; flex-direction: column; gap: 4px; min-width: 0; flex: 1">
+            <span style="font-weight: 600">Mito / Realidad carousel</span>
+            <span style="font-size: 12px; color: #A6A39D">Instagram · LinkedIn · Thu Dec 24 · 9:00 a.m.</span>
+          </div>
+          <button style="padding: 9px 12px; border: 1px solid #2C2C30; border-radius: 8px; background: transparent; color: #F4F2EE; font: inherit; font-weight: 600; cursor: pointer">Review</button>
+        </article>
+
+        <article style="display: flex; gap: 14px; align-items: center; padding: 14px; border: 1px solid #2C2C30; border-radius: 12px; background: #141416">
+          <div data-picture-slot style="width: 56px; height: 70px; flex: none; border-radius: 8px; background: #23262b; display: grid; place-items: center; font-size: 10px; color: #A6A39D">Image</div>
+          <div style="display: flex; flex-direction: column; gap: 4px; min-width: 0; flex: 1">
+            <span style="font-weight: 600">For advisors referring retirees</span>
+            <span style="font-size: 12px; color: #A6A39D">LinkedIn · Mon Dec 28 · 8:00 a.m.</span>
+          </div>
+          <button style="padding: 9px 12px; border: 1px solid #2C2C30; border-radius: 8px; background: transparent; color: #F4F2EE; font: inherit; font-weight: 600; cursor: pointer">Review</button>
+        </article>
+      </section>
+
+      <section aria-label="Week of December 21" style="flex: 2 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 12px">
+        <div style="display: flex; align-items: center; gap: 12px">
+          <button aria-label="Previous week" style="width: 44px; height: 44px; border: 1px solid #2C2C30; border-radius: 8px; background: transparent; color: #F4F2EE; cursor: pointer"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m15 6-6 6 6 6"/></svg></button>
+          <h2 style="margin: 0; font-size: 16px">Dec 21 – 27, 2026</h2>
+          <button aria-label="Next week" style="width: 44px; height: 44px; border: 1px solid #2C2C30; border-radius: 8px; background: transparent; color: #F4F2EE; cursor: pointer"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m9 6 6 6-6 6"/></svg></button>
+          <span style="margin-left: auto; display: flex; gap: 14px; font-size: 12px; color: #A6A39D"><span><span style="display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: #7FD1A8; margin-right: 6px"></span>Approved</span><span><span style="display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: #FF6A3D; margin-right: 6px"></span>Needs approval</span><span><span style="display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: #6F6C67; margin-right: 6px"></span>Published</span></span>
+        </div>
+        <div style="overflow-x: auto; border: 1px solid #2C2C30; border-radius: 12px; background: #141416">
+          <div style="min-width: 640px; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr))">
+            <div style="padding: 12px 10px; border-right: 1px solid #2C2C30; border-bottom: 1px solid #2C2C30; font-size: 12px; color: #A6A39D">MON <strong style="color: #F4F2EE; font-size: 15px">21</strong></div>
+            <div style="padding: 12px 10px; border-right: 1px solid #2C2C30; border-bottom: 1px solid #2C2C30; font-size: 12px; color: #A6A39D">TUE <strong style="color: #F4F2EE; font-size: 15px">22</strong></div>
+            <div style="padding: 12px 10px; border-right: 1px solid #2C2C30; border-bottom: 1px solid #2C2C30; font-size: 12px; color: #A6A39D">WED <strong style="color: #F4F2EE; font-size: 15px">23</strong></div>
+            <div style="padding: 12px 10px; border-right: 1px solid #2C2C30; border-bottom: 1px solid #2C2C30; font-size: 12px; color: #A6A39D">THU <strong style="color: #F4F2EE; font-size: 15px">24</strong></div>
+            <div style="padding: 12px 10px; border-right: 1px solid #2C2C30; border-bottom: 1px solid #2C2C30; font-size: 12px; color: #A6A39D">FRI <strong style="color: #F4F2EE; font-size: 15px">25</strong></div>
+            <div style="padding: 12px 10px; border-right: 1px solid #2C2C30; border-bottom: 1px solid #2C2C30; font-size: 12px; color: #A6A39D">SAT <strong style="color: #F4F2EE; font-size: 15px">26</strong></div>
+            <div style="padding: 12px 10px; border-bottom: 1px solid #2C2C30; font-size: 12px; color: #A6A39D">SUN <strong style="color: #F4F2EE; font-size: 15px">27</strong></div>
+
+            <div style="min-height: 500px; padding: 8px; border-right: 1px solid #2C2C30; display: flex; flex-direction: column; gap: 8px">
+              <div style="padding: 9px; border-radius: 8px; background: #1C1C1F; font-size: 12px; display: flex; flex-direction: column; gap: 3px"><span style="color: #A6A39D"><span style="display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: #6F6C67; margin-right: 5px"></span>9:00 a.m. · LI</span><span style="font-weight: 600">Sociedad anónima: 3 errores</span></div>
+            </div>
+            <div style="padding: 8px; border-right: 1px solid #2C2C30; display: flex; flex-direction: column; gap: 8px">
+              <div style="padding: 9px; border-radius: 8px; background: rgba(255,106,61,0.14); border: 1px solid #FF6A3D; font-size: 12px; display: flex; flex-direction: column; gap: 3px"><span style="color: #F4F2EE"><span style="display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: #FF6A3D; margin-right: 5px"></span>6:30 p.m. · IG TT FB</span><span style="font-weight: 600">Reel: Pensionado 3 mitos</span></div>
+            </div>
+            <div style="padding: 8px; border-right: 1px solid #2C2C30; display: flex; flex-direction: column; gap: 8px">
+              <div style="padding: 9px; border-radius: 8px; background: #1C1C1F; font-size: 12px; display: flex; flex-direction: column; gap: 3px"><span style="color: #A6A39D"><span style="display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: #7FD1A8; margin-right: 5px"></span>12:00 p.m. · IG</span><span style="font-weight: 600">Story: horario de fin de año</span></div>
+            </div>
+            <div style="padding: 8px; border-right: 1px solid #2C2C30; display: flex; flex-direction: column; gap: 8px">
+              <div style="padding: 9px; border-radius: 8px; background: #1C1C1F; border: 1px solid #FF6A3D; font-size: 12px; display: flex; flex-direction: column; gap: 3px"><span style="color: #A6A39D"><span style="display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: #FF6A3D; margin-right: 5px"></span>9:00 a.m. · IG LI</span><span style="font-weight: 600">Carousel: Mito / Realidad</span></div>
+            </div>
+            <div style="padding: 8px; border-right: 1px solid #2C2C30; display: flex; flex-direction: column; gap: 8px">
+              <div style="padding: 9px; border-radius: 8px; background: #1C1C1F; font-size: 12px; display: flex; flex-direction: column; gap: 3px"><span style="color: #A6A39D"><span style="display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: #7FD1A8; margin-right: 5px"></span>10:00 a.m. · IG FB LI</span><span style="font-weight: 600">Feliz Navidad (brand card)</span></div>
+            </div>
+            <div style="padding: 8px; border-right: 1px solid #2C2C30; display: flex; flex-direction: column; gap: 8px">
+              <button style="padding: 9px; border: 1px dashed #4a4a50; border-radius: 8px; background: transparent; color: #A6A39D; font: inherit; font-size: 12px; cursor: pointer">+ Gap: AI suggests a post</button>
+            </div>
+            <div style="padding: 8px; display: flex; flex-direction: column; gap: 8px">
+              <div style="padding: 9px; border-radius: 8px; background: #1C1C1F; font-size: 12px; display: flex; flex-direction: column; gap: 3px"><span style="color: #A6A39D"><span style="display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: #7FD1A8; margin-right: 5px"></span>7:00 p.m. · TT</span><span style="font-weight: 600">¿Invertir sin vivir aquí?</span></div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1000}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {};
+  }
+}
+</script>
+</body>
+</html>

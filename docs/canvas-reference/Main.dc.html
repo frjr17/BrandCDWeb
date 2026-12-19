@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Ideas and AI proposals</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=Instrument+Serif&family=Montserrat:wght@400;500;600;700&family=Cormorant+Garamond:wght@500;600&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:inherit}a:hover{opacity:.85}
+</style>
+</helmet>
+<div style="min-height: 1040px; display: flex; flex-wrap: wrap; background: {{t.bg}}; color: {{t.ink}}; font-family: {{t.body}}; font-size: 14px; line-height: 1.45">
+  <nav aria-label="Main" style="flex: 1 1 232px; box-sizing: border-box; padding: 24px 16px; border-right: 1px solid {{t.line}}; background: {{t.s1}}; display: flex; flex-direction: column; gap: 22px">
+    <a href="Home.dc.html" style="display: block; padding: 2px 10px"><img src="/_blob/1cf1a60e13a3a4231bfa96d0c3cfe4a5" alt="Brand CD" style="display: block; height: 30px; width: auto"></a>
+    <button style="display: flex; align-items: center; gap: 10px; width: 100%; padding: 10px; border: 1px solid {{t.line}}; border-radius: {{t.r}}; background: {{t.s2}}; color: {{t.ink}}; font: inherit; text-align: left; cursor: pointer">
+      <span style="width: 32px; height: 32px; flex: none; display: grid; place-items: center; border-radius: {{t.rs}}; background: #0a202a; color: #e29f25; font-weight: 700; font-size: 12px; border: 1px solid #757575">LP</span>
+      <span style="display: flex; flex-direction: column; min-width: 0; flex: 1"><span style="font-weight: 600">Legality Panamá</span><span style="font-size: 12px; color: {{t.muted}}">Switch brand</span></span>
+      <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="m7 10 5-5 5 5M7 14l5 5 5-5"/></svg>
+    </button>
+    <div style="display: flex; flex-direction: column; gap: 2px">
+      <a href="Home.dc.html" style="padding: 10px; color: {{t.muted}}; text-decoration: none">Home</a>
+      <a href="Pulse.dc.html" style="padding: 10px; color: {{t.muted}}; text-decoration: none">Pulse</a>
+      <a href="Main.dc.html" style="padding: 10px; border-radius: {{t.rs}}; background: {{t.soft}}; color: {{t.ink}}; text-decoration: none; font-weight: 600">Ideas</a>
+      <a href="Plan.dc.html" style="padding: 10px; color: {{t.muted}}; text-decoration: none">Plan</a>
+      <a href="Studio.dc.html" style="padding: 10px; color: {{t.muted}}; text-decoration: none">Studio</a>
+      <a href="Calendar.dc.html" style="padding: 10px; color: {{t.muted}}; text-decoration: none">Calendar</a>
+      <a href="Inbox.dc.html" style="padding: 10px; color: {{t.muted}}; text-decoration: none">Inbox</a>
+      <a href="Insights.dc.html" style="padding: 10px; color: {{t.muted}}; text-decoration: none">Insights</a>
+      <a href="BrandKit.dc.html" style="padding: 10px; color: {{t.muted}}; text-decoration: none">Brand kit</a>
+    </div>
+    <div style="margin-top: auto; padding: 12px 10px; border-top: 1px solid {{t.line}}; display: flex; flex-direction: column; gap: 8px">
+      <span style="font-size: 12px; color: {{t.muted}}">Connected accounts</span>
+      <div style="display: flex; gap: 6px; font-size: 11px; font-weight: 700">
+        <span style="padding: 4px 7px; border-radius: {{t.rs}}; border: 1px solid {{t.line}}">IG</span><span style="padding: 4px 7px; border-radius: {{t.rs}}; border: 1px solid {{t.line}}">TT</span><span style="padding: 4px 7px; border-radius: {{t.rs}}; border: 1px solid {{t.line}}">LI</span><span style="padding: 4px 7px; border-radius: {{t.rs}}; border: 1px solid {{t.line}}">FB</span>
+      </div>
+    </div>
+  </nav>
+
+  <main style="flex: 999 1 560px; min-width: 0; box-sizing: border-box; padding: 32px 40px 48px; display: flex; flex-direction: column; gap: 24px">
+    <header style="display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-end; justify-content: space-between">
+      <div style="display: flex; flex-direction: column; gap: 6px">
+        <span style="font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: {{t.muted}}">Legality Panamá · Ideas</span>
+        <h1 style="margin: 0; font-family: {{t.display}}; font-weight: {{t.dw}}; font-size: 44px; line-height: 1.05">What should we post next?</h1>
+      </div>
+      <div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap">
+        <span style="display: flex; align-items: center; gap: 8px; padding: 9px 12px; border: 1px solid {{t.line}}; border-radius: 999px; font-size: 13px; color: {{t.muted}}">Brand look <strong style="color: {{t.ink}}">{{t.look}}</strong></span>
+        <a href="Studio.dc.html" style="padding: 11px 18px; border-radius: {{t.r}}; background: {{t.accent}}; color: {{t.on}}; font-weight: 600; text-decoration: none">New post</a>
+      </div>
+    </header>
+
+    <section aria-label="Add an idea" style="display: flex; flex-wrap: wrap; gap: 12px; align-items: center; padding: 14px; border: 1px solid {{t.line}}; border-radius: {{t.r}}; background: {{t.s1}}">
+      <label for="idea" style="position: absolute; left: -9999px">Your idea</label>
+      <input id="idea" placeholder="Drop an idea, a client question, a link or a voice note…" style="flex: 1 1 320px; min-width: 0; padding: 12px 14px; border: 1px solid {{t.line}}; border-radius: {{t.rs}}; background: {{t.bg}}; color: {{t.ink}}; font: inherit">
+      <button style="padding: 12px 16px; border: 1px solid {{t.line}}; border-radius: {{t.rs}}; background: transparent; color: {{t.ink}}; font: inherit; font-weight: 600; cursor: pointer">Add idea</button>
+      <button style="padding: 12px 16px; border: 0; border-radius: {{t.rs}}; background: {{t.ink}}; color: {{t.bg}}; font: inherit; font-weight: 600; cursor: pointer">Ask AI for 5 ideas</button>
+    </section>
+
+    <div style="display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start">
+      <section aria-label="Idea inbox" style="flex: 1 1 320px; min-width: 0; display: flex; flex-direction: column; gap: 10px">
+        <div style="display: flex; justify-content: space-between; align-items: baseline"><h2 style="margin: 0; font-size: 16px">Idea inbox</h2><span style="font-size: 12px; color: {{t.muted}}">12 ideas</span></div>
+        <div style="display: flex; gap: 6px; flex-wrap: wrap; font-size: 12px">
+          <span style="padding: 5px 10px; border-radius: 999px; background: {{t.ink}}; color: {{t.bg}}; font-weight: 600">All</span><span style="padding: 5px 10px; border-radius: 999px; border: 1px solid {{t.line}}; color: {{t.muted}}">From you</span><span style="padding: 5px 10px; border-radius: 999px; border: 1px solid {{t.line}}; color: {{t.muted}}">From AI</span><span style="padding: 5px 10px; border-radius: 999px; border: 1px solid {{t.line}}; color: {{t.muted}}">Saved</span>
+        </div>
+        <button style="display: flex; flex-direction: column; gap: 6px; padding: 14px; border: 1px solid {{t.accent}}; border-radius: {{t.r}}; background: {{t.soft}}; color: {{t.ink}}; font: inherit; text-align: left; cursor: pointer">
+          <span style="font-size: 11px; font-weight: 700; letter-spacing: 0.06em; color: {{t.accent}}">FROM AI · CLIENT QUESTIONS</span>
+          <span style="font-weight: 600">Visa de Pensionado: 3 mitos</span>
+          <span style="font-size: 12px; color: {{t.muted}}">Asked again and again on WhatsApp this month</span>
+        </button>
+        <button style="display: flex; flex-direction: column; gap: 6px; padding: 14px; border: 1px solid {{t.line}}; border-radius: {{t.r}}; background: {{t.s1}}; color: {{t.ink}}; font: inherit; text-align: left; cursor: pointer">
+          <span style="font-size: 11px; font-weight: 700; letter-spacing: 0.06em; color: {{t.muted}}">FROM YOU</span>
+          <span style="font-weight: 600">¿Puedo invertir en Panamá sin vivir aquí?</span>
+          <span style="font-size: 12px; color: {{t.muted}}">Voice note · 0:48</span>
+        </button>
+        <button style="display: flex; flex-direction: column; gap: 6px; padding: 14px; border: 1px solid {{t.line}}; border-radius: {{t.r}}; background: {{t.s1}}; color: {{t.ink}}; font: inherit; text-align: left; cursor: pointer">
+          <span style="font-size: 11px; font-weight: 700; letter-spacing: 0.06em; color: {{t.muted}}">FROM AI · EVERGREEN</span>
+          <span style="font-weight: 600">3 errores al abrir una sociedad anónima</span>
+          <span style="font-size: 12px; color: {{t.muted}}">Fits your Corporate services pillar</span>
+        </button>
+        <button style="display: flex; flex-direction: column; gap: 6px; padding: 14px; border: 1px solid {{t.line}}; border-radius: {{t.r}}; background: {{t.s1}}; color: {{t.ink}}; font: inherit; text-align: left; cursor: pointer">
+          <span style="font-size: 11px; font-weight: 700; letter-spacing: 0.06em; color: {{t.muted}}">FROM YOU</span>
+          <span style="font-weight: 600">Detrás de cámaras: cómo preparamos un expediente</span>
+          <span style="font-size: 12px; color: {{t.muted}}">Raw footage uploaded · 4 clips</span>
+        </button>
+      </section>
+
+      <section aria-label="AI proposals" style="flex: 2 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 14px">
+        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; align-items: baseline">
+          <h2 style="margin: 0; font-size: 16px">3 ways to post “Visa de Pensionado: 3 mitos”</h2>
+          <button style="padding: 8px 12px; border: 1px solid {{t.line}}; border-radius: {{t.rs}}; background: transparent; color: {{t.ink}}; font: inherit; font-size: 13px; cursor: pointer">Regenerate</button>
+        </div>
+
+        <article style="display: flex; flex-direction: column; gap: 12px; padding: 18px; border: 1px solid {{t.line}}; border-radius: {{t.r}}; background: {{t.s1}}">
+          <div style="display: flex; flex-wrap: wrap; gap: 6px; align-items: center; font-size: 12px">
+            <span style="padding: 4px 9px; border-radius: 999px; background: {{t.accent}}; color: {{t.on}}; font-weight: 700">Reel · 45 s</span>
+            <span style="padding: 4px 9px; border-radius: 999px; border: 1px solid {{t.line}}">Face on: attorney to camera</span>
+            <span style="margin-left: auto; color: {{t.muted}}">Instagram · TikTok · Facebook</span>
+          </div>
+          <h3 style="margin: 0; font-size: 18px">Myth-busting reel, one myth per cut</h3>
+          <p style="margin: 0; font-family: {{t.display}}; font-size: 22px; line-height: 1.25">“¿Cree que necesita tener 65 años para la Visa de Pensionado? Hablemos de eso.”</p>
+          <div style="display: flex; flex-wrap: wrap; gap: 8px 20px; font-size: 13px; color: {{t.muted}}">
+            <span>Shot list: 1 take to camera · 3 B-roll (office, documents, Panamá skyline)</span>
+            <span>AI edit: jump cuts, burned-in captions, brand outro</span>
+          </div>
+          <div style="display: flex; gap: 10px; flex-wrap: wrap">
+            <a href="Studio.dc.html" style="padding: 10px 16px; border-radius: {{t.rs}}; background: {{t.accent}}; color: {{t.on}}; font-weight: 600; text-decoration: none">Upload footage + edit</a>
+            <button style="padding: 10px 16px; border: 1px solid {{t.line}}; border-radius: {{t.rs}}; background: transparent; color: {{t.ink}}; font: inherit; font-weight: 600; cursor: pointer">Send shot list to owner</button>
+          </div>
+        </article>
+
+        <article style="display: flex; flex-direction: column; gap: 12px; padding: 18px; border: 1px solid {{t.line}}; border-radius: {{t.r}}; background: {{t.s1}}">
+          <div style="display: flex; flex-wrap: wrap; gap: 6px; align-items: center; font-size: 12px">
+            <span style="padding: 4px 9px; border-radius: 999px; background: {{t.ink}}; color: {{t.bg}}; font-weight: 700">Carousel · 7 slides</span>
+            <span style="padding: 4px 9px; border-radius: 999px; border: 1px solid {{t.line}}">Faceless</span>
+            <span style="margin-left: auto; color: {{t.muted}}">Instagram · LinkedIn</span>
+          </div>
+          <h3 style="margin: 0; font-size: 18px">Mito / Realidad slides in your brand kit</h3>
+          <p style="margin: 0; font-size: 13px; color: {{t.muted}}">Cover with framed logo over a dark office photo, 3 myth-and-fact pairs, closing slide “Agendar consulta”. AI writes the copy and lays it out from your templates.</p>
+          <div style="display: flex; gap: 10px; flex-wrap: wrap">
+            <a href="Calendar.dc.html" style="padding: 10px 16px; border-radius: {{t.rs}}; background: {{t.ink}}; color: {{t.bg}}; font-weight: 600; text-decoration: none">Generate draft</a>
+            <button style="padding: 10px 16px; border: 1px solid {{t.line}}; border-radius: {{t.rs}}; background: transparent; color: {{t.ink}}; font: inherit; font-weight: 600; cursor: pointer">Tweak brief</button>
+          </div>
+        </article>
+
+        <article style="display: flex; flex-direction: column; gap: 12px; padding: 18px; border: 1px solid {{t.line}}; border-radius: {{t.r}}; background: {{t.s1}}">
+          <div style="display: flex; flex-wrap: wrap; gap: 6px; align-items: center; font-size: 12px">
+            <span style="padding: 4px 9px; border-radius: 999px; background: {{t.ink}}; color: {{t.bg}}; font-weight: 700">Text post + 1 image</span>
+            <span style="padding: 4px 9px; border-radius: 999px; border: 1px solid {{t.line}}">Faceless</span>
+            <span style="margin-left: auto; color: {{t.muted}}">LinkedIn</span>
+          </div>
+          <h3 style="margin: 0; font-size: 18px">For advisors who refer retiring clients to Panamá</h3>
+          <p style="margin: 0; font-size: 13px; color: {{t.muted}}">Same 3 myths, written for financial advisors and relocation agents. Ends with an invitation to partner.</p>
+          <div style="display: flex; gap: 10px; flex-wrap: wrap">
+            <a href="Calendar.dc.html" style="padding: 10px 16px; border-radius: {{t.rs}}; background: {{t.ink}}; color: {{t.bg}}; font-weight: 600; text-decoration: none">Generate draft</a>
+            <button style="padding: 10px 16px; border: 1px solid {{t.line}}; border-radius: {{t.rs}}; background: transparent; color: {{t.ink}}; font: inherit; font-weight: 600; cursor: pointer">Tweak brief</button>
+          </div>
+        </article>
+      </section>
+    </div>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"brand":{"editor":"enum","options":["brandcd","legality"],"default":"brandcd"},"$preview":{"width":1440,"height":1040}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const themes = {
+      brandcd: { bg: '#0B0B0C', s1: '#141416', s2: '#1C1C1F', line: '#2C2C30', ink: '#F4F2EE', muted: '#A6A39D', accent: '#FF6A3D', on: '#0B0B0C', soft: 'rgba(255,106,61,0.12)', display: "'Instrument Serif', Georgia, serif", dw: '400', body: "'Inter Tight', Inter, system-ui, sans-serif", r: '12px', rs: '8px', look: 'Off' },
+      legality: { bg: '#0a202a', s1: '#151f25', s2: '#1d2b33', line: 'rgba(255,255,255,0.18)', ink: '#ffffff', muted: '#c4c4c4', accent: '#e29f25', on: '#0a202a', soft: 'rgba(226,159,37,0.12)', display: "'Cormorant Garamond', Georgia, serif", dw: '500', body: "Montserrat, Arial, sans-serif", r: '0px', rs: '0px', look: 'Legality Panamá' }
+    };
+    return { t: themes[this.props.brand] || themes.brandcd };
+  }
+}
+</script>
+</body>
+</html>

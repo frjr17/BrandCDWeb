@@ -1,0 +1,17 @@
+{
+  "kicker": "Todas las marcas · {date}", "title": "Hoy en todas tus marcas", "addBrand": "Agregar una marca",
+  "needs": "Requiere tu atención",
+  "cards": {
+    "approval": { "tag": "ESPERANDO AL CLIENTE", "title": "{count} publicaciones de Legality necesitan aprobación", "body": "La primera sale el martes a las 6:30 p. m. ¿Enviar un recordatorio?" },
+    "disconnected": { "tag": "CUENTA DESCONECTADA", "title": "AlDía · la conexión de Instagram venció", "body": "2 publicaciones programadas quedan en pausa hasta reconectar." },
+    "pulse": { "tag": "PULSE · SUBIENDO RÁPIDO", "title": "Cambios en los requisitos de Pensionado en las noticias", "body": "Encaja con Legality (94). Mejor ventana: los próximos 3–5 días." },
+    "quiet": { "tag": "EN SILENCIO", "title": "Pocket Ledger · sin publicar hace 9 días", "body": "La IA redactó 2 ideas para retomar." }
+  },
+  "brands": "Tus marcas", "thisWeek": "Esta semana", "waiting": "Esperando aprobación", "lastPost": "Última publicación",
+  "scheduled": "{count} programadas", "scheduledHold": "{count} programadas · en pausa", "daysAgo": "hace {count} días",
+  "addBrandCard": "+ Agregar una marca: sube su guía de marca",
+  "team": "Equipo y roles", "invite": "Invitar", "you": "Tú",
+  "roles": { "owner": "Propietario", "editor": "Editor", "approver": "Aprobador" },
+  "scopeAll": "todas las marcas", "scopeOnly": "solo {brand}",
+  "approverNote": "Los aprobadores entran con un enlace en su teléfono. Ven solo las publicaciones de su marca y pueden aprobar o comentar, nada más."
+}

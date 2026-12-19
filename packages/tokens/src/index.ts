@@ -88,13 +88,13 @@ export const BRANDCD_KIT: BrandKitInput = {
   id: "brandcd", name: "Off", bg: "#0B0B0C", ink: "#F4F2EE", accent: "#FF6A3D", muted: "#A6A39D",
   s1: "#141416", s2: "#1C1C1F", line: "#2C2C30",
   displayFont: "'Instrument Serif', Georgia, serif", displayWeight: "400",
-  bodyFont: "'Inter Tight', Inter, system-ui, sans-serif", radius: 12,
+  bodyFont: "'Inter Tight Variable', 'Inter Tight', Inter, system-ui, sans-serif", radius: 12,
 };
 export const LEGALITY_KIT: BrandKitInput = {
   id: "legality", name: "Legality Panamá", bg: "#0A202A", ink: "#FFFFFF", accent: "#E29F25", muted: "#C4C4C4",
   s1: "#151F25", s2: "#1D2B33", line: "rgba(255,255,255,0.18)",
   displayFont: "'Cormorant Garamond', Georgia, serif", displayWeight: "500",
-  bodyFont: "Montserrat, Arial, sans-serif", radius: 0,
+  bodyFont: "'Montserrat Variable', Montserrat, Arial, sans-serif", radius: 0,
 };
 
 export const THEMES: Record<string, BrandKitInput> = { brandcd: BRANDCD_KIT, legality: LEGALITY_KIT };

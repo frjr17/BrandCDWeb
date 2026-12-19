@@ -54,7 +54,7 @@ export const BRANDS: Brand[] = [
       fonts: [{ family: "Fraunces", use: "titles" }, { family: "Inter", use: "UI, body" }],
       rules: [{ kind: "always", text: "Use “tú”, short sentences" }, { kind: "never", text: "Jargon without explanation" }],
     }),
-    theme: { id: "aldia", name: "AlDía", bg: "#10201B", ink: "#F3F5EF", accent: "#7BD88F", displayFont: "Fraunces, Georgia, serif", displayWeight: "500", bodyFont: "Inter, system-ui, sans-serif", radius: 16 },
+    theme: { id: "aldia", name: "AlDía", bg: "#10201B", ink: "#F3F5EF", accent: "#7BD88F", displayFont: "'Fraunces Variable', Fraunces, Georgia, serif", displayWeight: "500", bodyFont: "'Inter Variable', Inter, system-ui, sans-serif", radius: 16 },
     stats: { scheduledThisWeek: 2, scheduledOnHold: true, waitingApproval: 0, lastPostDaysAgo: 4 },
     onboarding: { guideRead: true, accountsConnected: 2, accountsTotal: 4 },
   },
@@ -65,7 +65,7 @@ export const BRANDS: Brand[] = [
       fonts: [{ family: "DM Serif Display", use: "titles" }, { family: "DM Sans", use: "UI, body" }],
       rules: [{ kind: "always", text: "Plain money words, one idea per post" }, { kind: "never", text: "Investment advice" }],
     }),
-    theme: { id: "pocketledger", name: "Pocket Ledger", bg: "#F6F1E7", ink: "#1B1B1B", accent: "#C2410C", displayFont: "'DM Serif Display', Georgia, serif", bodyFont: "'DM Sans', system-ui, sans-serif", radius: 6 },
+    theme: { id: "pocketledger", name: "Pocket Ledger", bg: "#F6F1E7", ink: "#1B1B1B", accent: "#C2410C", displayFont: "'DM Serif Display', Georgia, serif", bodyFont: "'DM Sans Variable', 'DM Sans', system-ui, sans-serif", radius: 6 },
     stats: { scheduledThisWeek: 0, waitingApproval: 0, lastPostDaysAgo: 9 },
   },
 ];

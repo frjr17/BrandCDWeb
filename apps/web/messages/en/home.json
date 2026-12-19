@@ -1,0 +1,17 @@
+{
+  "kicker": "All brands · {date}", "title": "Today across your brands", "addBrand": "Add a brand",
+  "needs": "Needs you today",
+  "cards": {
+    "approval": { "tag": "WAITING ON THE CLIENT", "title": "{count} Legality posts need approval", "body": "The first one goes out Tue 6:30 p.m. Send a reminder?" },
+    "disconnected": { "tag": "ACCOUNT DISCONNECTED", "title": "AlDía · Instagram connection expired", "body": "2 scheduled posts are on hold until it’s reconnected." },
+    "pulse": { "tag": "PULSE · RISING FAST", "title": "Pensionado rule changes in the news", "body": "Fits Legality (94). Best window: the next 3–5 days." },
+    "quiet": { "tag": "GONE QUIET", "title": "Pocket Ledger · no posts in 9 days", "body": "The AI drafted 2 ideas to restart it." }
+  },
+  "brands": "Your brands", "thisWeek": "This week", "waiting": "Waiting approval", "lastPost": "Last post",
+  "scheduled": "{count} scheduled", "scheduledHold": "{count} scheduled · on hold", "daysAgo": "{count} days ago",
+  "addBrandCard": "+ Add a brand: upload its brand guide",
+  "team": "Team and roles", "invite": "Invite", "you": "You",
+  "roles": { "owner": "Owner", "editor": "Editor", "approver": "Approver" },
+  "scopeAll": "all brands", "scopeOnly": "{brand} only",
+  "approverNote": "Approvers sign in with a link on their phone. They see only their brand’s posts and can approve or comment, nothing else."
+}

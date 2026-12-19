@@ -14,3 +14,7 @@ playwright-report
 .DS_Store
 apps/worker/tmp
 target
+tsconfig.tsbuildinfo
+*.tsbuildinfo
+apps/web/src/i18n/generated
+next-env.d.ts

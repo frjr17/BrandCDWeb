@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Carousel editor</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=Instrument+Serif&family=Montserrat:wght@400;600;700&family=Cormorant+Garamond:wght@500;600&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:inherit}a:hover{opacity:.85}
+</style>
+</helmet>
+<div style="min-height: 1000px; display: flex; flex-wrap: wrap; background: #0B0B0C; color: #F4F2EE; font-family: 'Inter Tight', Inter, system-ui, sans-serif; font-size: 14px; line-height: 1.45">
+  <nav aria-label="Main" style="flex: 1 1 232px; box-sizing: border-box; padding: 24px 16px; border-right: 1px solid #2C2C30; background: #141416; display: flex; flex-direction: column; gap: 22px">
+    <a href="Home.dc.html" style="display: block; padding: 2px 10px"><img src="/_blob/1cf1a60e13a3a4231bfa96d0c3cfe4a5" alt="Brand CD" style="display: block; height: 30px; width: auto"></a>
+    <button style="display: flex; align-items: center; gap: 10px; width: 100%; padding: 10px; border: 1px solid #2C2C30; border-radius: 12px; background: #1C1C1F; color: #F4F2EE; font: inherit; text-align: left; cursor: pointer">
+      <span style="width: 32px; height: 32px; flex: none; display: grid; place-items: center; border-radius: 8px; background: #0a202a; color: #e29f25; font-weight: 700; font-size: 12px; border: 1px solid #757575">LP</span>
+      <span style="display: flex; flex-direction: column; flex: 1"><span style="font-weight: 600">Legality Panamá</span><span style="font-size: 12px; color: #A6A39D">Switch brand</span></span>
+    </button>
+    <div style="display: flex; flex-direction: column; gap: 2px">
+      <a href="Home.dc.html" style="padding: 10px; color: #A6A39D; text-decoration: none">Home</a>
+      <a href="Pulse.dc.html" style="padding: 10px; color: #A6A39D; text-decoration: none">Pulse</a>
+      <a href="Main.dc.html" style="padding: 10px; color: #A6A39D; text-decoration: none">Ideas</a>
+      <a href="Plan.dc.html" style="padding: 10px; color: #A6A39D; text-decoration: none">Plan</a>
+      <a href="Studio.dc.html" style="padding: 10px; border-radius: 8px; background: rgba(255,106,61,0.12); color: #F4F2EE; text-decoration: none; font-weight: 600">Studio</a>
+      <a href="Calendar.dc.html" style="padding: 10px; color: #A6A39D; text-decoration: none">Calendar</a>
+      <a href="Inbox.dc.html" style="padding: 10px; color: #A6A39D; text-decoration: none">Inbox</a>
+      <a href="Insights.dc.html" style="padding: 10px; color: #A6A39D; text-decoration: none">Insights</a>
+      <a href="BrandKit.dc.html" style="padding: 10px; color: #A6A39D; text-decoration: none">Brand kit</a>
+    </div>
+  </nav>
+
+  <main style="flex: 999 1 560px; min-width: 0; box-sizing: border-box; padding: 28px 36px 40px; display: flex; flex-direction: column; gap: 22px">
+    <header style="display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-end; justify-content: space-between">
+      <div style="display: flex; flex-direction: column; gap: 6px">
+        <span style="font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: #A6A39D">Studio · Carousel · 7 slides · Instagram, LinkedIn</span>
+        <h1 style="margin: 0; font-family: 'Instrument Serif', Georgia, serif; font-weight: 400; font-size: 40px; line-height: 1.05">Mito / Realidad</h1>
+      </div>
+      <div style="display: flex; gap: 10px; flex-wrap: wrap; align-items: center">
+        <button style="padding: 11px 16px; border: 1px solid #2C2C30; border-radius: 8px; background: transparent; color: #F4F2EE; font: inherit; font-weight: 600; cursor: pointer">Open in Canva</button>
+        <a href="Publish.dc.html" style="padding: 11px 18px; border-radius: 12px; background: #FF6A3D; color: #0B0B0C; font-weight: 600; text-decoration: none">Send for approval</a>
+      </div>
+    </header>
+
+    <div style="display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start">
+      <section aria-label="Slides" style="flex: 0 1 120px; display: flex; flex-direction: column; gap: 10px; font-size: 11px; color: #A6A39D">
+        <span style="display: flex; gap: 8px; align-items: center">1<span style="width: 84px; aspect-ratio: 4 / 5; background: #0a202a; border: 1px solid #757575"></span></span>
+        <span style="display: flex; gap: 8px; align-items: center; color: #F4F2EE">2<span style="width: 84px; aspect-ratio: 4 / 5; background: #151f25; outline: 2px solid #FF6A3D; outline-offset: 2px"></span></span>
+        <span style="display: flex; gap: 8px; align-items: center">3<span style="width: 84px; aspect-ratio: 4 / 5; background: #151f25"></span></span>
+        <span style="display: flex; gap: 8px; align-items: center">4<span style="width: 84px; aspect-ratio: 4 / 5; background: #151f25"></span></span>
+        <span style="display: flex; gap: 8px; align-items: center">5<span style="width: 84px; aspect-ratio: 4 / 5; background: #151f25"></span></span>
+        <span style="display: flex; gap: 8px; align-items: center">…7</span>
+      </section>
+
+      <section aria-label="Slide 2" style="flex: 2 1 440px; min-width: 0; display: flex; flex-direction: column; align-items: center; gap: 10px">
+        <div style="width: 100%; max-width: 480px; aspect-ratio: 4 / 5; box-sizing: border-box; padding: 48px 44px; background: #151f25; color: #ffffff; display: flex; flex-direction: column; gap: 18px; font-family: Montserrat, Arial, sans-serif">
+          <span style="font-size: 12px; font-weight: 500; letter-spacing: 0.4em; color: #c4c4c4">MITO 1</span>
+          <span style="font-family: 'Cormorant Garamond', Georgia, serif; font-size: 44px; line-height: 1.08; font-weight: 500">“Necesito tener 65 años.”</span>
+          <span style="width: 56px; height: 1px; background: rgba(255,255,255,0.7)"></span>
+          <span style="font-size: 12px; font-weight: 500; letter-spacing: 0.4em; color: #e29f25">REALIDAD</span>
+          <span style="font-size: 17px; line-height: 1.55">No hay una edad mínima. Lo que se evalúa es la pensión vitalicia y su documentación.</span>
+          <span style="margin-top: auto; font-size: 11px; color: #c4c4c4">La disponibilidad depende de la normativa vigente y de cada caso.</span>
+        </div>
+        <span style="padding: 6px 10px; border-radius: 999px; background: rgba(255,106,61,0.12); color: #FF6A3D; font-size: 12px; font-weight: 600">Legal claim: needs the attorney’s check before approval</span>
+      </section>
+
+      <section aria-label="Edit slide" style="flex: 1 1 300px; min-width: 0; display: flex; flex-direction: column; gap: 12px; padding: 18px; border: 1px solid #2C2C30; border-radius: 12px; background: #141416">
+        <h2 style="margin: 0; font-size: 16px">Slide 2</h2>
+        <label for="hl" style="font-size: 13px; color: #A6A39D">Myth</label>
+        <input id="hl" value="“Necesito tener 65 años.”" style="padding: 10px 12px; border: 1px solid #2C2C30; border-radius: 8px; background: #0B0B0C; color: #F4F2EE; font: inherit">
+        <label for="bd" style="font-size: 13px; color: #A6A39D">Fact</label>
+        <textarea id="bd" rows="3" style="padding: 10px 12px; border: 1px solid #2C2C30; border-radius: 8px; background: #0B0B0C; color: #F4F2EE; font: inherit; resize: none">No hay una edad mínima. Lo que se evalúa es la pensión vitalicia y su documentación.</textarea>
+        <div style="display: flex; justify-content: space-between; font-size: 13px"><span style="color: #A6A39D">Template</span><span>Myth / fact · Legality</span></div>
+        <div style="display: flex; justify-content: space-between; font-size: 13px"><span style="color: #A6A39D">Background</span><span>Solid · Verde 200</span></div>
+        <span style="font-size: 13px; color: #A6A39D">Ask the AI</span>
+        <div style="display: flex; flex-wrap: wrap; gap: 6px; font-size: 12px">
+          <button style="padding: 7px 10px; border: 1px solid #2C2C30; border-radius: 999px; background: transparent; color: #F4F2EE; font: inherit; cursor: pointer">Shorter</button>
+          <button style="padding: 7px 10px; border: 1px solid #2C2C30; border-radius: 999px; background: transparent; color: #F4F2EE; font: inherit; cursor: pointer">English version</button>
+          <button style="padding: 7px 10px; border: 1px solid #2C2C30; border-radius: 999px; background: transparent; color: #F4F2EE; font: inherit; cursor: pointer">Add a photo slide</button>
+          <button style="padding: 7px 10px; border: 1px solid #2C2C30; border-radius: 999px; background: transparent; color: #F4F2EE; font: inherit; cursor: pointer">Apply style to all</button>
+        </div>
+      </section>
+    </div>
+
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1000}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {};
+  }
+}
+</script>
+</body>
+</html>
