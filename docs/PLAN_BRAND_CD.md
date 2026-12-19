@@ -229,7 +229,8 @@ Answered 12-19-2026. "As recommended" means the recommendation in the table stan
 | D16 | **Mock adapters only for now.** No live Meta, LinkedIn or TikTok calls and no app review work. Adapter interfaces stay so live ones can be added later. Same for Pulse sources (D18): mock collectors with realistic sample data. |
 | Rest | As recommended, with these implementation changes: |
 | D2 | **npm workspaces** instead of pnpm + Turborepo (pnpm is not installed in this container; fewer tools to rebuild). |
-| D3/D7/D8/D24/D30 | As recommended. Firebase calls run against the **local emulators and a repository interface with an in-memory mock**; no Firebase project exists yet, so staging/prod are documented, not created. |
+| D3/D7/D8/D24/D30 | As recommended. Tests run against the local emulators; the in-memory repo stays for demo mode. |
+| Firebase project | Brand CD lives inside the existing shared project `nonprod-782ef` (decided 12-19-2026): Firestore database `brand-cd`, Storage bucket `nonprod-782ef-brand-cd`, Identity Platform tenant for a separate user list, custom claims prefixed `bcd_`. Users are a separate population from the other apps. |
 | Language | Spanish UI strings written by me; canvas dates unified to a fixed "today" (Wed 12-16-2026 on Home, week of 12-21 to 12-27 on Calendar kept as the "next week" view). |
 | Git | Repo initialised by me; commits follow the global commit rules; I do not push. |
 
@@ -247,7 +248,7 @@ Last updated 12-19-2026. Details of what was and was not verified: `docs/VALIDAT
 |-------|--------|-------------|--------------|
 | P0 Canvas + plan | Done | Plan, decisions, logos | |
 | P1 Shell + all screens (mock) | **Done, one criterion open** | Monorepo, CI files, tokens with contrast guard, shell, 15 screens in es/en, brand look toggle, PWA, 91 E2E/a11y tests | Automated pixel comparison with the canvas; Spanish versions of seed content |
-| P2 Auth, roles, brand kit | **Partial** | Role matrix, Firestore/Storage rules + 9 emulator tests, signed approver links (expiry, revoke, brand scope), brand-kit extractor (schema-validated, falls back to manual) | Firebase project; sign-in UI; Firestore repo behind `Repo`; invites; wire extractor to the upload; real approver route |
+| P2 Auth, roles, brand kit | **Mostly done, emulator-verified** | Identity Platform tenant sign-in (email link, Google), auth gate, prefixed claims `bcd_*`, role matrix, rules + tests, `FirestoreRepo` behind `Repo`, signed and revocable approver links with API routes and live phone screen, grant-access and seed scripts, brand-kit extractor, `docs/DEPLOY.md` | Run against the real project; UI to invite members and create approver links; wire the extractor to the brand-guide upload; proposals/trends/members in Firestore |
 | P3 Ideas, proposals, plan | **Partial** | UI with mock; `suggestIdeas`, `brandCheck` (deterministic + model pass, blocks "!"), usage budget meter, provider switch (Claude default, OpenAI, Google) | Call the AI layer from the UI via server routes (needs auth first); month-fill generation; eval fixtures |
 | P4 Studio + carousel | **Partial** | Studio and Carousel UI; EDL type and schema; **real worker**: Whisper transcription, silence cut, captions, B-roll, music, 3 aspect ratios (tested end to end) | Upload to storage, job queue, LLM-driven re-cut, UI-to-worker wiring, slide rendering to images |
 | P5 Approval, calendar, publishing | **Partial** | Calendar, Publish, phone approval UI; post state machine; publish gate; mock publish adapters; idempotent scheduler tick | Real approval link flow, reminders, Cloud Scheduler job, live adapters (out of scope by D16) |
