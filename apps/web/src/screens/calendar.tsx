@@ -4,6 +4,7 @@ import { useFormatter, useTranslations } from "next-intl";
 import { BEST_TIMES, CALENDAR_WEEK_START, type Post } from "@brandcd/domain";
 import { LinkButton, Button, Card, PageHeader, Pill, cx } from "@/components/ui";
 import { Link } from "@/i18n/navigation";
+import { ApproverLinks } from "@/components/approver-links";
 import { SHORT } from "@/components/shell";
 import { useCurrentBrand, useData, useRepo } from "@/lib/providers";
 
@@ -109,6 +110,8 @@ export function CalendarScreen() {
           <LinkButton href={`/b/${brand.id}/states`}>{t("holdLink")}</LinkButton>
         </section>
       )}
+
+      <ApproverLinks brandId={brand.id} />
 
       <div className="flex flex-wrap items-start gap-6">
         <section aria-labelledby="wait-h" className="flex min-w-0 flex-[1_1_340px] flex-col gap-3">
