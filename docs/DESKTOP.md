@@ -1,6 +1,6 @@
 # Desktop app (Linux, Tauri 2)
 
-Status 12-20-2026: the render guard is built and tested (Rust, including a real FFmpeg render). The Tauri shell is written but **has not been compiled yet**, because this machine lacks the WebKitGTK development packages and `sudo` needs a password. Step 1 below fixes that.
+Status 12-20-2026: the render guard is built and tested (Rust, including a real FFmpeg render). The Tauri shell compiles (`cargo check`), `npx tauri build --bundles rpm` produced `Brand CD-0.1.0-1.x86_64.rpm` (3.8 MiB, depends on `/usr/bin/ffmpeg`, WebKitGTK 4.1 and GTK 3) and the release binary starts and stays open. **Not verified:** the rpm was not installed with `dnf`, and the "pick footage" and "render locally" buttons were not clicked inside the window; only the guard behind them is tested.
 
 ## What it is
 `apps/desktop` opens the Brand CD web app in a native window and adds two commands the browser cannot do safely:
@@ -32,10 +32,10 @@ Decision D24 asked for the UI to be reused. The web app has server routes (AI, a
 4. Test the guard (no graphics libraries needed): `cd apps/desktop && cargo test -p render-guard`.
 5. Start the web app in another terminal: `npm run dev` (it listens on port 3000).
 6. Try the desktop window: `cd apps/desktop && npx tauri dev`.
-7. Build the rpm: `cd apps/desktop && npx tauri build --bundles rpm`. The file is in `apps/desktop/target/release/bundle/rpm/`.
+7. Build the rpm: `cd apps/desktop && npx tauri build --bundles rpm`. The file is in `apps/desktop/target/release/bundle/rpm/` (its name has a space: `Brand CD-0.1.0-1.x86_64.rpm`).
 
 ## Install, run, uninstall
-- Install: `sudo dnf install ./Brand-CD-0.1.0-1.x86_64.rpm`
+- Install: `sudo dnf install "./Brand CD-0.1.0-1.x86_64.rpm"`
 - Run: open "Brand CD" from the applications menu.
 - Uninstall: `sudo dnf remove brand-cd-desktop`
 

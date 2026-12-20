@@ -22,7 +22,7 @@ Two real bugs were found only by the live journey and are fixed: a fresh sign-in
 - **Seed content** that came from the canvas in English (proposal titles, idea notes, shot lists) stays English in `/es`. UI chrome is fully bilingual.
 - **Real Firebase** was exercised by hand by the owner (tenant sign-in with Google, brands from `brand-cd`, grant-access, seed). The email-link sign-in, the Studio uploads to the real bucket and the server AI routes were only run against emulators or fakes.
 - **No live AI calls.** The Claude/OpenAI/Google providers and `/api/ai/*` are tested with faked HTTP. The first real call needs the owner's keys in `.env.local`; it should be done once as a smoke test.
-- **Desktop (P8) is not compiled.** The render guard crate builds and passes its tests, but the Tauri shell (`apps/desktop/src-tauri`) needs system libraries that need `sudo` (see `docs/DESKTOP.md`). The Tauri v2 API calls in `main.rs` are unverified until `cargo check -p brand-cd-desktop` passes. No rpm was built.
+- **Desktop (P8):** `cargo check` passes and `tauri build --bundles rpm` builds the rpm; the binary starts and stays open for 8 s. The rpm was not installed and the Studio buttons (pick footage, render locally) were not clicked in the window. No deb or AppImage was built.
 - **All integrations are mocks (D16).** Publishing, inbox, insights and Pulse sources are simulated.
 - **Not built:** carousel slide-to-image rendering, reminders (no email), LLM-driven re-cut in Studio, deb and AppImage, desktop icons, local whisper.cpp inside the desktop app.
 - **Cloud Scheduler and the worker** were never deployed. The endpoints and the worker loop are tested locally only (`docs/DEPLOY.md` sections 10 and 11).
