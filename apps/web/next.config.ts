@@ -11,6 +11,8 @@ const withNextIntl = createNextIntlPlugin("./src/i18n/request.ts");
 const publicEnv = Object.fromEntries(Object.entries(process.env).filter(([k, v]) => k.startsWith("NEXT_PUBLIC_") && v !== undefined)) as Record<string, string>;
 const config: NextConfig = {
   env: publicEnv,
+  // E2E runs its own dev server beside the developer's (Next allows one per distDir).
+  distDir: process.env.NEXT_DIST_DIR ?? ".next",
   transpilePackages: ["@brandcd/tokens", "@brandcd/domain", "@brandcd/adapters", "@brandcd/ai"],
   reactStrictMode: true,
   agentRules: false,

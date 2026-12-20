@@ -19,5 +19,7 @@ export default defineConfig({
     { name: "desktop", use: { ...devices["Desktop Chrome"], viewport: { width: 1440, height: 1000 } }, testIgnore: /phone/ },
     { name: "phone", use: { ...devices["Pixel 7"], defaultBrowserType: "chromium" }, testMatch: /phone/ },
   ],
-  webServer: { command: process.env.CI ? `npm run build && npx next start -p ${port}` : `npx next dev -p ${port}`, port, reuseExistingServer: !process.env.CI, timeout: 240_000 },
+  webServer: { command: process.env.CI ? `npm run build && npx next start -p ${port}` : `npx next dev -p ${port}`, port, reuseExistingServer: !process.env.CI, timeout: 240_000,
+    // E2E runs the mock demo. Process env beats .env.local, so a developer's real Firebase settings never leak into tests.
+    env: { NEXT_PUBLIC_AUTH_REQUIRED: "0", NEXT_PUBLIC_USE_EMULATORS: "0", NEXT_DIST_DIR: ".next-e2e" } },
 });
