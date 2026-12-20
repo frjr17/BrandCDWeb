@@ -47,3 +47,14 @@ test("a new brand can be created and every screen opens for it without crashing"
   }
   expect(errors).toEqual([]);
 });
+
+test("Ask Approver to check: a clean draft goes to the client, a flagged one is blocked", async ({ page }) => {
+  await page.goto("/es/b/legality/publish?post=post-draft");
+  await page.getByLabel("Texto", { exact: true }).fill("¡Agende hoy! La disponibilidad depende de la normativa vigente y de cada caso.");
+  await page.getByRole("button", { name: "Pedir al aprobador que revise" }).click();
+  await expect(page.getByRole("status").filter({ hasText: "No se envió" })).toBeVisible();
+  await page.getByLabel("Texto", { exact: true }).fill("Agende su consulta para revisar los requisitos vigentes de su visa. La disponibilidad depende de la normativa vigente y de cada caso.");
+  await page.getByRole("button", { name: "Pedir al aprobador que revise" }).click();
+  await expect(page.getByRole("status").filter({ hasText: "espera la aprobación" })).toBeVisible();
+  await expect(page.getByRole("button", { name: "Pedir al aprobador que revise" })).toHaveCount(0);
+});

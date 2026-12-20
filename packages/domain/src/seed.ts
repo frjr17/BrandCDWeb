@@ -106,6 +106,7 @@ export const POSTS: Post[] = [
     caption: "Mito 1: “Necesito tener 65 años.” Realidad: no hay una edad mínima. Agende su consulta. La disponibilidad depende de la normativa vigente y de cada caso." },
   { id: "post-advisors", brandId: L, kind: "text", title: "For advisors referring retirees", networks: ["linkedin"], state: "ready_for_client", scheduledAt: "2026-12-28T08:00",
     caption: "Tres mitos sobre la Visa de Pensionado que sus clientes repiten. La disponibilidad depende de la normativa vigente y de cada caso." },
+  { id: "post-draft", brandId: L, kind: "text", title: "Borrador: requisitos de la visa de pensionado", networks: ["linkedin"], state: "draft", scheduledAt: "2026-12-30T08:00", caption: "Agende su consulta para revisar los requisitos vigentes de su visa. La disponibilidad depende de la normativa vigente y de cada caso." },
   { id: "post-sa", brandId: L, kind: "carousel", title: "Sociedad anónima: 3 errores", networks: ["linkedin"], state: "approved", scheduledAt: "2026-12-21T09:00", caption: "Tres errores al abrir una sociedad anónima." },
   { id: "post-story", brandId: L, kind: "story", title: "Story: horario de fin de año", networks: ["instagram"], state: "approved", scheduledAt: "2026-12-23T12:00", caption: "Horario de fin de año." },
   { id: "post-xmas", brandId: L, kind: "card", title: "Feliz Navidad (brand card)", networks: ["instagram", "facebook", "linkedin"], state: "approved", scheduledAt: "2026-12-25T10:00", caption: "Les deseamos una feliz Navidad." },

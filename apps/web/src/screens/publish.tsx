@@ -3,6 +3,7 @@ import { useMemo, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { useFormatter, useTranslations } from "next-intl";
 import { canPublish, checkText, detectClaims, type Network, type Post } from "@brandcd/domain";
+import { useAi } from "@/lib/ai-client";
 import { Button, Card, Label, Input, LinkButton, PageHeader, Textarea, cx } from "@/components/ui";
 import { useCurrentBrand, useData, useRepo } from "@/lib/providers";
 
@@ -26,6 +27,8 @@ export function PublishScreen() {
   const [covers, setCovers] = useState<Partial<Record<Network, number>>>({});
   const [log, setLog] = useState(INITIAL_LOG);
   const [status, setStatus] = useState("");
+  const ai = useAi();
+  const [checking, setChecking] = useState(false);
   if (!brand) return null;
   if (!post) {
     return (
@@ -50,6 +53,20 @@ export function PublishScreen() {
     if (post.state === "approved") repo.setPostState(post.id, "scheduled");
     setStatus(t("scheduledMsg", { count: post.networks.length }));
   };
+  /** "Ask Approver to check" (D15): brand rules and claims first; only a clean post goes to the client. */
+  const askCheck = async () => {
+    setChecking(true); setStatus(t("checking"));
+    let blocked = fixes > 0;
+    if (ai.live) {
+      const r = await ai.call<{ blocked: boolean }>("brand-check", { brandId: brand.id, text: post.caption });
+      if (r && r.ok) blocked = blocked || r.result.blocked;
+    }
+    if (blocked) { setChecking(false); setStatus(t("sendBlocked")); return; }
+    if (post.state !== "needs_check") { repo.setPostState(post.id, "needs_check"); await new Promise((r) => setTimeout(r, 60)); }
+    repo.setPostState(post.id, "ready_for_client");
+    setChecking(false); setStatus(t("sentToApprover"));
+  };
+  const canAsk = ["draft", "needs_check", "changes_requested"].includes(post.state);
   const hook = post.caption.split(" ").slice(0, 7).join(" ");
   const tiktokClash = /\d+\s*años/i.test(post.caption);
   const note = (n: Network): { ok: boolean; text: string } =>
@@ -59,6 +76,7 @@ export function PublishScreen() {
     <>
       <PageHeader kicker={t("kicker", { kind: tc(`kind.${post.kind}`), time: post.durationSec ? `0:${String(post.durationSec).padStart(2, "0")}` : "-", state: tc(`state.${post.state}`) })} title={t("title")}>
         <span className="text-[13px] text-muted">{f.dateTime(when, { weekday: "short", month: "short", day: "numeric", hour: "numeric", minute: "2-digit", timeZone: "UTC" })}</span>
+        {canAsk && <Button variant="primary" disabled={checking} onClick={askCheck}>{t("askCheck")}</Button>}
         <Button variant="primary" disabled={!approvedOk || post.state === "scheduled"} aria-describedby="gate" onClick={schedule}>
           {post.state === "scheduled" ? t("scheduledBtn") : t("scheduleAll", { count: post.networks.length })}
         </Button>

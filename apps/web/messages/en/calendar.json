@@ -90,5 +90,6 @@
   "linkRevoked": "revoked",
   "linkExpired": "expired",
   "linkRevoke": "Revoke",
-  "linksNone": "No links yet."
+  "linksNone": "No links yet.",
+  "approveByClient": "Only the approver can approve. Share a link from “Approver links”."
 }

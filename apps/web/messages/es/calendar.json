@@ -90,5 +90,6 @@
   "linkRevoked": "revocado",
   "linkExpired": "vencido",
   "linkRevoke": "Revocar",
-  "linksNone": "Todavía no hay enlaces."
+  "linksNone": "Todavía no hay enlaces.",
+  "approveByClient": "Solo el aprobador puede aprobar. Compártele un enlace desde “Enlaces para el aprobador”."
 }

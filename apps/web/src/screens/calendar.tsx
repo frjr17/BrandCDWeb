@@ -4,6 +4,7 @@ import { useFormatter, useTranslations } from "next-intl";
 import { BEST_TIMES, CALENDAR_WEEK_START, type Post } from "@brandcd/domain";
 import { LinkButton, Button, Card, PageHeader, Pill, cx } from "@/components/ui";
 import { Link } from "@/i18n/navigation";
+import { useSession } from "@/lib/auth";
 import { ApproverLinks } from "@/components/approver-links";
 import { SHORT } from "@/components/shell";
 import { useCurrentBrand, useData, useRepo } from "@/lib/providers";
@@ -18,6 +19,7 @@ const tone = (s: Post["state"]) => (s === "ready_for_client" ? "accent" : s === 
 const dot = { accent: "bg-accent", ok: "bg-ok", muted: "bg-muted", warn: "bg-warn", line: "bg-line" } as const;
 
 export function CalendarScreen() {
+  const { session } = useSession();
   const t = useTranslations("calendar");
   const f = useFormatter();
   const brand = useCurrentBrand();
@@ -46,6 +48,7 @@ export function CalendarScreen() {
     : `${f.dateTime(start, { month: "short", day: "numeric", timeZone: "UTC" })} – ${f.dateTime(addDays(start, 6), { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" })}`;
   const exp = waiting.find((p) => p.id === selected) ?? waiting[0];
 
+  const staffLive = session.status === "ready" && session.role !== "approver"; // D6: with real accounts only the approver approves
   const approve = (p: Post) => { repo.setPostState(p.id, "approved"); repo.setPostState(p.id, "scheduled"); setStatus(t("approvedMsg", { title: p.title })); };
   const request = (p: Post) => { repo.setPostState(p.id, "changes_requested"); setStatus(t("changesMsg", { title: p.title })); };
   const autoFill = () => {
@@ -133,7 +136,8 @@ export function CalendarScreen() {
                 <span className="px-2.5 text-muted">{t("adapted")}</span>
               </div>
               <div className="flex flex-wrap gap-2.5">
-                <Button variant="primary" className="flex-[1_1_120px]" onClick={() => approve(p)}>{t("approve")}</Button>
+                {staffLive ? <p className="m-0 flex-[1_1_200px] text-xs text-muted">{t("approveByClient")}</p>
+                  : <Button variant="primary" className="flex-[1_1_120px]" onClick={() => approve(p)}>{t("approve")}</Button>}
                 <LinkButton href={`/b/${brand.id}/studio`} className="flex-[1_1_120px]">{t("openEditor")}</LinkButton>
                 <Button className="flex-[1_1_120px]" onClick={() => request(p)}>{t("request")}</Button>
               </div>
