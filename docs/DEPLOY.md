@@ -12,10 +12,12 @@ Written 12-19-2026. Project: `nonprod-782ef` (shared with other apps). Brand CD 
 **What is verified and what is not.** The rules, claims logic, Firestore repo and approval links are tested against the *local emulators* (`npm run test:rules`). Nothing has been run against `nonprod-782ef` itself: the deploy commands below are untested on the real project. Run them yourself and read their output before trusting them.
 
 ## 1. Authentication (Identity Platform with a tenant)
-1. Firebase console → Authentication → Settings → upgrade to **Identity Platform** (free up to 50,000 monthly active users).
-2. Authentication → Settings → **Multi-tenancy** → turn it on → create a tenant named `brandcd`. Copy its id (looks like `brandcd-abc12`).
-3. Inside that tenant enable the sign-in methods: **Email link (passwordless)** and **Google**.
-4. Authentication → Settings → **Authorized domains**: add the domain where the app will run (`localhost` is there already).
+Multi-tenancy is **not** in the Firebase console. It lives in the Google Cloud console (menu names may drift; if one is missing, look for the closest match).
+1. Firebase console → Authentication → Settings. Items with a blue lock (Blocking functions, User activity logging) mean the project is not on Identity Platform yet. Click one and accept **Upgrade** (needs the Blaze plan; free up to 50,000 monthly active users).
+2. Google Cloud console → Identity Platform → **Settings** → **Security** tab → turn on **Allow tenants** (multi-tenancy) → save. Direct link: https://console.cloud.google.com/customer-identity/settings?project=nonprod-782ef
+3. Same console → **Tenants** → **Create tenant**, name it `brandcd`. Copy its **Tenant ID** (looks like `brandcd-abc12`).
+4. Open the tenant → its sign-in providers → enable **Email/Password with email link (passwordless)** and **Google** (Google asks for the same client id and secret you can see in Firebase → Authentication → Sign-in method → Google).
+5. Firebase console → Authentication → Settings → **Authorised domains** (project-wide): add the domain where the app will run. `localhost` is already there.
 
 ## 2. Variables in `.env.local`
 Copy the new keys from `.env.example` and fill them (values never go in git):
