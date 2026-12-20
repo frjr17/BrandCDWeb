@@ -18,3 +18,13 @@ export async function requireMember(req: Request): Promise<Authed> {
   if (!member) throw new HttpError(403, "forbidden");
   return { uid: decoded.uid, email: decoded.email, member };
 }
+
+/** Runs a handler and turns the known errors into JSON responses; anything else is a logged 500. */
+export async function guarded(fn: () => Promise<Response>): Promise<Response> {
+  try { return await fn(); } catch (e) {
+    const known = e as { status?: number; code?: string };
+    if (typeof known.status === "number" && typeof known.code === "string") return Response.json({ error: known.code }, { status: known.status });
+    console.error("route error", e instanceof Error ? e.message : e);
+    return Response.json({ error: "server-error" }, { status: 500 });
+  }
+}
