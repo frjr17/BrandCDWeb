@@ -138,5 +138,15 @@
       "starting": "iniciando",
       "retrying": "reintentando"
     }
+  },
+  "desktop": {
+    "title": "Exportar en este computador",
+    "note": "Usa el FFmpeg de tu equipo. El video no se sube a ningún lado y queda en la carpeta Videos/Brand CD.",
+    "pick": "Elegir el material",
+    "missing": "falta un archivo",
+    "render": "Exportar aquí",
+    "working": "Exportando…",
+    "done": "Listo: {path}",
+    "error": "No se pudo exportar: {error}"
   }
 }

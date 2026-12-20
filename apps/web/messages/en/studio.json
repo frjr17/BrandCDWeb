@@ -138,5 +138,15 @@
       "starting": "starting",
       "retrying": "retrying"
     }
+  },
+  "desktop": {
+    "title": "Export on this computer",
+    "note": "Uses your computer's FFmpeg. The video is not uploaded anywhere and is saved in Videos/Brand CD.",
+    "pick": "Choose the footage",
+    "missing": "a file is missing",
+    "render": "Export here",
+    "working": "Exporting…",
+    "done": "Done: {path}",
+    "error": "Could not export: {error}"
   }
 }

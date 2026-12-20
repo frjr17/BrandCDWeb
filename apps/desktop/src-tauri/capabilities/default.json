@@ -1,1 +1,8 @@
-{ "identifier": "main", "windows": ["main"], "permissions": ["core:default", "shell:allow-execute", "shell:allow-spawn"] }
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "remote-web",
+  "description": "The Brand CD web app (and only it) may pick footage and render locally. Add the production origin here when it exists.",
+  "windows": ["main"],
+  "remote": { "urls": ["http://localhost:*/*", "http://127.0.0.1:*/*"] },
+  "permissions": ["allow-pick-footage", "allow-render-local"]
+}

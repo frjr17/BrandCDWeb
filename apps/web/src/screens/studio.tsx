@@ -3,6 +3,7 @@ import { useEffect, useMemo, useRef, useState, type KeyboardEvent, type MouseEve
 import { useTranslations } from "next-intl";
 import { useParams } from "next/navigation";
 import { STUDIO } from "@brandcd/domain";
+import { DesktopRender } from "@/components/desktop-render";
 import { StudioJob } from "@/components/studio-job";
 import { useStudioCloud } from "@/lib/studio-cloud";
 import { useCurrentBrand } from "@/lib/providers";
@@ -213,6 +214,7 @@ export function StudioScreen() {
               setLiveMsg(""); void cloud.startAutoEdit({ clip, aspect, maxSec: 45, lang: brand?.contentLanguage ?? "es" });
             }}>{working ? t("ai.recutting") : t("ai.recut")}</Button>
           {liveMsg && <p role="alert" className="m-0 text-sm text-warn">{liveMsg}</p>}
+          <DesktopRender edl={cloud.job?.status === "done" && cloud.job.type === "autoedit" && cloud.job.result?.edl ? cloud.job.result.edl : edl} title={brand?.name ?? "reel"} />
           {cloud.live && <StudioJob job={cloud.job} clips={cloud.clips} onRender={cloud.startRender} getUrl={cloud.url} />}
           <div aria-live="polite">
             {!cloud.live && job.status !== "idle" && (
