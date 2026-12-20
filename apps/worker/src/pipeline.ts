@@ -1,5 +1,5 @@
 import type { EditDecision, EditList } from "@brandcd/domain";
-import { ASPECT_SIZE, parseEdl } from "./edl";
+import { ASPECT_SIZE, parseEdl } from "@brandcd/edl";
 import { probe } from "./ffmpeg";
 import { detectSilences, keepSpans } from "./silence";
 import type { TranscriptionProvider } from "./transcribe";

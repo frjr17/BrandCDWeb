@@ -1,0 +1,12 @@
+{
+  "name": "@brandcd/edl",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Edit decision list: schema, SRT and the pure EDL -> ffmpeg arguments function. Browser safe (no Node imports); shared by the web app, the cloud worker and the desktop app.",
+  "type": "module",
+  "main": "src/index.ts",
+  "types": "src/index.ts",
+  "dependencies": { "@brandcd/domain": "*", "zod": "4.6.7" },
+  "devDependencies": { "typescript": "5.9.3", "vitest": "5.1.2" },
+  "scripts": { "typecheck": "tsc -p .", "test": "vitest run --passWithNoTests" }
+}

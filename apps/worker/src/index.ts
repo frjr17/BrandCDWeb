@@ -1,4 +1,4 @@
-export * from "./edl";
+export * from "@brandcd/edl";
 export * from "./render";
 export * from "./pipeline";
 export * from "./silence";

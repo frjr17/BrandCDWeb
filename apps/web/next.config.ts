@@ -13,7 +13,7 @@ const config: NextConfig = {
   env: publicEnv,
   // E2E runs its own dev server beside the developer's (Next allows one per distDir).
   distDir: process.env.NEXT_DIST_DIR ?? ".next",
-  transpilePackages: ["@brandcd/tokens", "@brandcd/domain", "@brandcd/adapters", "@brandcd/ai"],
+  transpilePackages: ["@brandcd/tokens", "@brandcd/domain", "@brandcd/adapters", "@brandcd/ai", "@brandcd/edl"],
   reactStrictMode: true,
   agentRules: false,
   experimental: { agentUpgrade: false },
