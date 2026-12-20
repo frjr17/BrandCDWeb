@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-render-local"
+description = "Enables the render_local command without any pre-configured scope."
+commands.allow = ["render_local"]
+
+[[permission]]
+identifier = "deny-render-local"
+description = "Denies the render_local command without any pre-configured scope."
+commands.deny = ["render_local"]
