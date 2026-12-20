@@ -17,6 +17,7 @@
     "test": "npm run test --workspaces --if-present",
     "e2e": "npm run e2e -w @brandcd/web",
     "emulators": "firebase emulators:start",
-    "test:rules": "firebase emulators:exec --config firebase.emulators.json --only firestore,storage --project brand-cd-rules \"vitest run --config tests/vitest.rules.config.ts\""
+    "test:rules": "firebase emulators:exec --config firebase.emulators.json --only firestore,storage --project brand-cd-rules \"vitest run --config tests/vitest.rules.config.ts\"",
+    "e2e:live": "firebase emulators:exec --config firebase.emulators.json --only auth,firestore,storage --project demo-brandcd \"playwright test -c apps/web/playwright.live.config.ts\""
   }
 }
