@@ -1,5 +1,5 @@
 import { collection, deleteDoc, doc, onSnapshot, query, setDoc, updateDoc, where, type Firestore, type Unsubscribe } from "firebase/firestore";
-import { initialState, transition, edit as editPost, type Brand, type Idea, type Role, type Post, type PostState, type Repo, type State, type Thread } from "@brandcd/domain";
+import { initialState, transition, edit as editPost, type Brand, type Idea, type Role, type Post, type PostState, type Repo, type State, type Thread, type TrendItem } from "@brandcd/domain";
 
 /**
  * Firestore implementation of the Repo seam (D3). Layout in the `brand-cd` database:
@@ -25,7 +25,18 @@ export function createFirestoreRepo(db: Firestore, brandIds: string[] | "all", o
 
   // Approvers may only list posts waiting on them (rules require the same filter) and never read ideas or threads.
   const APPROVER_VISIBLE = ["ready_for_client", "approved", "changes_requested", "scheduled", "published"];
+  // Scored trends live per brand (server job); merge them by trend id so each brand's fit/why sits on one TrendItem.
+  const liveTrends: Record<string, TrendItem[]> = {};
+  const mergeTrends = () => {
+    const by = new Map<string, TrendItem>();
+    for (const list of Object.values(liveTrends)) for (const t of list) { const c = by.get(t.id); by.set(t.id, c ? { ...c, fit: { ...c.fit, ...t.fit }, why: { ...c.why, ...t.why }, filteredFor: [...new Set([...(c.filteredFor ?? []), ...(t.filteredFor ?? [])])] } : t); }
+    if (by.size > 0) set({ ...s, trends: [...by.values()] });
+  };
   const watchBrand = (id: string) => {
+    if (role !== "approver") unsub.push(onSnapshot(collection(db, `brands/${id}/trends`), (snap) => {
+      liveTrends[id] = snap.docs.map((d) => { const x = d.data() as TrendItem & { hidden?: boolean }; return { ...x, id: d.id, filteredFor: x.hidden ? [id] : x.filteredFor }; });
+      mergeTrends();
+    }, err));
     const kinds = role === "approver" ? (["posts"] as const) : (["ideas", "posts", "threads"] as const);
     for (const kind of kinds) {
       const col = collection(db, `brands/${id}/${kind}`);

@@ -2,11 +2,39 @@
   "kicker": "{brand} · Pulse · {updated} · {sample}",
   "updated": "Updated 12 min ago",
   "title": "What’s moving this week",
-  "scope": { "label": "Scope", "pa": "Panamá", "latam": "Latin America", "world": "World" },
-  "tabs": { "label": "Type", "all": "All · {count}", "news": "News", "topic": "Topics", "sound": "Sounds", "style": "Styles", "format": "Formats" },
-  "kind": { "news": "News", "topic": "Topic", "sound": "Sound", "style": "Style", "format": "Format" },
-  "region": { "pa": "Panamá", "latam": "Latin America", "world": "World" },
-  "velocity": { "rising-fast": "Rising fast", "rising": "Rising", "peaking": "Peaking now", "steady": "Steady" },
+  "scope": {
+    "label": "Scope",
+    "pa": "Panamá",
+    "latam": "Latin America",
+    "world": "World"
+  },
+  "tabs": {
+    "label": "Type",
+    "all": "All · {count}",
+    "news": "News",
+    "topic": "Topics",
+    "sound": "Sounds",
+    "style": "Styles",
+    "format": "Formats"
+  },
+  "kind": {
+    "news": "News",
+    "topic": "Topic",
+    "sound": "Sound",
+    "style": "Style",
+    "format": "Format"
+  },
+  "region": {
+    "pa": "Panamá",
+    "latam": "Latin America",
+    "world": "World"
+  },
+  "velocity": {
+    "rising-fast": "Rising fast",
+    "rising": "Rising",
+    "peaking": "Peaking now",
+    "steady": "Steady"
+  },
   "best": "BEST FIT RIGHT NOW",
   "fit": "Fit",
   "why": "Why it fits {brand}: {why}",
@@ -14,13 +42,41 @@
   "spark": "{title}: mentions went from {first} to {last} over {count} days, {velocity}",
   "list": "Trends",
   "empty": "Nothing here for this scope and type.",
-  "actions": { "idea": "Turn into an idea", "inIdeas": "Already in your ideas", "draft": "Draft a reel now", "studio": "Use in Studio", "carousel": "Apply to a template", "added": "Added to your ideas." },
-  "hidden": { "label": "Not for this brand", "title": "HIDDEN FOR {brand} · {count}", "body": "Dance challenges, meme sounds and celebrity news are filtered out by the brand kit.", "show": "Show anyway", "hide": "Hide them again" },
+  "actions": {
+    "idea": "Turn into an idea",
+    "inIdeas": "Already in your ideas",
+    "draft": "Draft a reel now",
+    "studio": "Use in Studio",
+    "carousel": "Apply to a template",
+    "added": "Added to your ideas."
+  },
+  "hidden": {
+    "label": "Not for this brand",
+    "title": "HIDDEN FOR {brand} · {count}",
+    "body": "Dance challenges, meme sounds and celebrity news are filtered out by the brand kit.",
+    "show": "Show anyway",
+    "hide": "Hide them again"
+  },
   "alerts": {
     "title": "Alerts",
-    "threshold": "Notify me when", "thresholdOption": "Fit {n}+ and rising fast",
-    "digest": "Weekly digest", "digestOff": "Off", "digestMon": "Mondays, 8:00 a.m.", "digestFri": "Fridays, 4:00 p.m.",
-    "client": "Send digest to client", "on": "On", "off": "Off"
+    "threshold": "Notify me when",
+    "thresholdOption": "Fit {n}+ and rising fast",
+    "digest": "Weekly digest",
+    "digestOff": "Off",
+    "digestMon": "Mondays, 8:00 a.m.",
+    "digestFri": "Fridays, 4:00 p.m.",
+    "client": "Send digest to client",
+    "on": "On",
+    "off": "Off"
   },
-  "sources": { "title": "Watching", "body": "Google Trends · YouTube charts · TikTok Creative Center · Instagram hashtags and 5 competitors · Pinterest Trends · Panamá news and official notices", "edit": "Edit what Pulse watches" }
+  "sources": {
+    "title": "Watching",
+    "body": "Google Trends · YouTube charts · TikTok Creative Center · Instagram hashtags and 5 competitors · Pinterest Trends · Panamá news and official notices",
+    "edit": "Edit what Pulse watches"
+  },
+  "status": {
+    "never": "No real trend data yet.",
+    "updated": "Updated {when}.",
+    "down": "The {source} source is not responding. Showing the latest we have."
+  }
 }

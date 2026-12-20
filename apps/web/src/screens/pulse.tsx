@@ -2,6 +2,7 @@
 import { useMemo, useState } from "react";
 import { useTranslations } from "next-intl";
 import type { TrendItem, TrendKind } from "@brandcd/domain";
+import { PulseStatus } from "@/components/pulse-status";
 import { useCurrentBrand, useData, useRepo } from "@/lib/providers";
 import { Button, Card, Chip, Kicker, Label, LinkButton, PageHeader, cx } from "@/components/ui";
 
@@ -59,6 +60,7 @@ export function PulseScreen() {
           ))}
         </div>
       </PageHeader>
+      <PulseStatus />
 
       <div role="group" aria-label={t("tabs.label")} className="flex flex-wrap gap-1.5">
         {TABS.map((k) => (

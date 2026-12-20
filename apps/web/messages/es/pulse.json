@@ -2,11 +2,39 @@
   "kicker": "{brand} · Pulse · {updated} · {sample}",
   "updated": "Actualizado hace 12 min",
   "title": "Qué se mueve esta semana",
-  "scope": { "label": "Alcance", "pa": "Panamá", "latam": "Latinoamérica", "world": "Mundo" },
-  "tabs": { "label": "Tipo", "all": "Todo · {count}", "news": "Noticias", "topic": "Temas", "sound": "Sonidos", "style": "Estilos", "format": "Formatos" },
-  "kind": { "news": "Noticia", "topic": "Tema", "sound": "Sonido", "style": "Estilo", "format": "Formato" },
-  "region": { "pa": "Panamá", "latam": "Latinoamérica", "world": "Mundo" },
-  "velocity": { "rising-fast": "Sube rápido", "rising": "Sube", "peaking": "En su punto máximo", "steady": "Estable" },
+  "scope": {
+    "label": "Alcance",
+    "pa": "Panamá",
+    "latam": "Latinoamérica",
+    "world": "Mundo"
+  },
+  "tabs": {
+    "label": "Tipo",
+    "all": "Todo · {count}",
+    "news": "Noticias",
+    "topic": "Temas",
+    "sound": "Sonidos",
+    "style": "Estilos",
+    "format": "Formatos"
+  },
+  "kind": {
+    "news": "Noticia",
+    "topic": "Tema",
+    "sound": "Sonido",
+    "style": "Estilo",
+    "format": "Formato"
+  },
+  "region": {
+    "pa": "Panamá",
+    "latam": "Latinoamérica",
+    "world": "Mundo"
+  },
+  "velocity": {
+    "rising-fast": "Sube rápido",
+    "rising": "Sube",
+    "peaking": "En su punto máximo",
+    "steady": "Estable"
+  },
   "best": "MEJOR AJUSTE AHORA",
   "fit": "Ajuste",
   "why": "Por qué encaja con {brand}: {why}",
@@ -14,13 +42,41 @@
   "spark": "{title}: las menciones pasaron de {first} a {last} en {count} días, {velocity}",
   "list": "Tendencias",
   "empty": "No hay nada para este alcance y tipo.",
-  "actions": { "idea": "Convertir en idea", "inIdeas": "Ya está en tus ideas", "draft": "Redactar un reel ahora", "studio": "Usar en Studio", "carousel": "Aplicar a una plantilla", "added": "Añadida a tus ideas." },
-  "hidden": { "label": "No es para esta marca", "title": "OCULTAS PARA {brand} · {count}", "body": "Los retos de baile, los sonidos de memes y las noticias de famosos se filtran según el kit de marca.", "show": "Mostrar de todos modos", "hide": "Volver a ocultarlas" },
+  "actions": {
+    "idea": "Convertir en idea",
+    "inIdeas": "Ya está en tus ideas",
+    "draft": "Redactar un reel ahora",
+    "studio": "Usar en Studio",
+    "carousel": "Aplicar a una plantilla",
+    "added": "Añadida a tus ideas."
+  },
+  "hidden": {
+    "label": "No es para esta marca",
+    "title": "OCULTAS PARA {brand} · {count}",
+    "body": "Los retos de baile, los sonidos de memes y las noticias de famosos se filtran según el kit de marca.",
+    "show": "Mostrar de todos modos",
+    "hide": "Volver a ocultarlas"
+  },
   "alerts": {
     "title": "Alertas",
-    "threshold": "Avisarme cuando", "thresholdOption": "Ajuste {n}+ y subiendo rápido",
-    "digest": "Resumen semanal", "digestOff": "Desactivado", "digestMon": "Lunes, 8:00 a. m.", "digestFri": "Viernes, 4:00 p. m.",
-    "client": "Enviar el resumen al cliente", "on": "Activado", "off": "Desactivado"
+    "threshold": "Avisarme cuando",
+    "thresholdOption": "Ajuste {n}+ y subiendo rápido",
+    "digest": "Resumen semanal",
+    "digestOff": "Desactivado",
+    "digestMon": "Lunes, 8:00 a. m.",
+    "digestFri": "Viernes, 4:00 p. m.",
+    "client": "Enviar el resumen al cliente",
+    "on": "Activado",
+    "off": "Desactivado"
   },
-  "sources": { "title": "Vigilando", "body": "Google Trends · listas de YouTube · TikTok Creative Center · hashtags de Instagram y 5 competidores · Pinterest Trends · noticias y avisos oficiales de Panamá", "edit": "Editar qué vigila Pulse" }
+  "sources": {
+    "title": "Vigilando",
+    "body": "Google Trends · listas de YouTube · TikTok Creative Center · hashtags de Instagram y 5 competidores · Pinterest Trends · noticias y avisos oficiales de Panamá",
+    "edit": "Editar qué vigila Pulse"
+  },
+  "status": {
+    "never": "Todavía no hay datos reales de tendencias.",
+    "updated": "Actualizado {when}.",
+    "down": "La fuente {source} no responde. Mostramos lo último que tenemos."
+  }
 }
