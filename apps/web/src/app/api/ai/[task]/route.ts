@@ -16,7 +16,7 @@ export async function POST(req: Request, ctx: { params: Promise<{ task: string }
       if (!text) return NextResponse.json({ error: "pdf-no-text" }, { status: 422 });
     }
     const out = await runAiTask({ db: adminDb(), env: process.env }, task as AiTaskName, who,
-      { brandId: str(body.brandId), text, brandName: str(body.brandName), count: typeof body.count === "number" ? body.count : undefined });
+      { brandId: str(body.brandId), text, brandName: str(body.brandName), count: typeof body.count === "number" ? body.count : undefined, note: str(body.note), plan: body.plan });
     return NextResponse.json(out);
   } catch (e) {
     if (e instanceof HttpError || e instanceof AiError) return NextResponse.json({ error: e.code }, { status: e.status });

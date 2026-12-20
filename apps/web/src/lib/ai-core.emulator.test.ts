@@ -60,4 +60,19 @@ describe("server AI tasks", () => {
     expect(await e(runAiTask({ db, env: {}, provider: llm(() => "{}") }, "brand-kit", owner, { brandId: "legality", text: "x".repeat(40_001) }))).toBe(413);
     expect(await e(runAiTask({ db, env: {}, provider: llm(() => "{}") }, "nope" as never, owner, { brandId: "legality", text: "x" }))).toBe(404);
   });
+  it("proposals: returns checked proposals and logs the prompt version", async () => {
+    const note = BRANDS.find((b) => b.id === "legality")!.kit.requiredNotes[0] ?? "";
+    const reply = () => JSON.stringify({ proposals: ["reel", "carousel", "text"].map((kind) => ({ kind, title: `Visa ${kind}`, hook: "Usted puede revisar los requisitos.", description: `Consulte su caso. ${note}` })) });
+    const out = await runAiTask({ db, env: {}, provider: billed(50, reply), now: NOW }, "proposals", owner, { brandId: "legality", text: "Visa de pensionado" });
+    expect((out.result as { proposals: { blocked: boolean }[] }).proposals.every((p) => !p.blocked)).toBe(true);
+    const logs = await db.collection("brands/legality/aiLog").where("task", "==", "proposals").get();
+    expect(logs.docs[0]!.data().prompt).toBe("proposals@1");
+  });
+  it("plan-month: validates the plan input and returns the deviation", async () => {
+    const plan = { goal: 10, topics: [{ id: "visas", share: 50 }, { id: "dates", share: 50 }], rhythm: [{ network: "instagram", perWeek: 3 }] };
+    const items = Array.from({ length: 10 }, (_, i) => ({ week: i % 4, day: i % 7, topic: i < 5 ? "visas" : "dates", kind: "reel", network: "instagram", title: `Tema ${i}` }));
+    const out = await runAiTask({ db, env: {}, provider: llm(() => JSON.stringify({ items })), now: NOW }, "plan-month", owner, { brandId: "legality", plan });
+    expect(out.result).toMatchObject({ deviation: 0, withinTolerance: true });
+    await expect(runAiTask({ db, env: {}, provider: llm(() => "{}") }, "plan-month", owner, { brandId: "legality", plan: { goal: 999 } })).rejects.toMatchObject({ code: "plan-invalid" });
+  });
 });
