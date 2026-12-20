@@ -1,17 +1,74 @@
 {
-  "kicker": "All brands · {date}", "title": "Today across your brands", "addBrand": "Add a brand",
+  "kicker": "All brands · {date}",
+  "title": "Today across your brands",
+  "addBrand": "Add a brand",
   "needs": "Needs you today",
   "cards": {
-    "approval": { "tag": "WAITING ON THE CLIENT", "title": "{count} Legality posts need approval", "body": "The first one goes out Tue 6:30 p.m. Send a reminder?" },
-    "disconnected": { "tag": "ACCOUNT DISCONNECTED", "title": "AlDía · Instagram connection expired", "body": "2 scheduled posts are on hold until it’s reconnected." },
-    "pulse": { "tag": "PULSE · RISING FAST", "title": "Pensionado rule changes in the news", "body": "Fits Legality (94). Best window: the next 3–5 days." },
-    "quiet": { "tag": "GONE QUIET", "title": "Pocket Ledger · no posts in 9 days", "body": "The AI drafted 2 ideas to restart it." }
+    "approval": {
+      "tag": "WAITING ON THE CLIENT",
+      "title": "{count} Legality posts need approval",
+      "body": "The first one goes out Tue 6:30 p.m. Send a reminder?"
+    },
+    "disconnected": {
+      "tag": "ACCOUNT DISCONNECTED",
+      "title": "AlDía · Instagram connection expired",
+      "body": "2 scheduled posts are on hold until it’s reconnected."
+    },
+    "pulse": {
+      "tag": "PULSE · RISING FAST",
+      "title": "Pensionado rule changes in the news",
+      "body": "Fits Legality (94). Best window: the next 3–5 days."
+    },
+    "quiet": {
+      "tag": "GONE QUIET",
+      "title": "Pocket Ledger · no posts in 9 days",
+      "body": "The AI drafted 2 ideas to restart it."
+    }
   },
-  "brands": "Your brands", "thisWeek": "This week", "waiting": "Waiting approval", "lastPost": "Last post",
-  "scheduled": "{count} scheduled", "scheduledHold": "{count} scheduled · on hold", "daysAgo": "{count} days ago",
+  "brands": "Your brands",
+  "thisWeek": "This week",
+  "waiting": "Waiting approval",
+  "lastPost": "Last post",
+  "scheduled": "{count} scheduled",
+  "scheduledHold": "{count} scheduled · on hold",
+  "daysAgo": "{count} days ago",
   "addBrandCard": "+ Add a brand: upload its brand guide",
-  "team": "Team and roles", "invite": "Invite", "you": "You",
-  "roles": { "owner": "Owner", "editor": "Editor", "approver": "Approver" },
-  "scopeAll": "all brands", "scopeOnly": "{brand} only",
-  "approverNote": "Approvers sign in with a link on their phone. They see only their brand’s posts and can approve or comment, nothing else."
+  "team": "Team and roles",
+  "invite": "Invite",
+  "you": "You",
+  "roles": {
+    "owner": "Owner",
+    "editor": "Editor",
+    "approver": "Approver"
+  },
+  "scopeAll": "all brands",
+  "scopeOnly": "{brand} only",
+  "approverNote": "Approvers sign in with a link on their phone. They see only their brand’s posts and can approve or comment, nothing else.",
+  "teamLoadFailed": "We could not load the team.",
+  "inviteDemo": "Invitations are not sent in demo mode.",
+  "inviting": "Inviting…",
+  "invited": "Done: {email} now has access. They must sign in to Brand CD with that email.",
+  "inviteEmail": "Person's email",
+  "inviteRole": "Role",
+  "inviteBrand": "Brand",
+  "choose": "Choose a brand",
+  "inviteSend": "Invite",
+  "inviteCancel": "Cancel",
+  "removeConfirm": "Remove access for {name}?",
+  "removed": "Access removed for {name}.",
+  "remove": "Remove",
+  "removeLabel": "Remove {name}",
+  "inviteError": {
+    "failed": "We could not complete that.",
+    "forbidden": "Only the owner of all brands can manage people.",
+    "invalid-email": "That email is not valid.",
+    "invalid-role": "Invalid role.",
+    "approver-one-brand": "An approver belongs to one brand only.",
+    "owner-all-brands": "An owner has access to all brands.",
+    "brands-required": "Choose a brand.",
+    "brand-not-found": "That brand does not exist.",
+    "cannot-demote-self": "You cannot change your own role.",
+    "cannot-remove-self": "You cannot remove yourself.",
+    "unauthenticated": "Please sign in again."
+  }
 }

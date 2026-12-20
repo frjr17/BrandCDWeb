@@ -2,14 +2,15 @@
 import { useFormatter, useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import { useData } from "@/lib/providers";
-import { Button, Card, Kicker, LinkButton, PageHeader, cx } from "@/components/ui";
+import { Kicker, LinkButton, PageHeader, cx } from "@/components/ui";
 import { SHORT } from "@/components/shell";
+import { TeamCard } from "@/components/team-card";
 
 export function HomeScreen() {
   const t = useTranslations("home");
   const tn = useTranslations("shell");
   const f = useFormatter();
-  const { brands, members, posts, today } = useData();
+  const { brands, posts, today } = useData();
   const waiting = posts.filter((p) => p.brandId === "legality" && p.state === "ready_for_client").length;
   const onHold = brands.find((b) => b.expired.length > 0);
   const date = f.dateTime(new Date(`${today}T12:00:00`), { weekday: "long", month: "short", day: "numeric" });
@@ -51,16 +52,7 @@ export function HomeScreen() {
           ))}
           <Link href="/b/legality/brand-kit" className="flex min-h-11 items-center justify-center rounded-r border border-dashed border-line p-4 text-muted no-underline">{t("addBrandCard")}</Link>
         </section>
-        <Card as="section" aria-labelledby="team-h" className="flex flex-[1_1_300px] flex-col gap-3">
-          <div className="flex items-center justify-between"><h2 id="team-h" className="m-0 text-base">{t("team")}</h2><Button>{t("invite")}</Button></div>
-          {members.map((m) => (
-            <div key={m.id} className="flex items-center justify-between gap-2 border-t border-line pt-2.5 text-sm">
-              <span>{m.name === "You" ? t("you") : m.name}</span>
-              <span className="text-muted">{t(`roles.${m.role}`)} · {m.brandIds === "all" ? t("scopeAll") : t("scopeOnly", { brand: brands.find((b) => b.id === (m.brandIds as string[])[0])?.name ?? "" })}</span>
-            </div>
-          ))}
-          <p className="m-0 text-xs text-muted">{t("approverNote")}</p>
-        </Card>
+        <TeamCard />
       </div>
       <Kicker className="sr-only">{tn("nav.home")}</Kicker>
     </>

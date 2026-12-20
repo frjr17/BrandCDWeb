@@ -19,3 +19,15 @@ test("adding an idea shows it in the inbox", async ({ page }) => {
   await page.getByRole("button", { name: /^add idea$/i }).click();
   await expect(page.getByText("Prueba E2E de idea").first()).toBeVisible();
 });
+
+test("home: the invite form opens, is labelled, and says invitations are off in demo mode", async ({ page }) => {
+  await page.goto("/es");
+  const btn = page.locator("button[aria-expanded]", { hasText: "Invitar" });
+  await btn.click();
+  await expect(btn).toHaveAttribute("aria-expanded", "true");
+  await page.getByLabel("Correo de la persona").fill("cliente@legality.com");
+  await page.getByLabel("Rol").selectOption("approver");
+  await page.getByLabel("Marca").selectOption("legality");
+  await page.locator("form").getByRole("button", { name: "Invitar" }).click();
+  await expect(page.getByRole("status").filter({ hasText: "modo demostración" })).toBeVisible();
+});
