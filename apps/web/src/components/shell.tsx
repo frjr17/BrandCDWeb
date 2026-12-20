@@ -3,6 +3,7 @@ import { useState, type ReactNode } from "react";
 import { useTranslations, useLocale } from "next-intl";
 import { Link, usePathname } from "@/i18n/navigation";
 import { useData, useCurrentBrand, useTheme } from "@/lib/providers";
+import { useSession } from "@/lib/auth";
 import { NETWORKS } from "@brandcd/domain";
 import { cx } from "./ui";
 
@@ -11,6 +12,19 @@ export const SHORT: Record<string, string> = { instagram: "IG", tiktok: "TT", li
 
 export function hrefFor(key: (typeof NAV)[number], brandId: string) {
   return key === "home" ? "/" : `/b/${brandId}/${key}`;
+}
+
+/** Only shown when a real member is signed in (not in the mock demo). */
+function SignOut() {
+  const t = useTranslations("shell");
+  const { session, signOut } = useSession();
+  if (session.status !== "ready") return null;
+  return (
+    <div className="flex flex-col gap-1">
+      <span className="truncate text-xs text-muted">{session.user.email}</span>
+      <button type="button" onClick={signOut} className="flex min-h-11 cursor-pointer items-center rounded-rs border border-line bg-transparent px-2.5 text-left text-ink">{t("signOut")}</button>
+    </div>
+  );
 }
 
 function BrandSwitcher() {
@@ -86,6 +100,7 @@ export function AppShell({ children }: { children: ReactNode }) {
             </div>
           </>) : null}
           <LocaleSwitch />
+          <SignOut />
         </div>
       </nav>
       <main id="main" className="box-border flex min-w-0 flex-[999_1_560px] flex-col gap-6 px-10 pb-12 pt-8 max-sm:px-4">{children}</main>

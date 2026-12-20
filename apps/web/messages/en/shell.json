@@ -1,4 +1,5 @@
 {
+  "signOut": "Sign out",
   "skip": "Skip to content", "main": "Main", "allBrands": "All brands", "switchBrand": "Switch brand",
   "connected": "Connected accounts", "language": "Language",
   "nav": { "home": "Home", "pulse": "Pulse", "ideas": "Ideas", "plan": "Plan", "studio": "Studio", "calendar": "Calendar", "inbox": "Inbox", "insights": "Insights", "brand-kit": "Brand kit" },

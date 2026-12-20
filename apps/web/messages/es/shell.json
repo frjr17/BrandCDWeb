@@ -1,4 +1,5 @@
 {
+  "signOut": "Cerrar sesión",
   "skip": "Saltar al contenido", "main": "Principal", "allBrands": "Todas las marcas", "switchBrand": "Cambiar de marca",
   "connected": "Cuentas conectadas", "language": "Idioma",
   "nav": { "home": "Inicio", "pulse": "Pulse", "ideas": "Ideas", "plan": "Plan", "studio": "Studio", "calendar": "Calendario", "inbox": "Bandeja", "insights": "Métricas", "brand-kit": "Kit de marca" },
