@@ -54,14 +54,28 @@ Sign out and in again so the new claims reach your token. Invite others the same
 ## 7. Run it
 `npm run dev`, open http://localhost:3000/es → you are sent to the sign-in page → after sign-in the workspace reads and writes Firestore. With `NEXT_PUBLIC_AUTH_REQUIRED=0` you get the demo mode with sample data and no login.
 
-## 8. Approver links
-`POST /api/approval-links` with `Authorization: Bearer <ID token>` and `{ "brandId": "legality" }` returns `{ path: "/a/<token>" }` (14 days, revocable, one brand). There is **no button for this in the UI yet**.
+## 8. Approver links and team
+In the app (as owner): **Home → Equipo y roles → Invitar** adds an editor or an approver (an approver gets exactly one brand). **Calendario → Crear enlace** makes the phone link for the client (14 days, one brand, revocable from the same list). No terminal needed. Sign out with the **Cerrar sesión** button at the bottom of the side menu; new permissions only reach your token after signing in again.
 
 ## 9. GitHub (CI and deploys)
 Repository variables: `FIREBASE_PROJECT_ID`, `GCP_WORKLOAD_IDENTITY_PROVIDER`, `GCP_DEPLOY_SERVICE_ACCOUNT`; secret `FIREBASE_SERVICE_ACCOUNT`. Until they exist the preview and production jobs skip themselves.
 
+## 10. Scheduled jobs (Cloud Scheduler)
+Two endpoints run the background work. Both need the header `Authorization: Bearer <CRON_SECRET>` and refuse everything else.
+1. Put a long random value in `CRON_SECRET` (server environment only, never `NEXT_PUBLIC_`).
+2. Create two Cloud Scheduler jobs that call the deployed web app with that header:
+   - every minute: `POST /api/jobs/publish-tick` (publishes scheduled posts that have a current approval, one claim per post, per-network log).
+   - every hour: `POST /api/jobs/pulse-collect` (collects trends with retry and back-off, keeps history, creates one alert per trend).
+3. Deploy the new composite index: `firebase deploy --only firestore:indexes --project nonprod-782ef` (the worker queue needs `jobs` by status and start time).
+
+## 11. The video worker
+`npm run serve -w @brandcd/worker` polls `brands/{id}/jobs` in Firestore, claims one job at a time (stale claims are retried after 15 min, at most 3 attempts), reads footage from and writes renders to the Storage bucket, only inside `brands/{brandId}/`. It needs FFmpeg and Whisper on the machine, the same server credentials as step 3, and `FIREBASE_STORAGE_BUCKET`. In Studio the person uploads footage, presses edit or render, and watches the job status.
+
+## Lessons from the first real run
+- A repeated variable in `.env.local` silently wins from the bottom (a second `NEXT_PUBLIC_USE_EMULATORS=1` sent the browser to the emulators).
+- `grant-access.mjs` locally needs `gcloud auth application-default set-quota-project nonprod-782ef`, or Google answers 403 SERVICE_DISABLED.
+- The Google provider inside the **tenant** keeps its own client id and secret; "invalid client secret" means that copy is stale.
+
 ## Not done yet
-- Storage uploads from the UI and the Studio → worker link.
-- A UI to create approver links and invite members (the scripts above do it).
-- Proposals, trends and members still come from the in-memory seed (only brands, ideas, posts and threads live in Firestore).
-- If an approval request fails on the network, the phone screen still shows "thanks" (the failure is not surfaced yet).
+- Proposals, trends and the member list are not stored as Firestore documents by the web repo (trends do come from the collector; members come from the API).
+- Reminders by email, carousel slide-to-image, LLM-driven re-cut.

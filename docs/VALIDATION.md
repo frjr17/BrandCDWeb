@@ -1,26 +1,31 @@
 # Validation log
 
-Updated 12-19-2026. Says what was run, what passed and what was **not** verified. Nothing here is claimed beyond that.
+Updated 12-20-2026. Says what was run, what passed and what was **not** verified. Nothing here is claimed beyond that.
 
 ## Automated checks (all green at the time of writing)
 | Check | Command | Result |
 |-------|---------|--------|
 | Types | `npm run typecheck` | 0 errors, all workspaces |
-| Lint | `npm run lint` | 0 errors, 9 warnings (React-compiler hints, anonymous default exports) |
-| Unit and integration | `npm test` | tokens 5, domain 18, adapters 6, ai 11, web 11, worker 6 |
-| Firestore rules and server logic | `npm run test:rules` (emulators, needs Java) | 18 passed: approver and staff scope, server-only collections, claims from other apps get nothing, FirestoreRepo for owner / one-brand editor / approver, approval links (issue, approve, double decision, out-of-scope post, forged, unknown, revoked, expired, other brand) |
+| Lint | `npm run lint` | 0 errors, 14 warnings (React-compiler hints such as set-state-in-effect) |
+| Unit and integration | `npm test` | tokens 5, domain 23, adapters 6, ai 24, edl 2, web 22, worker 10 |
+| Firestore and Storage rules, server logic | `npm run test:rules` (emulators, needs Java 21) | 51 passed: approver and staff scope, staff cannot approve or schedule without an approval, server-only collections (AI usage, trends, alerts, jobs), claims from other apps get nothing, Storage paths, AI core (roles, budget, log), members, publish tick (claim, retry, idempotent), Pulse collector (retry, history, one alert), worker queue (claim, stale, retries) |
+| Live user journey | `npm run e2e:live` (Auth + Firestore + Storage emulators, real Next dev server) | 11 passed: login redirect, owner email-link sign-in sees 3 brands, a person without claims gets nothing, invite an approver, invalid invite refused, staff cannot approve, create / use / revoke a phone approval link, AI failure message, scheduler endpoint needs the secret, sign out |
 | Build | `next build` in `apps/web` | passes |
-| E2E and accessibility | Playwright (`apps/web/e2e`) | 91 passed: all screens in es and en, both themes, axe wcag2a/2aa/21aa with zero serious or critical, 44 px targets, internal link map without 404, brand-look toggle, language switch, add idea, phone approval, recorder fallback |
-| Real video pipeline | `apps/worker` tests | espeak-ng Spanish speech with inserted silences: silences detected, faster-whisper `small` transcribes it, EDL is generated, FFmpeg renders a 1080x1920 mp4 with captions, B-roll and audio; 1:1 render without transcript also passes |
+| E2E and accessibility (mock mode) | Playwright (`apps/web/e2e`) | see the final report of the last run in `docs/PLAN_BRAND_CD.md` section 7 |
+| Real video pipeline | `apps/worker` tests | speech with silences: silences detected, Whisper transcribes, EDL generated, FFmpeg renders 1080x1920 with captions, B-roll and audio; the job runner does auto-edit and render end to end |
+| Desktop render guard | `cargo test -p render-guard` (in `apps/desktop`) | 9 passed: allow-list rejects foreign inputs, unknown filters, paths outside `~/Videos/Brand CD`; a real ffmpeg render through the guard; same argument builder as the web (contract fixture) |
+
+Two real bugs were found only by the live journey and are fixed: a fresh sign-in was sent back to the login screen (session stayed "signed out" while claims loaded), and in dev mode the Firestore listeners were closed by React's mount-cleanup-mount and never reopened (no brands on screen).
 
 ## Not verified / not done (be aware)
-- **Pixel closeness to the canvas (P1 criterion 2)** was only checked by eye on a few screenshots (Ideas in both themes looks right). No automated screenshot diff against the canvas exists yet.
+- **Pixel closeness to the canvas (P1 criterion 2)** was only checked by eye on a few screenshots. No automated screenshot diff exists.
 - **Seed content** that came from the canvas in English (proposal titles, idea notes, shot lists) stays English in `/es`. UI chrome is fully bilingual.
-- **Firebase is wired but only verified on the emulators.** Sign-in (email link, Google, tenant), claims, `FirestoreRepo`, approval API and the grant-access and seed scripts exist and are tested locally. Nothing was run against `nonprod-782ef`; the sign-in pages were never opened in a browser against a real tenant. Storage is not used by the UI yet. See `docs/DEPLOY.md`. With `NEXT_PUBLIC_AUTH_REQUIRED=0` (default) the app is the mock demo and `/a/<any token>` shows sample data.
-- **No live AI calls.** The Claude/OpenAI/Google providers are tested against faked HTTP only. No API key was available. UI buttons ("Ask AI for 5 ideas", etc.) use local mock content.
-- **Studio is not connected to the worker.** The timeline produces an EDL (`lib/edl.ts`) and the worker renders EDLs, but the browser does not upload or call it yet.
+- **Real Firebase** was exercised by hand by the owner (tenant sign-in with Google, brands from `brand-cd`, grant-access, seed). The email-link sign-in, the Studio uploads to the real bucket and the server AI routes were only run against emulators or fakes.
+- **No live AI calls.** The Claude/OpenAI/Google providers and `/api/ai/*` are tested with faked HTTP. The first real call needs the owner's keys in `.env.local`; it should be done once as a smoke test.
+- **Desktop (P8) is not compiled.** The render guard crate builds and passes its tests, but the Tauri shell (`apps/desktop/src-tauri`) needs system libraries that need `sudo` (see `docs/DESKTOP.md`). The Tauri v2 API calls in `main.rs` are unverified until `cargo check -p brand-cd-desktop` passes. No rpm was built.
 - **All integrations are mocks (D16).** Publishing, inbox, insights and Pulse sources are simulated.
-- **Desktop (P8)** is a scaffold. No Rust toolchain here, so it was never compiled. See `docs/DESKTOP.md`.
-- **CI workflows** were written and YAML-parsed only. They were not run (and by your rule I do not run them). The preview and deploy jobs skip themselves until the repo variables exist.
+- **Not built:** carousel slide-to-image rendering, reminders (no email), LLM-driven re-cut in Studio, deb and AppImage, desktop icons, local whisper.cpp inside the desktop app.
+- **Cloud Scheduler and the worker** were never deployed. The endpoints and the worker loop are tested locally only (`docs/DEPLOY.md` sections 10 and 11).
+- **CI workflows** were written and YAML-parsed only. They were not run (and by the owner's rule I do not run them). `desktop.yml` is manual and was never run.
 - **PWA**: manifest, icons and service worker exist; Lighthouse PWA audit was not run.
 - Playwright's own browser build is not installed here; tests run on a cached chromium headless shell (`playwright.config.ts` finds it; CI installs the matching one).
