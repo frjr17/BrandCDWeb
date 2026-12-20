@@ -1,0 +1,7 @@
+[package]
+name = "render-guard"
+version = "0.1.0"
+edition = "2021"
+description = "Allow-list validation of the ffmpeg arguments the web UI asks the desktop app to run. No Tauri dependency, so it builds and tests anywhere."
+
+[dependencies]
