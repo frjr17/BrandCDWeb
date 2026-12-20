@@ -27,8 +27,12 @@ service cloud.firestore {
           && request.resource.data.state in ['approved', 'changes_requested']);
       }
       // Everything else under a brand is staff only (ideas, plan, threads, insights, trends, kit assets, jobs).
+      // Written only by the server (Admin SDK): AI budget counters and the AI call log. Staff may read them.
+      match /aiUsage/{doc=**} { allow read: if staff(brandId); allow write: if false; }
+      match /aiLog/{doc=**} { allow read: if staff(brandId); allow write: if false; }
       match /{collection}/{doc=**} {
-        allow read, write: if staff(brandId);
+        allow read: if staff(brandId);
+        allow write: if staff(brandId) && !(collection in ['aiUsage', 'aiLog']);
       }
     }
     match /members/{uid} {

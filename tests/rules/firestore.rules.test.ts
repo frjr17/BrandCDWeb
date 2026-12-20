@@ -60,6 +60,17 @@ describe("shared Firebase project", () => {
     await assertFails(getDoc(doc(env.authenticatedContext("nobody").firestore(), "brands/legality")));
   });
 });
+describe("AI usage is server only", () => {
+  it("staff can read the meter but never write or reset it; approvers see nothing", async () => {
+    await env.withSecurityRulesDisabled(async (ctx) => { await setDoc(doc(ctx.firestore(), "brands/legality/aiUsage/2026-12"), { tokens: 5 }); });
+    const ed = as("editor", ["legality"]);
+    await assertSucceeds(getDoc(doc(ed, "brands/legality/aiUsage/2026-12")));
+    await assertFails(setDoc(doc(ed, "brands/legality/aiUsage/2026-12"), { tokens: 0 }));
+    await assertFails(setDoc(doc(ed, "brands/legality/aiLog/x"), { tokens: 0 }));
+    await assertSucceeds(setDoc(doc(ed, "brands/legality/ideas/i2"), { title: "still works" }));
+    await assertFails(getDoc(doc(as("approver", ["legality"]), "brands/legality/aiUsage/2026-12")));
+  });
+});
 describe("staff", () => {
   it("editor on all brands edits content but cannot create brands", async () => {
     const db = as("editor", ["*"]);
