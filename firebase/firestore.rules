@@ -6,10 +6,10 @@ rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
     function signedIn() { return request.auth != null; }
-    function role() { return request.auth.token.bcd_role; }
-    function canSee(brandId) { return signedIn() && (('*' in request.auth.token.bcd_brands) || (brandId in request.auth.token.bcd_brands)); }
+    function role() { return request.auth.token.get('bcd_role', ''); }
+    function canSee(brandId) { return signedIn() && (('*' in request.auth.token.get('bcd_brands', [])) || (brandId in request.auth.token.get('bcd_brands', []))); }
     function staff(brandId) { return canSee(brandId) && (role() == 'owner' || role() == 'editor'); }
-    function owner() { return signedIn() && role() == 'owner' && ('*' in request.auth.token.bcd_brands); }
+    function owner() { return signedIn() && role() == 'owner' && ('*' in request.auth.token.get('bcd_brands', [])); }
 
     // Staff never approve. approvedAt can be cleared (an edit voids approval) but only the approver flow sets it,
     // a post cannot become 'approved' except by an approver, and scheduling needs an approval that is still there.
