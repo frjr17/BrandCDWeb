@@ -26,8 +26,8 @@ test("home: the invite form opens, is labelled, and says invitations are off in 
   await btn.click();
   await expect(btn).toHaveAttribute("aria-expanded", "true");
   await page.getByLabel("Correo de la persona").fill("cliente@legality.com");
-  await page.getByLabel("Rol").selectOption("approver");
-  await page.getByLabel("Marca").selectOption("legality");
+  await page.getByLabel("Rol", { exact: true }).selectOption("approver");
+  await page.getByLabel("Marca", { exact: true }).selectOption("legality");
   await page.locator("form").getByRole("button", { name: "Invitar" }).click();
   await expect(page.getByRole("status").filter({ hasText: "modo demostración" })).toBeVisible();
 });
