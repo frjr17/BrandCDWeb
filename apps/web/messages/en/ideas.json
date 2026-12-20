@@ -1,35 +1,136 @@
 {
-  "aiBusy": "The AI is thinking of ideas…", "aiFailed": "We could not ask the AI for ideas. Try again.", "aiBudget": "This brand reached its monthly AI limit.",
-  "kicker": "{brand} · Ideas", "title": "What should we post next?",
-  "brandLook": "Brand look", "lookOff": "Off", "newPost": "New post",
-  "addSection": "Add an idea", "ideaLabel": "Your idea", "ideaPlaceholder": "Drop an idea, a client question, a link or a voice note…",
-  "addIdea": "Add idea", "askAi": "Ask AI for 5 ideas",
-  "added": "Idea added to your inbox.", "aiAdded": "5 sample AI ideas added (mock, no real AI yet).", "needText": "Type an idea first.",
-  "inbox": "Idea inbox", "count": "{count, plural, one {# idea} other {# ideas}}",
-  "filters": { "all": "All", "you": "From you", "ai": "From AI", "saved": "Saved" },
-  "filtersLabel": "Filter ideas", "noMatch": "No ideas in this filter yet.",
-  "source": { "you": "FROM YOU", "ai-client-questions": "FROM AI · CLIENT QUESTIONS", "ai-evergreen": "FROM AI · EVERGREEN", "ai-pulse": "FROM AI · PULSE", "ai-insights": "FROM AI · INSIGHTS" },
-  "justAdded": "Just added", "mockNote": "Sample idea from the mock AI",
-  "save": "Save idea", "unsave": "Remove from saved",
-  "proposalsLabel": "AI proposals", "proposalsTitle": "3 ways to post “{title}”", "regenerate": "Regenerate", "variant": "Variant {n} of 3",
-  "faceOn": "Face on: owner to camera", "faceless": "Faceless",
-  "kind": { "reel": "Reel", "carousel": "Carousel", "text": "Text post + 1 image" },
-  "net": { "instagram": "Instagram", "tiktok": "TikTok", "linkedin": "LinkedIn", "facebook": "Facebook" },
-  "shotList": "Shot list: {value}", "aiEdit": "AI edit: {value}",
-  "upload": "Upload footage + edit", "sendShot": "Send shot list to owner", "generate": "Generate draft", "tweak": "Tweak brief",
-  "sentShot": "Shot list sent to the owner (sample, nothing was sent).", "tweakStatus": "Brief editing arrives with the real AI; nothing changed.",
-  "empty": { "title": "No ideas yet for {brand}", "body": "Three steps and the AI can start proposing posts.",
-    "s1": "Add your first idea above: a client question, a link or a voice note.", "s2": "Or ask the AI for 5 ideas based on your brand guide.", "s3": "Pick an idea and choose one of the 3 proposals to turn into a draft." },
+  "aiBusy": "The AI is thinking of ideas…",
+  "aiFailed": "We could not ask the AI for ideas. Try again.",
+  "aiBudget": "This brand reached its monthly AI limit.",
+  "kicker": "{brand} · Ideas",
+  "title": "What should we post next?",
+  "brandLook": "Brand look",
+  "lookOff": "Off",
+  "newPost": "New post",
+  "addSection": "Add an idea",
+  "ideaLabel": "Your idea",
+  "ideaPlaceholder": "Drop an idea, a client question, a link or a voice note…",
+  "addIdea": "Add idea",
+  "askAi": "Ask AI for 5 ideas",
+  "added": "Idea added to your inbox.",
+  "aiAdded": "5 sample AI ideas added (mock, no real AI yet).",
+  "needText": "Type an idea first.",
+  "inbox": "Idea inbox",
+  "count": "{count, plural, one {# idea} other {# ideas}}",
+  "filters": {
+    "all": "All",
+    "you": "From you",
+    "ai": "From AI",
+    "saved": "Saved"
+  },
+  "filtersLabel": "Filter ideas",
+  "noMatch": "No ideas in this filter yet.",
+  "source": {
+    "you": "FROM YOU",
+    "ai-client-questions": "FROM AI · CLIENT QUESTIONS",
+    "ai-evergreen": "FROM AI · EVERGREEN",
+    "ai-pulse": "FROM AI · PULSE",
+    "ai-insights": "FROM AI · INSIGHTS"
+  },
+  "justAdded": "Just added",
+  "mockNote": "Sample idea from the mock AI",
+  "save": "Save idea",
+  "unsave": "Remove from saved",
+  "proposalsLabel": "AI proposals",
+  "proposalsTitle": "3 ways to post “{title}”",
+  "regenerate": "Regenerate",
+  "variant": "Variant {n} of 3",
+  "faceOn": "Face on: owner to camera",
+  "faceless": "Faceless",
+  "kind": {
+    "reel": "Reel",
+    "carousel": "Carousel",
+    "text": "Text post + 1 image"
+  },
+  "net": {
+    "instagram": "Instagram",
+    "tiktok": "TikTok",
+    "linkedin": "LinkedIn",
+    "facebook": "Facebook"
+  },
+  "shotList": "Shot list: {value}",
+  "aiEdit": "AI edit: {value}",
+  "upload": "Upload footage + edit",
+  "sendShot": "Send shot list to owner",
+  "generate": "Generate draft",
+  "tweak": "Tweak brief",
+  "sentShot": "Shot list sent to the owner (sample, nothing was sent).",
+  "tweakStatus": "Brief editing arrives with the real AI; nothing changed.",
+  "empty": {
+    "title": "No ideas yet for {brand}",
+    "body": "Three steps and the AI can start proposing posts.",
+    "s1": "Add your first idea above: a client question, a link or a voice note.",
+    "s2": "Or ask the AI for 5 ideas based on your brand guide.",
+    "s3": "Pick an idea and choose one of the 3 proposals to turn into a draft."
+  },
   "gen": [
-    { "reel": { "label": "Reel · 40 s", "title": "One clear answer, straight to camera", "hook": "“{title}”: this is what most people get wrong.", "shot": "1 take to camera · 2 B-roll", "edit": "jump cuts, captions, brand outro" },
-      "carousel": { "label": "Carousel · 6 slides", "title": "Step-by-step slides in your brand kit", "desc": "Cover with the question, 4 steps, closing slide with a call to action. Based on “{title}”." },
-      "text": { "title": "A short post for your professional network", "desc": "The key points of “{title}” in 120 words, with one image." } },
-    { "reel": { "label": "Reel · 30 s", "title": "Quick myth versus fact", "hook": "Myth: “{title}”. Fact: it is simpler than it sounds.", "shot": "1 take to camera · 3 B-roll", "edit": "fast cuts, burned-in captions, music" },
-      "carousel": { "label": "Carousel · 5 slides", "title": "Checklist carousel", "desc": "A 5-slide checklist about “{title}”, one point per slide." },
-      "text": { "title": "Opinion post with a question", "desc": "A first-person take on “{title}” that ends with a question for comments." } },
-    { "reel": { "label": "Reel · 60 s", "title": "Behind the scenes version", "hook": "We get asked about “{title}” every week. Here is how we answer.", "shot": "Office footage · 1 voice-over", "edit": "slow pacing, captions, brand outro" },
-      "carousel": { "label": "Carousel · 8 slides", "title": "Story-style slides", "desc": "A client story that explains “{title}” in 8 slides." },
-      "text": { "title": "Short explainer for partners", "desc": "Written for partners and referrers: what “{title}” means and how to refer a client." } }
+    {
+      "reel": {
+        "label": "Reel · 40 s",
+        "title": "One clear answer, straight to camera",
+        "hook": "“{title}”: this is what most people get wrong.",
+        "shot": "1 take to camera · 2 B-roll",
+        "edit": "jump cuts, captions, brand outro"
+      },
+      "carousel": {
+        "label": "Carousel · 6 slides",
+        "title": "Step-by-step slides in your brand kit",
+        "desc": "Cover with the question, 4 steps, closing slide with a call to action. Based on “{title}”."
+      },
+      "text": {
+        "title": "A short post for your professional network",
+        "desc": "The key points of “{title}” in 120 words, with one image."
+      }
+    },
+    {
+      "reel": {
+        "label": "Reel · 30 s",
+        "title": "Quick myth versus fact",
+        "hook": "Myth: “{title}”. Fact: it is simpler than it sounds.",
+        "shot": "1 take to camera · 3 B-roll",
+        "edit": "fast cuts, burned-in captions, music"
+      },
+      "carousel": {
+        "label": "Carousel · 5 slides",
+        "title": "Checklist carousel",
+        "desc": "A 5-slide checklist about “{title}”, one point per slide."
+      },
+      "text": {
+        "title": "Opinion post with a question",
+        "desc": "A first-person take on “{title}” that ends with a question for comments."
+      }
+    },
+    {
+      "reel": {
+        "label": "Reel · 60 s",
+        "title": "Behind the scenes version",
+        "hook": "We get asked about “{title}” every week. Here is how we answer.",
+        "shot": "Office footage · 1 voice-over",
+        "edit": "slow pacing, captions, brand outro"
+      },
+      "carousel": {
+        "label": "Carousel · 8 slides",
+        "title": "Story-style slides",
+        "desc": "A client story that explains “{title}” in 8 slides."
+      },
+      "text": {
+        "title": "Short explainer for partners",
+        "desc": "Written for partners and referrers: what “{title}” means and how to refer a client."
+      }
+    }
   ],
-  "aiTitles": ["Sample AI idea: what clients ask first", "Sample AI idea: a common mistake to avoid", "Sample AI idea: before and after", "Sample AI idea: a 30-second tip", "Sample AI idea: myth of the month"]
+  "aiTitles": [
+    "Sample AI idea: what clients ask first",
+    "Sample AI idea: a common mistake to avoid",
+    "Sample AI idea: before and after",
+    "Sample AI idea: a 30-second tip",
+    "Sample AI idea: myth of the month"
+  ],
+  "aiProposalsReady": "Proposals ready. We checked each one against the brand rules.",
+  "needsFix": "Breaks a brand rule"
 }

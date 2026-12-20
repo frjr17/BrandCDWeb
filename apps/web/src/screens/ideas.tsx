@@ -8,7 +8,8 @@ import { Button, Card, Chip, Input, Label, LinkButton, PageHeader, Pill, cx } fr
 
 type Filter = "all" | "you" | "ai" | "saved";
 const FILTERS: Filter[] = ["all", "you", "ai", "saved"];
-type Shown = Omit<Proposal, "id" | "ideaId"> & { id: string; seeded: boolean };
+type Shown = Omit<Proposal, "id" | "ideaId"> & { id: string; seeded: boolean; blocked?: boolean };
+type AiProposalOut = { kind: Proposal["kind"]; title: string; hook: string; description: string; face: boolean; shotList?: string; blocked: boolean };
 type T = ReturnType<typeof useTranslations>;
 
 /** Mock proposals built from the idea title (variant 0..2 picks a copy set). */
@@ -47,6 +48,7 @@ export function IdeasScreen() {
   const repo = useRepo();
   const ai = useAi();
   const [busy, setBusy] = useState(false);
+  const [aiProps, setAiProps] = useState<Record<string, Shown[]>>({});
   const { ideas } = useData();
   const brand = useCurrentBrand();
   const { look, setLook } = useWorkspace();
@@ -61,7 +63,7 @@ export function IdeasScreen() {
   const shown = mine.filter((i) => filter === "all" || (filter === "you" && i.source === "you") || (filter === "ai" && i.source !== "you") || (filter === "saved" && i.saved));
   const current = mine.find((i) => i.id === selected) ?? shown[0] ?? mine[0];
   const seeded = current ? PROPOSALS.filter((p) => p.ideaId === current.id) : [];
-  const proposals: Shown[] = !current ? [] : seeded.length > 0 && variant === 0 ? seeded.map((p) => ({ ...p, seeded: true })) : generate(t, current, variant);
+  const proposals: Shown[] = !current ? [] : aiProps[current.id] ? aiProps[current.id]! : seeded.length > 0 && variant === 0 ? seeded.map((p) => ({ ...p, seeded: true })) : generate(t, current, variant);
 
   const add = () => {
     const title = draft.trim();
@@ -85,6 +87,19 @@ export function IdeasScreen() {
     for (let i = 4; i >= 0; i--) last = repo.addIdea(brand.id, t(`aiTitles.${i}`), "ai-evergreen");
     if (last) { setSelected(last.id); setVariant(0); }
     setStatus(t("aiAdded"));
+  };
+  /** Signed in: ask the server for 3 brand-checked proposals for the open idea. Demo: cycle the sample copy sets. */
+  const regenerate = async () => {
+    if (!current) return;
+    if (!ai.live) { setVariant((variant + 1) % 3); return; }
+    setBusy(true); setStatus(t("aiBusy"));
+    const r = await ai.call<{ proposals: AiProposalOut[] }>("proposals", { brandId: brand.id, text: current.title, note: current.note });
+    setBusy(false);
+    if (!r || !r.ok) { setStatus(r?.error === "budget-exceeded" ? t("aiBudget") : t("aiFailed")); return; }
+    const nets: Record<string, Network[]> = { reel: ["instagram", "tiktok", "facebook"], carousel: ["instagram", "linkedin"], text: ["linkedin"] };
+    setAiProps({ ...aiProps, [current.id]: r.result.proposals.map((p, i) => ({ id: `${current.id}-ai${i}-${p.kind}`, seeded: false, kind: p.kind, label: t(`kind.${p.kind}`), face: p.face, networks: nets[p.kind]!,
+      title: p.title, hook: p.hook, description: p.description, shotList: p.shotList, blocked: p.blocked })) });
+    setStatus(t("aiProposalsReady"));
   };
   const pick = (id: string) => { setSelected(id); setVariant(0); };
   const note = (i: Idea) => (i.note === "Just added" ? (i.source === "you" ? t("justAdded") : t("mockNote")) : i.note);
@@ -140,7 +155,7 @@ export function IdeasScreen() {
                 <h2 className="m-0 text-base">{t("proposalsTitle", { title: current.title })}</h2>
                 <span className="flex items-center gap-2">
                   <span className="text-xs text-muted">{t("variant", { n: variant + 1 })}</span>
-                  <Button onClick={() => setVariant((variant + 1) % 3)}>{t("regenerate")}</Button>
+                  <Button onClick={regenerate} disabled={busy}>{t("regenerate")}</Button>
                 </span>
               </div>
               {proposals.map((p, idx) => {
@@ -150,6 +165,7 @@ export function IdeasScreen() {
                     <div className="flex flex-wrap items-center gap-1.5">
                       <Pill tone={idx === 0 ? "accent" : "ink"}>{p.label}</Pill>
                       <Pill>{p.face ? t("faceOn") : t("faceless")}</Pill>
+                      {p.blocked && <Pill tone="danger">{t("needsFix")}</Pill>}
                       <span className="ml-auto text-xs text-muted">{p.networks.map((n: Network) => t(`net.${n}`)).join(" · ")}</span>
                     </div>
                     <h3 className="m-0 text-lg">{p.title}</h3>

@@ -3,6 +3,7 @@ import { useState } from "react";
 import { useFormatter, useTranslations } from "next-intl";
 import { PLAN, type Network } from "@brandcd/domain";
 import { useCurrentBrand } from "@/lib/providers";
+import { useAi } from "@/lib/ai-client";
 import { Button, Card, Input, LinkButton, PageHeader, Pill, cx } from "@/components/ui";
 
 const BAR = ["bg-accent", "bg-ink", "bg-muted", "bg-line border border-line"];
@@ -20,6 +21,9 @@ export function PlanScreen() {
   const [rhythm, setRhythm] = useState(() => PLAN.rhythm.map((r) => r.perWeek));
   const [campaigns, setCampaigns] = useState<Campaign[]>(() => PLAN.campaigns.map((c) => ({ id: c.id, startWeek: c.startWeek, endWeek: c.endWeek })));
   const [status, setStatus] = useState("");
+  const ai = useAi();
+  const [busy, setBusy] = useState(false);
+  const [generated, setGenerated] = useState<{ items: { week: number; topic: string; kind: string; network: string; title: string; blocked: boolean }[]; deviation: number; withinTolerance: boolean } | null>(null);
   if (!brand) return null;
 
   const shown = editing ? draft : shares;
@@ -28,6 +32,16 @@ export function PlanScreen() {
   const monthTitle = month.charAt(0).toUpperCase() + month.slice(1);
   const setDraftAt = (i: number, v: number) => setDraft(draft.map((x, j) => (j === i ? clamp(v, 0, 100) : x)));
   const weekLabel = (i: number) => f.dateTime(new Date(2027, 0, 4 + 7 * i, 12), { month: "short", day: "numeric" });
+  const fillMonth = async () => {
+    setBusy(true); setStatus(t("filling"));
+    const r = await ai.call<NonNullable<typeof generated>>("plan-month", { brandId: brand.id, plan: {
+      goal: PLAN.goal, topics: PLAN.topics.map((x, i) => ({ id: x.id, share: shares[i] ?? x.share })),
+      rhythm: PLAN.rhythm.map((x, i) => ({ network: x.network, perWeek: rhythm[i] ?? x.perWeek })),
+      campaigns: campaigns.map((c) => c.title ?? "").filter(Boolean) } });
+    setBusy(false);
+    if (!r || !r.ok) { setStatus(r?.error === "budget-exceeded" ? t("fillBudget") : t("fillFailed")); return; }
+    setGenerated(r.result); setStatus(r.result.withinTolerance ? t("filled") : t("filledOff", { points: r.result.deviation }));
+  };
   const addCampaign = () => {
     const n = campaigns.length + 1;
     const start = (n - 1) % 4;
@@ -39,8 +53,26 @@ export function PlanScreen() {
     <>
       <PageHeader kicker={<>{t("kicker", { brand: brand.name })}{brand.id !== "legality" && <Pill className="ml-2 align-middle normal-case tracking-normal">{t("sample")}</Pill>}</>} title={monthTitle}>
         <Button onClick={() => { setDraft(shares); setEditing(!editing); setStatus(""); }} aria-pressed={editing}>{t("editTopics")}</Button>
-        <LinkButton href={`/b/${brand.id}/ideas`} variant="primary" className="text-on!">{t("fill")}</LinkButton>
+        {ai.live
+          ? <Button variant="primary" onClick={fillMonth} disabled={busy}>{t("fill")}</Button>
+          : <LinkButton href={`/b/${brand.id}/ideas`} variant="primary" className="text-on!">{t("fill")}</LinkButton>}
       </PageHeader>
+
+      {generated && (
+        <section aria-label={t("generatedTitle")} className="flex flex-col gap-3">
+          <h2 className="m-0 text-base">{t("generatedTitle")}</h2>
+          {[0, 1, 2, 3].map((w) => (
+            <Card key={w} className="flex flex-col gap-1.5">
+              <strong className="text-sm">{t("generatedWeek", { date: weekLabel(w) })}</strong>
+              <ul className="m-0 flex list-none flex-col gap-1 p-0 text-sm">
+                {generated.items.filter((i) => i.week === w).map((i, k) => (
+                  <li key={k} className="flex flex-wrap items-center gap-2"><Pill>{i.kind}</Pill><span className="text-muted">{i.network}</span><span>{i.title}</span>{i.blocked && <Pill tone="danger">{t("generatedFix")}</Pill>}</li>
+                ))}
+              </ul>
+            </Card>
+          ))}
+        </section>
+      )}
 
       <section aria-label={t("topicsLabel")} className="flex flex-col gap-3">
         <div className="flex items-baseline justify-between gap-2"><h2 className="m-0 text-base">{t("topicsTitle")}</h2><span className="text-xs text-muted">{t("topicsSub")}</span></div>

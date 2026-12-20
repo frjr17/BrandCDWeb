@@ -1,22 +1,75 @@
 {
-  "kicker": "{brand} · Plan de contenido", "sample": "Plan de ejemplo",
-  "editTopics": "Editar temas", "fill": "Que la IA llene el mes",
-  "topicsLabel": "Temas", "topicsTitle": "De qué hablamos", "topicsSub": "Porcentaje de publicaciones este mes",
+  "kicker": "{brand} · Plan de contenido",
+  "sample": "Plan de ejemplo",
+  "editTopics": "Editar temas",
+  "fill": "Que la IA llene el mes",
+  "topicsLabel": "Temas",
+  "topicsTitle": "De qué hablamos",
+  "topicsSub": "Porcentaje de publicaciones este mes",
   "topicsBar": "Porcentaje de publicaciones por tema",
   "topics": {
-    "visas": { "name": "Visas y residencia", "desc": "Mitos, pasos y requisitos. Sobre todo reels con cara." },
-    "business": { "name": "Negocios y empresas", "desc": "Abrir una empresa, errores comunes. Carruseles y LinkedIn." },
-    "trust": { "name": "Confianza y equipo", "desc": "Detrás de cámaras, cómo se prepara un expediente." },
-    "dates": { "name": "Fechas y comunidad", "desc": "Feriados, horarios de atención, noticias de Panamá que importan." }
+    "visas": {
+      "name": "Visas y residencia",
+      "desc": "Mitos, pasos y requisitos. Sobre todo reels con cara."
+    },
+    "business": {
+      "name": "Negocios y empresas",
+      "desc": "Abrir una empresa, errores comunes. Carruseles y LinkedIn."
+    },
+    "trust": {
+      "name": "Confianza y equipo",
+      "desc": "Detrás de cámaras, cómo se prepara un expediente."
+    },
+    "dates": {
+      "name": "Fechas y comunidad",
+      "desc": "Feriados, horarios de atención, noticias de Panamá que importan."
+    }
   },
-  "total": "Total: {total}%", "totalOk": "Los porcentajes suman 100%.", "totalBad": "Los porcentajes deben sumar 100%. Ahora suman {total}%.",
-  "save": "Guardar temas", "cancel": "Cancelar", "saved": "Porcentajes de temas guardados.", "slider": "Porcentaje de {topic}", "input": "Porcentaje de {topic}, número",
-  "rhythmLabel": "Ritmo de publicación", "rhythmTitle": "Ritmo de publicación", "network": "Red", "perWeek": "Por semana", "mix": "Mezcla", "perWeekFor": "Publicaciones por semana en {network}",
-  "networks": { "instagram": "Instagram", "tiktok": "TikTok", "linkedin": "LinkedIn", "facebook": "Facebook" },
-  "mixes": { "instagram": "2 reels · 1 carrusel", "tiktok": "Reels reutilizados de IG", "linkedin": "Texto + imagen, carrusel", "facebook": "Replica Instagram" },
+  "total": "Total: {total}%",
+  "totalOk": "Los porcentajes suman 100%.",
+  "totalBad": "Los porcentajes deben sumar 100%. Ahora suman {total}%.",
+  "save": "Guardar temas",
+  "cancel": "Cancelar",
+  "saved": "Porcentajes de temas guardados.",
+  "slider": "Porcentaje de {topic}",
+  "input": "Porcentaje de {topic}, número",
+  "rhythmLabel": "Ritmo de publicación",
+  "rhythmTitle": "Ritmo de publicación",
+  "network": "Red",
+  "perWeek": "Por semana",
+  "mix": "Mezcla",
+  "perWeekFor": "Publicaciones por semana en {network}",
+  "networks": {
+    "instagram": "Instagram",
+    "tiktok": "TikTok",
+    "linkedin": "LinkedIn",
+    "facebook": "Facebook"
+  },
+  "mixes": {
+    "instagram": "2 reels · 1 carrusel",
+    "tiktok": "Reels reutilizados de IG",
+    "linkedin": "Texto + imagen, carrusel",
+    "facebook": "Replica Instagram"
+  },
   "camera": "Dueño a cámara: 1 sesión de grabación por semana, unos 30 min.",
-  "campaignsLabel": "Campañas", "campaignsTitle": "Campañas", "goal": "Meta: {count} solicitudes de consulta desde redes",
+  "campaignsLabel": "Campañas",
+  "campaignsTitle": "Campañas",
+  "goal": "Meta: {count} solicitudes de consulta desde redes",
   "week": "Semana del {date}",
-  "campaigns": { "pensionado": "Temporada Pensionado · 6 reels, 2 carruseles", "company": "Abrir una empresa en 2027 · serie de LinkedIn", "team": "Conoce al equipo" },
-  "newCampaign": "Campaña nueva {n}", "addCampaign": "+ Agregar una campaña", "campaignAdded": "Campaña agregada a la línea de tiempo."
+  "campaigns": {
+    "pensionado": "Temporada Pensionado · 6 reels, 2 carruseles",
+    "company": "Abrir una empresa en 2027 · serie de LinkedIn",
+    "team": "Conoce al equipo"
+  },
+  "newCampaign": "Campaña nueva {n}",
+  "addCampaign": "+ Agregar una campaña",
+  "campaignAdded": "Campaña agregada a la línea de tiempo.",
+  "filling": "La IA está armando el mes…",
+  "fillFailed": "No pudimos generar el plan. Inténtalo de nuevo.",
+  "fillBudget": "Esta marca llegó a su límite mensual de IA.",
+  "filled": "Plan listo, con los temas dentro del ±5% que pediste.",
+  "filledOff": "Plan listo, pero los temas se desvían {points} puntos de lo que pediste. Puedes volver a generarlo.",
+  "generatedTitle": "Plan propuesto por la IA",
+  "generatedWeek": "Semana del {date}",
+  "generatedFix": "Revisar reglas"
 }

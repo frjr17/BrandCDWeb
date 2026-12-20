@@ -2,7 +2,7 @@
 import { useCallback } from "react";
 import { useSession } from "./auth";
 
-export type AiTask = "ideas" | "brand-check" | "brand-kit";
+export type AiTask = "ideas" | "brand-check" | "brand-kit" | "proposals" | "plan-month";
 export type AiResult<T> = { ok: true; result: T; usage: { tokens: number; monthTotal: number; budget: number } } | { ok: false; error: string };
 
 /**

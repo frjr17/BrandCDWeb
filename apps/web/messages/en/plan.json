@@ -1,22 +1,75 @@
 {
-  "kicker": "{brand} · Content plan", "sample": "Sample plan",
-  "editTopics": "Edit topics", "fill": "Let the AI fill the month",
-  "topicsLabel": "Topics", "topicsTitle": "What we talk about", "topicsSub": "Share of posts this month",
+  "kicker": "{brand} · Content plan",
+  "sample": "Sample plan",
+  "editTopics": "Edit topics",
+  "fill": "Let the AI fill the month",
+  "topicsLabel": "Topics",
+  "topicsTitle": "What we talk about",
+  "topicsSub": "Share of posts this month",
   "topicsBar": "Share of posts by topic",
   "topics": {
-    "visas": { "name": "Visas and residency", "desc": "Myths, steps and requirements. Mostly face-on reels." },
-    "business": { "name": "Business and companies", "desc": "Opening a company, common mistakes. Carousels, LinkedIn." },
-    "trust": { "name": "Trust and team", "desc": "Behind the scenes, how a case file is prepared." },
-    "dates": { "name": "Dates and community", "desc": "Holidays, office hours, Panamá news that matters." }
+    "visas": {
+      "name": "Visas and residency",
+      "desc": "Myths, steps and requirements. Mostly face-on reels."
+    },
+    "business": {
+      "name": "Business and companies",
+      "desc": "Opening a company, common mistakes. Carousels, LinkedIn."
+    },
+    "trust": {
+      "name": "Trust and team",
+      "desc": "Behind the scenes, how a case file is prepared."
+    },
+    "dates": {
+      "name": "Dates and community",
+      "desc": "Holidays, office hours, Panamá news that matters."
+    }
   },
-  "total": "Total: {total}%", "totalOk": "Shares add up to 100%.", "totalBad": "Shares must add up to 100%. Now {total}%.",
-  "save": "Save topics", "cancel": "Cancel", "saved": "Topic shares saved.", "slider": "{topic} share", "input": "{topic} percent",
-  "rhythmLabel": "Posting rhythm", "rhythmTitle": "Posting rhythm", "network": "Network", "perWeek": "Per week", "mix": "Mix", "perWeekFor": "Posts per week on {network}",
-  "networks": { "instagram": "Instagram", "tiktok": "TikTok", "linkedin": "LinkedIn", "facebook": "Facebook" },
-  "mixes": { "instagram": "2 reels · 1 carousel", "tiktok": "Reels, reused from IG", "linkedin": "Text + image, carousel", "facebook": "Mirrors Instagram" },
+  "total": "Total: {total}%",
+  "totalOk": "Shares add up to 100%.",
+  "totalBad": "Shares must add up to 100%. Now {total}%.",
+  "save": "Save topics",
+  "cancel": "Cancel",
+  "saved": "Topic shares saved.",
+  "slider": "{topic} share",
+  "input": "{topic} percent",
+  "rhythmLabel": "Posting rhythm",
+  "rhythmTitle": "Posting rhythm",
+  "network": "Network",
+  "perWeek": "Per week",
+  "mix": "Mix",
+  "perWeekFor": "Posts per week on {network}",
+  "networks": {
+    "instagram": "Instagram",
+    "tiktok": "TikTok",
+    "linkedin": "LinkedIn",
+    "facebook": "Facebook"
+  },
+  "mixes": {
+    "instagram": "2 reels · 1 carousel",
+    "tiktok": "Reels, reused from IG",
+    "linkedin": "Text + image, carousel",
+    "facebook": "Mirrors Instagram"
+  },
   "camera": "Owner on camera: 1 recording session a week, about 30 min.",
-  "campaignsLabel": "Campaigns", "campaignsTitle": "Campaigns", "goal": "Goal: {count} consult requests from social",
+  "campaignsLabel": "Campaigns",
+  "campaignsTitle": "Campaigns",
+  "goal": "Goal: {count} consult requests from social",
   "week": "Week of {date}",
-  "campaigns": { "pensionado": "Pensionado season · 6 reels, 2 carousels", "company": "Open a company in 2027 · LinkedIn series", "team": "Meet the team" },
-  "newCampaign": "New campaign {n}", "addCampaign": "+ Add a campaign", "campaignAdded": "Campaign added to the timeline."
+  "campaigns": {
+    "pensionado": "Pensionado season · 6 reels, 2 carousels",
+    "company": "Open a company in 2027 · LinkedIn series",
+    "team": "Meet the team"
+  },
+  "newCampaign": "New campaign {n}",
+  "addCampaign": "+ Add a campaign",
+  "campaignAdded": "Campaign added to the timeline.",
+  "filling": "The AI is building the month…",
+  "fillFailed": "We could not generate the plan. Try again.",
+  "fillBudget": "This brand reached its monthly AI limit.",
+  "filled": "Plan ready, with topics within the ±5% you asked for.",
+  "filledOff": "Plan ready, but topics are {points} points off what you asked. You can generate it again.",
+  "generatedTitle": "AI proposed plan",
+  "generatedWeek": "Week of {date}",
+  "generatedFix": "Check rules"
 }

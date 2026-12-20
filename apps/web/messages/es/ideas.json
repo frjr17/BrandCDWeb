@@ -1,35 +1,136 @@
 {
-  "aiBusy": "La IA está pensando ideas…", "aiFailed": "No pudimos pedir ideas a la IA. Inténtalo de nuevo.", "aiBudget": "Esta marca llegó a su límite mensual de IA.",
-  "kicker": "{brand} · Ideas", "title": "¿Qué publicamos ahora?",
-  "brandLook": "Imagen de marca", "lookOff": "Apagada", "newPost": "Nueva publicación",
-  "addSection": "Agregar una idea", "ideaLabel": "Tu idea", "ideaPlaceholder": "Suelta una idea, una pregunta de un cliente, un enlace o una nota de voz…",
-  "addIdea": "Agregar idea", "askAi": "Pedir 5 ideas a la IA",
-  "added": "Idea agregada a tu bandeja.", "aiAdded": "Se agregaron 5 ideas de ejemplo de la IA (simuladas, aún sin IA real).", "needText": "Escribe una idea primero.",
-  "inbox": "Bandeja de ideas", "count": "{count, plural, one {# idea} other {# ideas}}",
-  "filters": { "all": "Todas", "you": "Tuyas", "ai": "De la IA", "saved": "Guardadas" },
-  "filtersLabel": "Filtrar ideas", "noMatch": "Todavía no hay ideas en este filtro.",
-  "source": { "you": "TUYA", "ai-client-questions": "DE LA IA · PREGUNTAS DE CLIENTES", "ai-evergreen": "DE LA IA · SIEMPRE ÚTIL", "ai-pulse": "DE LA IA · PULSE", "ai-insights": "DE LA IA · RESULTADOS" },
-  "justAdded": "Recién agregada", "mockNote": "Idea de ejemplo de la IA simulada",
-  "save": "Guardar idea", "unsave": "Quitar de guardadas",
-  "proposalsLabel": "Propuestas de la IA", "proposalsTitle": "3 formas de publicar “{title}”", "regenerate": "Regenerar", "variant": "Variante {n} de 3",
-  "faceOn": "Con cara: el dueño a cámara", "faceless": "Sin cara",
-  "kind": { "reel": "Reel", "carousel": "Carrusel", "text": "Texto + 1 imagen" },
-  "net": { "instagram": "Instagram", "tiktok": "TikTok", "linkedin": "LinkedIn", "facebook": "Facebook" },
-  "shotList": "Lista de tomas: {value}", "aiEdit": "Edición de la IA: {value}",
-  "upload": "Subir material + editar", "sendShot": "Enviar lista de tomas al dueño", "generate": "Generar borrador", "tweak": "Ajustar el brief",
-  "sentShot": "Lista de tomas enviada al dueño (ejemplo, no se envió nada).", "tweakStatus": "El ajuste del brief llega con la IA real; no cambió nada.",
-  "empty": { "title": "Aún no hay ideas para {brand}", "body": "Tres pasos y la IA empieza a proponer publicaciones.",
-    "s1": "Agrega tu primera idea arriba: una pregunta de un cliente, un enlace o una nota de voz.", "s2": "O pide 5 ideas a la IA a partir de la guía de tu marca.", "s3": "Elige una idea y una de las 3 propuestas para convertirla en borrador." },
+  "aiBusy": "La IA está pensando ideas…",
+  "aiFailed": "No pudimos pedir ideas a la IA. Inténtalo de nuevo.",
+  "aiBudget": "Esta marca llegó a su límite mensual de IA.",
+  "kicker": "{brand} · Ideas",
+  "title": "¿Qué publicamos ahora?",
+  "brandLook": "Imagen de marca",
+  "lookOff": "Apagada",
+  "newPost": "Nueva publicación",
+  "addSection": "Agregar una idea",
+  "ideaLabel": "Tu idea",
+  "ideaPlaceholder": "Suelta una idea, una pregunta de un cliente, un enlace o una nota de voz…",
+  "addIdea": "Agregar idea",
+  "askAi": "Pedir 5 ideas a la IA",
+  "added": "Idea agregada a tu bandeja.",
+  "aiAdded": "Se agregaron 5 ideas de ejemplo de la IA (simuladas, aún sin IA real).",
+  "needText": "Escribe una idea primero.",
+  "inbox": "Bandeja de ideas",
+  "count": "{count, plural, one {# idea} other {# ideas}}",
+  "filters": {
+    "all": "Todas",
+    "you": "Tuyas",
+    "ai": "De la IA",
+    "saved": "Guardadas"
+  },
+  "filtersLabel": "Filtrar ideas",
+  "noMatch": "Todavía no hay ideas en este filtro.",
+  "source": {
+    "you": "TUYA",
+    "ai-client-questions": "DE LA IA · PREGUNTAS DE CLIENTES",
+    "ai-evergreen": "DE LA IA · SIEMPRE ÚTIL",
+    "ai-pulse": "DE LA IA · PULSE",
+    "ai-insights": "DE LA IA · RESULTADOS"
+  },
+  "justAdded": "Recién agregada",
+  "mockNote": "Idea de ejemplo de la IA simulada",
+  "save": "Guardar idea",
+  "unsave": "Quitar de guardadas",
+  "proposalsLabel": "Propuestas de la IA",
+  "proposalsTitle": "3 formas de publicar “{title}”",
+  "regenerate": "Regenerar",
+  "variant": "Variante {n} de 3",
+  "faceOn": "Con cara: el dueño a cámara",
+  "faceless": "Sin cara",
+  "kind": {
+    "reel": "Reel",
+    "carousel": "Carrusel",
+    "text": "Texto + 1 imagen"
+  },
+  "net": {
+    "instagram": "Instagram",
+    "tiktok": "TikTok",
+    "linkedin": "LinkedIn",
+    "facebook": "Facebook"
+  },
+  "shotList": "Lista de tomas: {value}",
+  "aiEdit": "Edición de la IA: {value}",
+  "upload": "Subir material + editar",
+  "sendShot": "Enviar lista de tomas al dueño",
+  "generate": "Generar borrador",
+  "tweak": "Ajustar el brief",
+  "sentShot": "Lista de tomas enviada al dueño (ejemplo, no se envió nada).",
+  "tweakStatus": "El ajuste del brief llega con la IA real; no cambió nada.",
+  "empty": {
+    "title": "Aún no hay ideas para {brand}",
+    "body": "Tres pasos y la IA empieza a proponer publicaciones.",
+    "s1": "Agrega tu primera idea arriba: una pregunta de un cliente, un enlace o una nota de voz.",
+    "s2": "O pide 5 ideas a la IA a partir de la guía de tu marca.",
+    "s3": "Elige una idea y una de las 3 propuestas para convertirla en borrador."
+  },
   "gen": [
-    { "reel": { "label": "Reel · 40 s", "title": "Una respuesta clara, directo a cámara", "hook": "“{title}”: esto es lo que la mayoría hace mal.", "shot": "1 toma a cámara · 2 B-roll", "edit": "cortes rápidos, subtítulos, cierre de marca" },
-      "carousel": { "label": "Carrusel · 6 láminas", "title": "Láminas paso a paso con tu kit de marca", "desc": "Portada con la pregunta, 4 pasos y una lámina final con llamada a la acción. Basado en “{title}”." },
-      "text": { "title": "Un post corto para tu red profesional", "desc": "Los puntos clave de “{title}” en 120 palabras, con una imagen." } },
-    { "reel": { "label": "Reel · 30 s", "title": "Mito contra realidad, rápido", "hook": "Mito: “{title}”. Realidad: es más simple de lo que parece.", "shot": "1 toma a cámara · 3 B-roll", "edit": "cortes ágiles, subtítulos quemados, música" },
-      "carousel": { "label": "Carrusel · 5 láminas", "title": "Carrusel en forma de lista", "desc": "Una lista de 5 láminas sobre “{title}”, un punto por lámina." },
-      "text": { "title": "Post de opinión con una pregunta", "desc": "Una postura en primera persona sobre “{title}” que termina con una pregunta para los comentarios." } },
-    { "reel": { "label": "Reel · 60 s", "title": "Versión detrás de cámaras", "hook": "Nos preguntan por “{title}” cada semana. Así respondemos.", "shot": "Material de la oficina · 1 voz en off", "edit": "ritmo pausado, subtítulos, cierre de marca" },
-      "carousel": { "label": "Carrusel · 8 láminas", "title": "Láminas en forma de historia", "desc": "Una historia de un cliente que explica “{title}” en 8 láminas." },
-      "text": { "title": "Explicación corta para aliados", "desc": "Escrito para aliados y quienes refieren clientes: qué significa “{title}” y cómo referir a un cliente." } }
+    {
+      "reel": {
+        "label": "Reel · 40 s",
+        "title": "Una respuesta clara, directo a cámara",
+        "hook": "“{title}”: esto es lo que la mayoría hace mal.",
+        "shot": "1 toma a cámara · 2 B-roll",
+        "edit": "cortes rápidos, subtítulos, cierre de marca"
+      },
+      "carousel": {
+        "label": "Carrusel · 6 láminas",
+        "title": "Láminas paso a paso con tu kit de marca",
+        "desc": "Portada con la pregunta, 4 pasos y una lámina final con llamada a la acción. Basado en “{title}”."
+      },
+      "text": {
+        "title": "Un post corto para tu red profesional",
+        "desc": "Los puntos clave de “{title}” en 120 palabras, con una imagen."
+      }
+    },
+    {
+      "reel": {
+        "label": "Reel · 30 s",
+        "title": "Mito contra realidad, rápido",
+        "hook": "Mito: “{title}”. Realidad: es más simple de lo que parece.",
+        "shot": "1 toma a cámara · 3 B-roll",
+        "edit": "cortes ágiles, subtítulos quemados, música"
+      },
+      "carousel": {
+        "label": "Carrusel · 5 láminas",
+        "title": "Carrusel en forma de lista",
+        "desc": "Una lista de 5 láminas sobre “{title}”, un punto por lámina."
+      },
+      "text": {
+        "title": "Post de opinión con una pregunta",
+        "desc": "Una postura en primera persona sobre “{title}” que termina con una pregunta para los comentarios."
+      }
+    },
+    {
+      "reel": {
+        "label": "Reel · 60 s",
+        "title": "Versión detrás de cámaras",
+        "hook": "Nos preguntan por “{title}” cada semana. Así respondemos.",
+        "shot": "Material de la oficina · 1 voz en off",
+        "edit": "ritmo pausado, subtítulos, cierre de marca"
+      },
+      "carousel": {
+        "label": "Carrusel · 8 láminas",
+        "title": "Láminas en forma de historia",
+        "desc": "Una historia de un cliente que explica “{title}” en 8 láminas."
+      },
+      "text": {
+        "title": "Explicación corta para aliados",
+        "desc": "Escrito para aliados y quienes refieren clientes: qué significa “{title}” y cómo referir a un cliente."
+      }
+    }
   ],
-  "aiTitles": ["Idea de ejemplo de la IA: lo primero que preguntan los clientes", "Idea de ejemplo de la IA: un error común que evitar", "Idea de ejemplo de la IA: antes y después", "Idea de ejemplo de la IA: un consejo de 30 segundos", "Idea de ejemplo de la IA: el mito del mes"]
+  "aiTitles": [
+    "Idea de ejemplo de la IA: lo primero que preguntan los clientes",
+    "Idea de ejemplo de la IA: un error común que evitar",
+    "Idea de ejemplo de la IA: antes y después",
+    "Idea de ejemplo de la IA: un consejo de 30 segundos",
+    "Idea de ejemplo de la IA: el mito del mes"
+  ],
+  "aiProposalsReady": "Propuestas listas. Revisamos cada una contra las reglas de la marca.",
+  "needsFix": "Rompe una regla de la marca"
 }
