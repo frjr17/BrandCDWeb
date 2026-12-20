@@ -40,15 +40,18 @@ service cloud.firestore {
       // Written only by the server (Admin SDK): AI budget counters and the AI call log. Staff may read them.
       match /aiUsage/{doc=**} { allow read: if staff(brandId); allow write: if false; }
       match /aiLog/{doc=**} { allow read: if staff(brandId); allow write: if false; }
+      match /trends/{doc=**} { allow read: if staff(brandId); allow write: if false; }       // scored by the Pulse job
+      match /pulseAlerts/{doc=**} { allow read: if staff(brandId); allow update: if staff(brandId) && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['read']); allow create, delete: if false; }
       match /{collection}/{doc=**} {
         allow read: if staff(brandId);
-        allow write: if staff(brandId) && !(collection in ['aiUsage', 'aiLog', 'posts']);
+        allow write: if staff(brandId) && !(collection in ['aiUsage', 'aiLog', 'posts', 'trends', 'pulseAlerts']);
       }
     }
     match /members/{uid} {
       allow read: if signedIn() && (request.auth.uid == uid || owner());
       allow write: if owner();
     }
+    match /pulseSources/{id} { allow read: if signedIn() && role() in ['owner', 'editor']; allow write: if false; }   // collector health
     match /approvalLinks/{id} { allow read, write: if false; }   // server only (Admin SDK bypasses rules)
     match /{document=**} { allow read, write: if false; }
   }

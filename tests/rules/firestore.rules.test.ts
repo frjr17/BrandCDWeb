@@ -71,6 +71,25 @@ describe("AI usage is server only", () => {
     await assertFails(getDoc(doc(as("approver", ["legality"]), "brands/legality/aiUsage/2026-12")));
   });
 });
+describe("Pulse data is server written", () => {
+  it("staff read trends, alerts and source health but never write them; they can mark an alert read", async () => {
+    await env.withSecurityRulesDisabled(async (ctx) => {
+      await setDoc(doc(ctx.firestore(), "brands/legality/trends/t1"), { title: "x" });
+      await setDoc(doc(ctx.firestore(), "brands/legality/pulseAlerts/t1"), { title: "x", read: false });
+      await setDoc(doc(ctx.firestore(), "pulseSources/gdelt"), { status: "ok" });
+    });
+    const ed = as("editor", ["legality"]);
+    await assertSucceeds(getDoc(doc(ed, "brands/legality/trends/t1")));
+    await assertSucceeds(getDoc(doc(ed, "pulseSources/gdelt")));
+    await assertFails(setDoc(doc(ed, "brands/legality/trends/t2"), { title: "forged" }));
+    await assertFails(setDoc(doc(ed, "brands/legality/pulseAlerts/t2"), { title: "forged" }));
+    await assertFails(setDoc(doc(ed, "pulseSources/gdelt"), { status: "ok" }));
+    await assertSucceeds(updateDoc(doc(ed, "brands/legality/pulseAlerts/t1"), { read: true }));
+    await assertFails(updateDoc(doc(ed, "brands/legality/pulseAlerts/t1"), { title: "changed" }));
+    await assertFails(getDoc(doc(as("approver", ["legality"]), "pulseSources/gdelt")));
+    await assertFails(getDoc(doc(as("approver", ["legality"]), "brands/legality/trends/t1")));
+  });
+});
 describe("staff never approve", () => {
   it("an editor or owner cannot approve, stamp approvedAt, or schedule without an approval", async () => {
     for (const role of ["editor", "owner"]) {
