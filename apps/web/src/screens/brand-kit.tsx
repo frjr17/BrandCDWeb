@@ -4,6 +4,8 @@ import { useTranslations } from "next-intl";
 import { deriveTheme } from "@brandcd/tokens";
 import type { Rule } from "@brandcd/domain";
 import { Link } from "@/i18n/navigation";
+import { useAi } from "@/lib/ai-client";
+import { mergeKit, toBase64, type ExtractedKit } from "@/lib/kit-merge";
 import { useCurrentBrand, useRepo, useWorkspace } from "@/lib/providers";
 import { Button, Card, Input, Label, PageHeader, cx } from "@/components/ui";
 
@@ -29,7 +31,8 @@ export function BrandKitScreen() {
   const repo = useRepo();
   const { look, setLook } = useWorkspace();
   const fileRef = useRef<HTMLInputElement>(null);
-  const [status, setStatus] = useState<{ kind: "reading" | "found" | "reread"; file?: string } | null>(null);
+  const ai = useAi();
+  const [status, setStatus] = useState<{ kind: "reading" | "found" | "reread" | "failed"; file?: string; error?: string } | null>(null);
   const [adding, setAdding] = useState(false);
   const [kind, setKind] = useState<Rule["kind"]>("always");
   const [text, setText] = useState("");
@@ -38,11 +41,21 @@ export function BrandKitScreen() {
   const { kit } = brand;
   const warnings = deriveTheme(brand.theme).warnings;
 
-  // TODO(P2): send the chosen file to the AI extractor (@brandcd/ai) and save the validated kit; this is a mock.
-  const onFile = (file?: File) => {
+  // Signed in: the server reads the guide with the AI and returns a kit that we MERGE into the current one
+  // (new colors, fonts and rules are added, nothing is removed). Demo mode keeps the canned result.
+  const onFile = async (file?: File) => {
     if (!file) return;
     setStatus({ kind: "reading", file: file.name });
-    window.setTimeout(() => setStatus({ kind: "found", file: file.name }), 1500);
+    if (!ai.live) { window.setTimeout(() => setStatus({ kind: "found", file: file.name }), 1500); return; }
+    const isPdf = file.type === "application/pdf" || /\.pdf$/i.test(file.name);
+    const isText = file.type.startsWith("text/") || /\.(md|txt)$/i.test(file.name);
+    if (!isPdf && !isText) { setStatus({ kind: "failed", file: file.name, error: "unsupported" }); return; }
+    const body: Record<string, unknown> = { brandId: brand.id, brandName: brand.name };
+    if (isPdf) body.pdfBase64 = await toBase64(file); else body.text = await file.text();
+    const r = await ai.call<{ kit: ExtractedKit | null; error?: string }>("brand-kit", body);
+    if (!r || !r.ok || !r.result.kit) { setStatus({ kind: "failed", file: file.name, error: r && !r.ok ? r.error : "empty" }); return; }
+    repo.updateBrand(brand.id, { kit: mergeKit(kit, r.result.kit) });
+    setStatus({ kind: "found", file: file.name });
   };
   const readAgain = () => {
     setStatus({ kind: "reading" });
@@ -58,7 +71,8 @@ export function BrandKitScreen() {
   const statusText = status
     ? status.kind === "reading" ? (status.file ? t("reading", { file: status.file }) : t("readingAgain"))
       : status.kind === "found" ? t("found", { file: status.file ?? "", colors: kit.colors.length, fonts: kit.fonts.length })
-        : t("reread")
+        : status.kind === "failed" ? t(status.error === "unsupported" ? "failedType" : status.error === "budget-exceeded" ? "failedBudget" : "failed")
+          : t("reread")
     : null;
 
   return (
@@ -71,7 +85,7 @@ export function BrandKitScreen() {
           {t("lookLabel")} <span className="text-muted">· {look ? t("lookOn") : t("lookOff")}</span>
         </button>
         <Button variant="primary" onClick={() => fileRef.current?.click()}>{t("upload")}</Button>
-        <input ref={fileRef} type="file" accept=".pdf,.png,.jpg,.jpeg,.md,.txt,.doc,.docx" className="sr-only" tabIndex={-1} aria-label={t("upload")} onChange={(e) => { onFile(e.target.files?.[0]); e.target.value = ""; }} />
+        <input ref={fileRef} type="file" accept=".pdf,.png,.jpg,.jpeg,.md,.txt,.doc,.docx" className="sr-only" tabIndex={-1} aria-label={t("upload")} onChange={(e) => { void onFile(e.target.files?.[0]); e.target.value = ""; }} />
       </PageHeader>
 
       <Card as="section" aria-label={t("sourceAria")} className="flex flex-wrap items-center gap-3.5">

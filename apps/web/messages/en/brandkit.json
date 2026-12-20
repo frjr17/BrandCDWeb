@@ -1,4 +1,5 @@
 {
+  "failed": "We could not read that guide. You can edit the kit by hand.", "failedType": "Upload a PDF or a text file (.md, .txt).", "failedBudget": "This brand reached its monthly AI limit.",
   "kicker": "{brand} · Brand kit", "title": "What the AI knows about this brand",
   "lookLabel": "Use brand look in workspace", "lookOn": "On", "lookOff": "Off",
   "upload": "Upload brand guide", "readAgain": "Read again", "sourceAria": "Source",

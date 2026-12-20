@@ -1,4 +1,5 @@
 {
+  "failed": "No pudimos leer esa guía. Puedes editar el kit a mano.", "failedType": "Sube un PDF o un archivo de texto (.md, .txt).", "failedBudget": "Esta marca llegó a su límite mensual de IA.",
   "kicker": "{brand} · Kit de marca", "title": "Lo que la IA sabe de esta marca",
   "lookLabel": "Usar el look de la marca en el espacio de trabajo", "lookOn": "Activado", "lookOff": "Desactivado",
   "upload": "Subir guía de marca", "readAgain": "Leer de nuevo", "sourceAria": "Fuente",
