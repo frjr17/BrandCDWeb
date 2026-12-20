@@ -5,52 +5,138 @@
   "previewNetworks": "Preview per network",
   "sendApproval": "Send for approval",
   "media": {
-    "label": "Media", "tabs": "Media type",
-    "footage": "Footage", "brand": "Brand", "music": "Music",
-    "used": { "c1": "Used · 0:31 of it", "c2": "Used · 2 cuts", "c3": "Used · 1 cut", "c4": "Not used" },
+    "label": "Media",
+    "tabs": "Media type",
+    "footage": "Footage",
+    "brand": "Brand",
+    "music": "Music",
+    "used": {
+      "c1": "Used · 0:31 of it",
+      "c2": "Used · 2 cuts",
+      "c3": "Used · 1 cut",
+      "c4": "Not used"
+    },
     "upload": "Drop raw videos or upload from phone",
     "chosen": "Chosen files (only in this browser)",
     "chosenCount": "{count, plural, one {# file chosen} other {# files chosen}}",
-    "brandOutro": "Brand outro", "brandOutroNote": "Logo + “Agendar consulta”",
+    "brandOutro": "Brand outro",
+    "brandOutroNote": "Logo + “Agendar consulta”",
     "brandColors": "Brand colors",
-    "tracks": { "calmPiano": "Calm piano", "softStrings": "Soft strings", "lightPulse": "Light pulse" },
-    "trackNote": "−18 dB under the voice", "selected": "Selected"
+    "tracks": {
+      "calmPiano": "Calm piano",
+      "softStrings": "Soft strings",
+      "lightPulse": "Light pulse"
+    },
+    "trackNote": "−18 dB under the voice",
+    "selected": "Selected"
   },
   "preview": {
-    "label": "Preview", "picture": "Frame from your footage", "play": "Play", "pause": "Pause",
-    "time": "{now} / {total}", "aspect": "Frame aspect",
+    "label": "Preview",
+    "picture": "Frame from your footage",
+    "play": "Play",
+    "pause": "Pause",
+    "time": "{now} / {total}",
+    "aspect": "Frame aspect",
     "segments": {
-      "0": { "tag": "Gancho", "caption": "Tres mitos sobre la <hl>Visa de Pensionado</hl>" },
-      "1": { "tag": "Mito 1 de 3", "caption": "¿Necesita tener <hl>65 años</hl>?" },
-      "2": { "tag": "Mito 2 de 3", "caption": "¿Debo <hl>comprar una propiedad</hl>?" },
-      "3": { "tag": "Mito 3 de 3", "caption": "¿Sirve <hl>cualquier pensión</hl>?" },
-      "4": { "tag": "Legality Panamá", "caption": "<hl>Agendar consulta</hl>" }
+      "0": {
+        "tag": "Gancho",
+        "caption": "Tres mitos sobre la <hl>Visa de Pensionado</hl>"
+      },
+      "1": {
+        "tag": "Mito 1 de 3",
+        "caption": "¿Necesita tener <hl>65 años</hl>?"
+      },
+      "2": {
+        "tag": "Mito 2 de 3",
+        "caption": "¿Debo <hl>comprar una propiedad</hl>?"
+      },
+      "3": {
+        "tag": "Mito 3 de 3",
+        "caption": "¿Sirve <hl>cualquier pensión</hl>?"
+      },
+      "4": {
+        "tag": "Legality Panamá",
+        "caption": "<hl>Agendar consulta</hl>"
+      }
     }
   },
   "ai": {
-    "title": "AI edit", "presets": "Style",
-    "preset": { "clean": "Clean editorial", "fast": "Fast cuts", "doc": "Documentary" },
-    "captions": "Captions", "captionsValue": "Bold, key word highlighted",
-    "silences": "Remove silences + ums", "silencesValue": "On · 9 removed",
-    "broll": "Auto B-roll", "brollValue": "On · 3 placed",
-    "music": "Music", "musicValue": "{track} · −18 dB",
-    "outro": "Brand outro", "outroValue": "Logo + “Agendar consulta”",
-    "pacing": "Pacing", "pacingValue": "{value}%",
+    "title": "AI edit",
+    "presets": "Style",
+    "preset": {
+      "clean": "Clean editorial",
+      "fast": "Fast cuts",
+      "doc": "Documentary"
+    },
+    "captions": "Captions",
+    "captionsValue": "Bold, key word highlighted",
+    "silences": "Remove silences + ums",
+    "silencesValue": "On · 9 removed",
+    "broll": "Auto B-roll",
+    "brollValue": "On · 3 placed",
+    "music": "Music",
+    "musicValue": "{track} · −18 dB",
+    "outro": "Brand outro",
+    "outroValue": "Logo + “Agendar consulta”",
+    "pacing": "Pacing",
+    "pacingValue": "{value}%",
     "askLabel": "Tell the AI what to change",
     "askDefault": "Shorten myth 2 and put the documents B-roll under it.",
-    "recut": "Re-cut with AI", "recutting": "Editing…"
+    "recut": "Re-cut with AI",
+    "recutting": "Editing…"
   },
   "progress": {
-    "label": "AI working", "tag": "LOADING · AI EDIT", "heading": "Editing “{title}”",
-    "steps": { "transcribed": "Transcribed 2:14 of footage", "silences": "Removed 9 silences", "broll": "Placing B-roll", "outro": "Captions and brand outro" },
-    "done": "Done", "working": "Working…", "next": "Next",
+    "label": "AI working",
+    "tag": "LOADING · AI EDIT",
+    "heading": "Editing “{title}”",
+    "steps": {
+      "transcribed": "Transcribed 2:14 of footage",
+      "silences": "Removed 9 silences",
+      "broll": "Placing B-roll",
+      "outro": "Captions and brand outro"
+    },
+    "done": "Done",
+    "working": "Working…",
+    "next": "Next",
     "wait": "Just a few seconds left. You can keep working in the Studio meanwhile.",
     "finished": "Done: the AI re-cut the video with your changes."
   },
   "timeline": {
-    "label": "Timeline", "seek": "Move the playhead on the timeline",
-    "tracks": { "video": "Video", "broll": "B-roll", "captions": "Captions", "music": "Music" },
-    "items": { "hook": "Hook", "outro": "Outro" },
+    "label": "Timeline",
+    "seek": "Move the playhead on the timeline",
+    "tracks": {
+      "video": "Video",
+      "broll": "B-roll",
+      "captions": "Captions",
+      "music": "Music"
+    },
+    "items": {
+      "hook": "Hook",
+      "outro": "Outro"
+    },
     "edl": "Edit list: {width}×{height} · {fps} fps · {count} items"
+  },
+  "live": {
+    "noClips": "No footage yet. Upload a video to start.",
+    "noClip": "Upload a video and pick it before asking for the edit.",
+    "uploadFailed": "Upload failed",
+    "tagEdit": "AI EDIT",
+    "tagRender": "EXPORTING THE VIDEO",
+    "queued": "Queued, waiting for the video server.",
+    "workerHint": "If it takes long, the video server may be off.",
+    "running": "Working: {step}",
+    "done": "Done.",
+    "failed": "Could not finish: {error}",
+    "result": "{sec} s edit with {cuts} silences cut.",
+    "render": "Export the video",
+    "download": "Download the video",
+    "steps": {
+      "download": "downloading the footage",
+      "transcribe-and-cut": "transcribing and cutting silences",
+      "render": "assembling the video",
+      "upload": "saving the result",
+      "starting": "starting",
+      "retrying": "retrying"
+    }
   }
 }

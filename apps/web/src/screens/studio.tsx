@@ -3,6 +3,8 @@ import { useEffect, useMemo, useRef, useState, type KeyboardEvent, type MouseEve
 import { useTranslations } from "next-intl";
 import { useParams } from "next/navigation";
 import { STUDIO } from "@brandcd/domain";
+import { StudioJob } from "@/components/studio-job";
+import { useStudioCloud } from "@/lib/studio-cloud";
 import { useCurrentBrand } from "@/lib/providers";
 import { ASPECT_RATIO, clampTime, formatClock, itemPercent, itemsOf, seekFromClick, timelineToEdl, type Aspect } from "@/lib/edl";
 import { Button, Card, Chip, Input, Label, LinkButton, PageHeader, Textarea, cx } from "@/components/ui";
@@ -17,6 +19,9 @@ const TICKS = [0, 10, 20, 30, 45];
 type Tab = "footage" | "brand" | "music";
 
 export function StudioScreen() {
+  const cloud = useStudioCloud(useParams<{ brand?: string }>()?.brand ?? "legality");
+  const [clipId, setClipId] = useState<string>();
+  const [liveMsg, setLiveMsg] = useState("");
   const t = useTranslations("studio");
   const params = useParams<{ brand?: string }>();
   const brand = useCurrentBrand();
@@ -99,7 +104,13 @@ export function StudioScreen() {
             ))}
           </div>
           <div id="media-panel" role="tabpanel" aria-labelledby={`tab-${tab}`} className="flex flex-col gap-3">
-            {tab === "footage" && STUDIO.footage.map((c) => (
+            {tab === "footage" && cloud.live && (cloud.clips.length === 0 ? <p className="m-0 text-sm text-muted">{t("live.noClips")}</p> : cloud.clips.map((c) => (
+              <button key={c.id} type="button" aria-pressed={(clipId ?? cloud.clips[0]?.id) === c.id} onClick={() => setClipId(c.id)}
+                className={cx("flex min-h-11 items-center gap-2.5 rounded-rs border px-3 py-2 text-left", (clipId ?? cloud.clips[0]?.id) === c.id ? "border-accent bg-soft" : "border-line")}>
+                <span className="flex min-w-0 flex-col"><span className="break-all font-semibold">{c.name}</span><span className="text-xs text-muted">{(c.size / 1_000_000).toFixed(1)} MB</span></span>
+              </button>
+            )))}
+            {tab === "footage" && !cloud.live && STUDIO.footage.map((c) => (
               <div key={c.id} className="flex items-center gap-2.5">
                 <span className="flex h-10 w-16 flex-none items-end justify-end rounded-rs border border-line bg-s2 p-[3px] text-[10px] font-semibold">{c.dur}</span>
                 <span className="flex flex-col"><span className="font-semibold">{c.name}</span><span className="text-xs text-muted">{t(`media.used.${c.id}`)}</span></span>
@@ -133,8 +144,13 @@ export function StudioScreen() {
           </div>
           <label className="mt-auto flex min-h-11 cursor-pointer flex-col items-center justify-center gap-1 rounded-r border border-dashed border-line px-3 py-4 text-center text-muted focus-within:outline focus-within:outline-2 focus-within:outline-accent">
             {t("media.upload")}
-            <input type="file" multiple accept="video/*" className="sr-only" onChange={(e) => setFiles(Array.from(e.target.files ?? []).map((f) => f.name))} />
+            <input type="file" multiple accept="video/*" className="sr-only" onChange={(e) => { const picked = Array.from(e.target.files ?? []); if (cloud.live) void cloud.upload(picked); else setFiles(picked.map((f) => f.name)); e.target.value = ""; }} />
           </label>
+          {cloud.uploads.length > 0 && (
+            <ul aria-label={t("media.chosen")} className="m-0 flex list-none flex-col gap-1 p-0 text-xs">
+              {cloud.uploads.map((u, i) => <li key={`${u.name}-${i}`} className={u.error ? "text-danger" : "text-muted"}><span className="break-all">{u.name}</span> · {u.error ? t("live.uploadFailed") : `${u.pct}%`}</li>)}
+            </ul>
+          )}
           <div aria-live="polite" className="text-xs text-muted">
             {files.length > 0 && (
               <>
@@ -189,9 +205,17 @@ export function StudioScreen() {
           </div>
           <Label htmlFor="ask" className="text-[13px]">{t("ai.askLabel")}</Label>
           <Textarea id="ask" rows={3} value={ask} onChange={(e) => setAsk(e.target.value)} className="resize-none" />
-          <Button variant="primary" disabled={working} onClick={() => setJob({ status: "working", step: 0 })}>{working ? t("ai.recutting") : t("ai.recut")}</Button>
+          <Button variant="primary" disabled={working || (cloud.live && cloud.job != null && ["queued", "running"].includes(cloud.job.status))}
+            onClick={() => {
+              if (!cloud.live) { setJob({ status: "working", step: 0 }); return; }
+              const clip = cloud.clips.find((c) => c.id === (clipId ?? cloud.clips[0]?.id));
+              if (!clip) { setLiveMsg(t("live.noClip")); return; }
+              setLiveMsg(""); void cloud.startAutoEdit({ clip, aspect, maxSec: 45, lang: brand?.contentLanguage ?? "es" });
+            }}>{working ? t("ai.recutting") : t("ai.recut")}</Button>
+          {liveMsg && <p role="alert" className="m-0 text-sm text-warn">{liveMsg}</p>}
+          {cloud.live && <StudioJob job={cloud.job} clips={cloud.clips} onRender={cloud.startRender} getUrl={cloud.url} />}
           <div aria-live="polite">
-            {job.status !== "idle" && (
+            {!cloud.live && job.status !== "idle" && (
               <div className="flex flex-col gap-3 rounded-r border border-line bg-bg p-4">
                 <span className="text-[11px] font-bold tracking-[0.08em] text-muted">{t("progress.tag")}</span>
                 <h3 className="m-0 text-base">{t("progress.heading", { title: t("title") })}</h3>

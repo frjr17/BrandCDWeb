@@ -5,52 +5,138 @@
   "previewNetworks": "Vista previa por red",
   "sendApproval": "Enviar a aprobación",
   "media": {
-    "label": "Medios", "tabs": "Tipo de medio",
-    "footage": "Material", "brand": "Marca", "music": "Música",
-    "used": { "c1": "Usado · 0:31 de la toma", "c2": "Usado · 2 cortes", "c3": "Usado · 1 corte", "c4": "Sin usar" },
+    "label": "Medios",
+    "tabs": "Tipo de medio",
+    "footage": "Material",
+    "brand": "Marca",
+    "music": "Música",
+    "used": {
+      "c1": "Usado · 0:31 de la toma",
+      "c2": "Usado · 2 cortes",
+      "c3": "Usado · 1 corte",
+      "c4": "Sin usar"
+    },
     "upload": "Suelta videos sin editar o súbelos desde el teléfono",
     "chosen": "Archivos elegidos (solo en este navegador)",
     "chosenCount": "{count, plural, one {# archivo elegido} other {# archivos elegidos}}",
-    "brandOutro": "Cierre de marca", "brandOutroNote": "Logo + “Agendar consulta”",
+    "brandOutro": "Cierre de marca",
+    "brandOutroNote": "Logo + “Agendar consulta”",
     "brandColors": "Colores de la marca",
-    "tracks": { "calmPiano": "Piano tranquilo", "softStrings": "Cuerdas suaves", "lightPulse": "Pulso ligero" },
-    "trackNote": "−18 dB bajo la voz", "selected": "Elegida"
+    "tracks": {
+      "calmPiano": "Piano tranquilo",
+      "softStrings": "Cuerdas suaves",
+      "lightPulse": "Pulso ligero"
+    },
+    "trackNote": "−18 dB bajo la voz",
+    "selected": "Elegida"
   },
   "preview": {
-    "label": "Vista previa", "picture": "Fotograma de tu material", "play": "Reproducir", "pause": "Pausar",
-    "time": "{now} / {total}", "aspect": "Formato del cuadro",
+    "label": "Vista previa",
+    "picture": "Fotograma de tu material",
+    "play": "Reproducir",
+    "pause": "Pausar",
+    "time": "{now} / {total}",
+    "aspect": "Formato del cuadro",
     "segments": {
-      "0": { "tag": "Gancho", "caption": "Tres mitos sobre la <hl>Visa de Pensionado</hl>" },
-      "1": { "tag": "Mito 1 de 3", "caption": "¿Necesita tener <hl>65 años</hl>?" },
-      "2": { "tag": "Mito 2 de 3", "caption": "¿Debo <hl>comprar una propiedad</hl>?" },
-      "3": { "tag": "Mito 3 de 3", "caption": "¿Sirve <hl>cualquier pensión</hl>?" },
-      "4": { "tag": "Legality Panamá", "caption": "<hl>Agendar consulta</hl>" }
+      "0": {
+        "tag": "Gancho",
+        "caption": "Tres mitos sobre la <hl>Visa de Pensionado</hl>"
+      },
+      "1": {
+        "tag": "Mito 1 de 3",
+        "caption": "¿Necesita tener <hl>65 años</hl>?"
+      },
+      "2": {
+        "tag": "Mito 2 de 3",
+        "caption": "¿Debo <hl>comprar una propiedad</hl>?"
+      },
+      "3": {
+        "tag": "Mito 3 de 3",
+        "caption": "¿Sirve <hl>cualquier pensión</hl>?"
+      },
+      "4": {
+        "tag": "Legality Panamá",
+        "caption": "<hl>Agendar consulta</hl>"
+      }
     }
   },
   "ai": {
-    "title": "Edición con IA", "presets": "Estilo",
-    "preset": { "clean": "Editorial limpio", "fast": "Cortes rápidos", "doc": "Documental" },
-    "captions": "Subtítulos", "captionsValue": "En negrita, palabra clave resaltada",
-    "silences": "Quitar silencios y muletillas", "silencesValue": "Sí · 9 quitados",
-    "broll": "B-roll automático", "brollValue": "Sí · 3 colocados",
-    "music": "Música", "musicValue": "{track} · −18 dB",
-    "outro": "Cierre de marca", "outroValue": "Logo + “Agendar consulta”",
-    "pacing": "Ritmo", "pacingValue": "{value} %",
+    "title": "Edición con IA",
+    "presets": "Estilo",
+    "preset": {
+      "clean": "Editorial limpio",
+      "fast": "Cortes rápidos",
+      "doc": "Documental"
+    },
+    "captions": "Subtítulos",
+    "captionsValue": "En negrita, palabra clave resaltada",
+    "silences": "Quitar silencios y muletillas",
+    "silencesValue": "Sí · 9 quitados",
+    "broll": "B-roll automático",
+    "brollValue": "Sí · 3 colocados",
+    "music": "Música",
+    "musicValue": "{track} · −18 dB",
+    "outro": "Cierre de marca",
+    "outroValue": "Logo + “Agendar consulta”",
+    "pacing": "Ritmo",
+    "pacingValue": "{value} %",
     "askLabel": "Dile a la IA qué cambiar",
     "askDefault": "Acorta el mito 2 y pon el B-roll de documentos debajo.",
-    "recut": "Volver a editar con IA", "recutting": "Editando…"
+    "recut": "Volver a editar con IA",
+    "recutting": "Editando…"
   },
   "progress": {
-    "label": "La IA está trabajando", "tag": "CARGANDO · EDICIÓN CON IA", "heading": "Editando “{title}”",
-    "steps": { "transcribed": "Transcripción de 2:14 de material", "silences": "9 silencios quitados", "broll": "Colocando B-roll", "outro": "Subtítulos y cierre de marca" },
-    "done": "Listo", "working": "En curso…", "next": "Siguiente",
+    "label": "La IA está trabajando",
+    "tag": "CARGANDO · EDICIÓN CON IA",
+    "heading": "Editando “{title}”",
+    "steps": {
+      "transcribed": "Transcripción de 2:14 de material",
+      "silences": "9 silencios quitados",
+      "broll": "Colocando B-roll",
+      "outro": "Subtítulos y cierre de marca"
+    },
+    "done": "Listo",
+    "working": "En curso…",
+    "next": "Siguiente",
     "wait": "Solo unos segundos más. Puedes seguir en el Studio mientras tanto.",
     "finished": "Listo: la IA volvió a editar el video con tus cambios."
   },
   "timeline": {
-    "label": "Línea de tiempo", "seek": "Mover el cabezal en la línea de tiempo",
-    "tracks": { "video": "Video", "broll": "B-roll", "captions": "Subtítulos", "music": "Música" },
-    "items": { "hook": "Gancho", "outro": "Cierre" },
+    "label": "Línea de tiempo",
+    "seek": "Mover el cabezal en la línea de tiempo",
+    "tracks": {
+      "video": "Video",
+      "broll": "B-roll",
+      "captions": "Subtítulos",
+      "music": "Música"
+    },
+    "items": {
+      "hook": "Gancho",
+      "outro": "Cierre"
+    },
     "edl": "Lista de edición: {width}×{height} · {fps} fps · {count} elementos"
+  },
+  "live": {
+    "noClips": "Todavía no hay material. Sube un video para empezar.",
+    "noClip": "Sube un video y elígelo antes de pedir el montaje.",
+    "uploadFailed": "No se pudo subir",
+    "tagEdit": "MONTAJE CON IA",
+    "tagRender": "EXPORTANDO EL VIDEO",
+    "queued": "En cola, esperando al servidor de video.",
+    "workerHint": "Si tarda mucho, el servidor de video puede estar apagado.",
+    "running": "Trabajando: {step}",
+    "done": "Listo.",
+    "failed": "No se pudo completar: {error}",
+    "result": "Montaje de {sec} s con {cuts} silencios cortados.",
+    "render": "Exportar el video",
+    "download": "Descargar el video",
+    "steps": {
+      "download": "descargando el material",
+      "transcribe-and-cut": "transcribiendo y cortando silencios",
+      "render": "montando el video",
+      "upload": "guardando el resultado",
+      "starting": "iniciando",
+      "retrying": "reintentando"
+    }
   }
 }
