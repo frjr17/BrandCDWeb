@@ -142,3 +142,71 @@ export async function extractBrandKit(llm: LLMProvider, guideText: string, brand
 export async function extractBrandKitSafe(llm: LLMProvider, text: string, name: string): Promise<{ kit: ExtractedKit | null; error?: string }> {
   try { return { kit: await extractBrandKit(llm, text, name) }; } catch (e) { return { kit: null, error: (e as Error).message }; }
 }
+
+// ---- P3: proposals and month plan ----
+/** Bump the version when a prompt changes: it is logged with every call so results can be compared. */
+export const PROMPT_VERSIONS = { ideas: "ideas@1", proposals: "proposals@1", planMonth: "plan-month@1", brandCheck: "brand-check@1", brandKit: "brand-kit@1" } as const;
+
+export const ProposalsSchema = z.object({
+  proposals: z.array(z.object({
+    kind: z.enum(["reel", "carousel", "text"]), title: z.string().min(3), hook: z.string().default(""), description: z.string().default(""),
+    face: z.boolean().default(false), shotList: z.string().optional(),
+  })).min(1).max(6),
+});
+export type AiProposal = z.infer<typeof ProposalsSchema>["proposals"][number] & { checks: Check[]; blocked: boolean };
+
+const proposalText = (p: { title: string; hook: string; description: string }) => [p.title, p.hook, p.description].filter(Boolean).join("\n");
+/** Deterministic rules only (the model pass runs later, on the chosen caption). */
+const ruleCheck = (brand: Brand, text: string) => { const checks = checkText(brand, text, { claimHints: detectClaims(text) }); return { checks, blocked: hasBlockers(checks) }; };
+
+/**
+ * Three proposals (reel, carousel, text) for one idea. Each is checked against the brand rules; if any breaks a rule the
+ * model gets one retry with the exact violations. What still breaks is returned flagged, never silently dropped.
+ */
+export async function suggestProposals(llm: LLMProvider, brand: Brand, idea: { title: string; note?: string }): Promise<AiProposal[]> {
+  const ask = (extra: string) => llm.complete({ json: true, maxTokens: 1800,
+    system: "You are a social media strategist who writes strictly inside the brand's rules. Reply with JSON only.",
+    prompt: `${brandContext(brand)}\nIdea: ${idea.title}\n${idea.note ? `Note: ${idea.note}\n` : ""}${extra}Write exactly 3 proposals, one each of kind "reel", "carousel", "text", in the brand's content language, as JSON {"proposals":[{"kind","title","hook","description","face","shotList"}]}. Follow every rule above.` });
+  const check = (ps: z.infer<typeof ProposalsSchema>["proposals"]) => ps.map((p) => ({ ...p, ...ruleCheck(brand, proposalText(p)) }));
+  let list = check(parseJson(ProposalsSchema, (await ask("")).text).proposals);
+  const bad = list.filter((p) => p.blocked);
+  if (bad.length > 0) {
+    const why = bad.map((p) => `- "${p.title}": ${p.checks.filter((c) => c.severity === "fix").map((c) => c.title).join("; ")}`).join("\n");
+    try { list = check(parseJson(ProposalsSchema, (await ask(`These drafts broke rules, rewrite them so they pass:\n${why}\n`)).text).proposals); } catch { /* keep the first, flagged */ }
+  }
+  return list;
+}
+
+export const PlanItemSchema = z.object({ week: z.number().int().min(0).max(4), day: z.number().int().min(0).max(6), topic: z.string(), kind: z.enum(["reel", "carousel", "text"]), network: z.enum(["instagram", "tiktok", "linkedin", "facebook"]), title: z.string().min(3) });
+export const PlanSchema = z.object({ items: z.array(PlanItemSchema).min(1).max(60) });
+export type PlanItem = z.infer<typeof PlanItemSchema>;
+export type PlanInput = { goal: number; topics: { id: string; share: number }[]; rhythm: { network: string; perWeek: number }[]; campaigns?: string[] };
+
+/** Share of items per topic, in percent. */
+export function topicShares(items: PlanItem[], topics: { id: string }[]) {
+  const n = items.length || 1;
+  return Object.fromEntries(topics.map((t) => [t.id, Math.round((items.filter((i) => i.topic === t.id).length / n) * 100)]));
+}
+/** Largest gap, in percentage points, between the asked share and the generated one. */
+export function planDeviation(items: PlanItem[], topics: { id: string; share: number }[]) {
+  const got = topicShares(items, topics);
+  return Math.max(0, ...topics.map((t) => Math.abs((got[t.id] ?? 0) - t.share)));
+}
+export const PLAN_TOLERANCE = 5;
+
+/** A month of posts matching the asked topic shares within ±5 points (one corrective retry), and the brand's rules. */
+export async function planMonth(llm: LLMProvider, brand: Brand, input: PlanInput): Promise<{ items: (PlanItem & { blocked: boolean })[]; deviation: number; withinTolerance: boolean }> {
+  const ask = (extra: string) => llm.complete({ json: true, maxTokens: 4000,
+    system: "You plan a month of social posts. Reply with JSON only.",
+    prompt: `${brandContext(brand)}\nPlan exactly ${input.goal} posts for the month. Topic shares (percent of posts): ${input.topics.map((t) => `${t.id} ${t.share}%`).join(", ")}.\nPosting rhythm per week: ${input.rhythm.map((r) => `${r.network} ${r.perWeek}`).join(", ")}.\n${input.campaigns?.length ? `Campaigns to include: ${input.campaigns.join("; ")}.\n` : ""}${extra}JSON {"items":[{"week":0-3,"day":0-6,"topic":"<one of the topic ids>","kind":"reel|carousel|text","network":"instagram|tiktok|linkedin|facebook","title"}]}` });
+  let items = parseJson(PlanSchema, (await ask("")).text).items.filter((i) => input.topics.some((t) => t.id === i.topic));
+  if (planDeviation(items, input.topics) > PLAN_TOLERANCE) {
+    const got = topicShares(items, input.topics);
+    try {
+      const again = parseJson(PlanSchema, (await ask(`Your last plan had shares ${JSON.stringify(got)}; fix them to match exactly ${input.goal} posts.\n`)).text).items.filter((i) => input.topics.some((t) => t.id === i.topic));
+      if (planDeviation(again, input.topics) <= planDeviation(items, input.topics)) items = again;
+    } catch { /* keep the first plan */ }
+  }
+  const deviation = planDeviation(items, input.topics);
+  return { items: items.map((i) => ({ ...i, blocked: ruleCheck(brand, i.title).blocked })), deviation, withinTolerance: deviation <= PLAN_TOLERANCE };
+}
