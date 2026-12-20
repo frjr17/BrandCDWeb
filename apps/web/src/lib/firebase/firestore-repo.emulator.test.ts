@@ -22,15 +22,20 @@ afterAll(async () => { await env?.cleanup(); });
 describe("FirestoreRepo", () => {
   it("owner of all brands sees every brand and its data, and writes persist", async () => {
     const db = env.authenticatedContext("o", { bcd_role: "owner", bcd_brands: ["*"] }).firestore() as unknown as Firestore;
-    const repo = createFirestoreRepo(db, "all"); await repo.ready;
+    const errors: Error[] = [];
+    const repo = createFirestoreRepo(db, "all", (e) => errors.push(e)); await repo.ready;
     await until(() => repo.get().posts.length === POSTS.length);
     expect(repo.get().brands.map((b) => b.id).sort()).toEqual(["aldia", "legality", "pocketledger"]);
     const idea = repo.addIdea("legality", "Idea desde Firestore");
     await until(() => repo.get().ideas.some((i) => i.id === idea.id));
     expect((await getDoc(doc(db, `brands/legality/ideas/${idea.id}`))).data()?.title).toBe("Idea desde Firestore");
-    repo.setPostState("post-reel", "approved");
-    await until(() => repo.get().posts.find((p) => p.id === "post-reel")?.state === "approved");
-    expect(repo.get().posts.find((p) => p.id === "post-reel")?.approvedAt).toBeTruthy();
+    repo.patchPost("post-reel", { caption: "Texto editado por el dueño" });             // staff edit persists
+    await until(() => repo.get().posts.find((p) => p.id === "post-reel")?.caption === "Texto editado por el dueño");
+    expect(errors).toEqual([]);
+    repo.setPostState("post-reel", "approved");                                        // D6: only an approver approves
+    await until(() => errors.length > 0);
+    expect(errors[0]!.message).toMatch(/permission|insufficient/i);
+    expect((await getDoc(doc(db, "brands/legality/posts/post-reel"))).data()?.state).toBe("ready_for_client");
     repo.dispose();
   });
   it("an editor limited to one brand only receives that brand", async () => {

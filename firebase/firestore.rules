@@ -11,6 +11,16 @@ service cloud.firestore {
     function staff(brandId) { return canSee(brandId) && (role() == 'owner' || role() == 'editor'); }
     function owner() { return signedIn() && role() == 'owner' && ('*' in request.auth.token.bcd_brands); }
 
+    // Staff never approve. approvedAt can be cleared (an edit voids approval) but only the approver flow sets it,
+    // a post cannot become 'approved' except by an approver, and scheduling needs an approval that is still there.
+    function staffMayWrite() {
+      let d = request.resource.data.diff(resource.data).affectedKeys();
+      let after = request.resource.data;
+      return (!('approvedAt' in d) || after.get('approvedAt', null) == null)
+        && (after.state != 'approved' || resource.data.state == 'approved')
+        && (after.state != 'scheduled' || after.get('approvedAt', null) != null);
+    }
+
     match /brands/{brandId} {
       allow read: if canSee(brandId);                       // approvers read only their own brand doc
       allow create: if owner();
@@ -21,7 +31,7 @@ service cloud.firestore {
       match /posts/{postId} {
         allow read: if staff(brandId) || (canSee(brandId) && role() == 'approver' && resource.data.state in ['ready_for_client', 'approved', 'changes_requested', 'scheduled', 'published']);
         allow create, delete: if staff(brandId);
-        allow update: if staff(brandId) || (
+        allow update: if (staff(brandId) && staffMayWrite()) || (
           canSee(brandId) && role() == 'approver' && resource.data.state == 'ready_for_client'
           && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['state', 'approvedAt', 'comments'])
           && request.resource.data.state in ['approved', 'changes_requested']);
@@ -32,7 +42,7 @@ service cloud.firestore {
       match /aiLog/{doc=**} { allow read: if staff(brandId); allow write: if false; }
       match /{collection}/{doc=**} {
         allow read: if staff(brandId);
-        allow write: if staff(brandId) && !(collection in ['aiUsage', 'aiLog']);
+        allow write: if staff(brandId) && !(collection in ['aiUsage', 'aiLog', 'posts']);
       }
     }
     match /members/{uid} {

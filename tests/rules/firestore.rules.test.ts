@@ -71,6 +71,24 @@ describe("AI usage is server only", () => {
     await assertFails(getDoc(doc(as("approver", ["legality"]), "brands/legality/aiUsage/2026-12")));
   });
 });
+describe("staff never approve", () => {
+  it("an editor or owner cannot approve, stamp approvedAt, or schedule without an approval", async () => {
+    for (const role of ["editor", "owner"]) {
+      const db = as(role, ["legality"]);
+      await assertFails(updateDoc(doc(db, "brands/legality/posts/p1"), { state: "approved", approvedAt: "2026-12-19T10:00" }));
+      await assertFails(updateDoc(doc(db, "brands/legality/posts/p1"), { approvedAt: "2026-12-19T10:00" }));
+      await assertFails(updateDoc(doc(db, "brands/legality/posts/p2"), { state: "scheduled" }));
+    }
+  });
+  it("staff keep sending for approval, editing, and voiding an approval when they edit", async () => {
+    await env.withSecurityRulesDisabled(async (ctx) => { await setDoc(doc(ctx.firestore(), "brands/legality/posts/p3"), { state: "approved", approvedAt: "2026-12-19T10:00", caption: "ok" }); });
+    const db = as("editor", ["legality"]);
+    await assertSucceeds(updateDoc(doc(db, "brands/legality/posts/p2"), { state: "needs_check" }));
+    await assertSucceeds(updateDoc(doc(db, "brands/legality/posts/p2"), { state: "ready_for_client", caption: "z" }));
+    await assertSucceeds(updateDoc(doc(db, "brands/legality/posts/p3"), { state: "scheduled" }));        // approval still there
+    await assertSucceeds(updateDoc(doc(db, "brands/legality/posts/p3"), { caption: "edited", state: "needs_check", approvedAt: null }));
+  });
+});
 describe("staff", () => {
   it("editor on all brands edits content but cannot create brands", async () => {
     const db = as("editor", ["*"]);
