@@ -2,6 +2,7 @@
 import { useState } from "react";
 import { useTranslations } from "next-intl";
 import { PROPOSALS, type Idea, type Network, type Proposal } from "@brandcd/domain";
+import { useAi } from "@/lib/ai-client";
 import { useCurrentBrand, useData, useRepo, useWorkspace } from "@/lib/providers";
 import { Button, Card, Chip, Input, Label, LinkButton, PageHeader, Pill, cx } from "@/components/ui";
 
@@ -44,6 +45,8 @@ function EmptyState({ brand, t }: { brand: string; t: T }) {
 export function IdeasScreen() {
   const t = useTranslations("ideas");
   const repo = useRepo();
+  const ai = useAi();
+  const [busy, setBusy] = useState(false);
   const { ideas } = useData();
   const brand = useCurrentBrand();
   const { look, setLook } = useWorkspace();
@@ -66,7 +69,18 @@ export function IdeasScreen() {
     const idea = repo.addIdea(brand.id, title);
     setDraft(""); setSelected(idea.id); setVariant(0); setFilter("all"); setStatus(t("added"));
   };
-  const askAi = () => {
+  const askAi = async () => {
+    if (ai.live) {
+      setBusy(true); setStatus(t("aiBusy"));
+      const r = await ai.call<{ ideas: { title: string; source: Idea["source"] }[] }>("ideas", { brandId: brand.id, count: 5 });
+      setBusy(false);
+      if (!r || !r.ok) { setStatus(r?.error === "budget-exceeded" ? t("aiBudget") : t("aiFailed")); return; }
+      let last: Idea | undefined;
+      for (const i of r.result.ideas) last = repo.addIdea(brand.id, i.title, i.source);
+      if (last) { setSelected(last.id); setVariant(0); }
+      setStatus(t("aiAdded"));
+      return;
+    }
     let last: Idea | undefined;
     for (let i = 4; i >= 0; i--) last = repo.addIdea(brand.id, t(`aiTitles.${i}`), "ai-evergreen");
     if (last) { setSelected(last.id); setVariant(0); }
@@ -90,7 +104,7 @@ export function IdeasScreen() {
         <Input id="idea" value={draft} onChange={(e) => setDraft(e.target.value)} onKeyDown={(e) => { if (e.key === "Enter") add(); }}
           placeholder={t("ideaPlaceholder")} className="min-w-0 flex-[1_1_320px]" />
         <Button onClick={add}>{t("addIdea")}</Button>
-        <Button variant="solid" onClick={askAi}>{t("askAi")}</Button>
+        <Button variant="solid" onClick={askAi} disabled={busy}>{t("askAi")}</Button>
         <p role="status" aria-live="polite" className="m-0 basis-full text-xs text-muted empty:hidden">{status}</p>
       </section>
 

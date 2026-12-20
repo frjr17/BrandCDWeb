@@ -1,4 +1,5 @@
 {
+  "aiBusy": "La IA está pensando ideas…", "aiFailed": "No pudimos pedir ideas a la IA. Inténtalo de nuevo.", "aiBudget": "Esta marca llegó a su límite mensual de IA.",
   "kicker": "{brand} · Ideas", "title": "¿Qué publicamos ahora?",
   "brandLook": "Imagen de marca", "lookOff": "Apagada", "newPost": "Nueva publicación",
   "addSection": "Agregar una idea", "ideaLabel": "Tu idea", "ideaPlaceholder": "Suelta una idea, una pregunta de un cliente, un enlace o una nota de voz…",
