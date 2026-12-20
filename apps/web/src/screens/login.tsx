@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useTranslations } from "next-intl";
 import { GoogleAuthProvider, isSignInWithEmailLink, sendSignInLinkToEmail, signInWithEmailLink, signInWithPopup } from "firebase/auth";
 import { useRouter } from "@/i18n/navigation";
@@ -13,10 +13,12 @@ export function LoginScreen() {
   const [email, setEmail] = useState("");
   const [msg, setMsg] = useState<{ kind: "ok" | "error"; text: string } | null>(null);
   const [busy, setBusy] = useState(false);
+  const finishing = useRef(false); // the one-time code must be used once, even when React runs the effect twice in dev
 
   useEffect(() => { // finishing an email-link sign-in
     const { auth } = firebase();
-    if (!isSignInWithEmailLink(auth, window.location.href)) return;
+    if (finishing.current || !isSignInWithEmailLink(auth, window.location.href)) return;
+    finishing.current = true;
     const saved = window.localStorage.getItem(KEY);
     if (!saved) { setMsg({ kind: "error", text: t("sameDevice") }); return; }
     signInWithEmailLink(auth, saved, window.location.href).then(() => { window.localStorage.removeItem(KEY); router.replace("/"); }).catch(() => setMsg({ kind: "error", text: t("linkInvalid") }));
