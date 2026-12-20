@@ -22,6 +22,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     if (!authRequired) return;
     return onAuthStateChanged(firebase().auth, async (user) => {
       if (!user) return setSession({ status: "signedOut" });
+      setSession({ status: "loading" }); // until the claims arrive, never keep showing "signedOut": the gate would bounce a fresh sign-in back to /login
       const t = await user.getIdTokenResult(true); // force refresh so freshly granted claims show up
       const c = parseClaims(t.claims);
       setSession(c ? { status: "ready", user, ...c } : { status: "noAccess", user });
