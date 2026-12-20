@@ -40,3 +40,26 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: failure()
         with: { name: playwright-report, path: apps/web/playwright-report }
+  rules:
+    name: Firestore and Storage rules, server cores (emulator)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 24, cache: npm }
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 21 }
+      - run: npm ci
+      - run: npm run test:rules
+  desktop-guard:
+    name: Desktop render guard (Rust)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - name: Install FFmpeg for the end-to-end render test
+        run: sudo apt-get update && sudo apt-get install -y ffmpeg
+      - run: cargo test -p render-guard
+        working-directory: apps/desktop

@@ -1,0 +1,23 @@
+name: Desktop packages
+# Manual: builds the Linux packages of apps/desktop inside Fedora and uploads them as artifacts. Never deploys.
+on:
+  workflow_dispatch:
+permissions: { contents: read }
+jobs:
+  rpm:
+    name: Fedora rpm
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    container: fedora:latest
+    steps:
+      - name: System packages (Tauri needs WebKitGTK, the rpm needs rpm-build)
+        run: dnf install -y @development-tools webkit2gtk4.1-devel libsoup3-devel librsvg2-devel openssl-devel rpm-build file patchelf nodejs npm ffmpeg-free curl git
+      - uses: actions/checkout@v4
+      - name: Rust
+        run: curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y --profile minimal
+      - run: npm ci
+      - name: Build the rpm
+        run: . "$HOME/.cargo/env" && npx tauri build --bundles rpm
+        working-directory: apps/desktop
+      - uses: actions/upload-artifact@v4
+        with: { name: brand-cd-rpm, path: apps/desktop/target/release/bundle/rpm/*.rpm, if-no-files-found: error }
