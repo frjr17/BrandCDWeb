@@ -72,6 +72,7 @@ export function InsightsScreen() {
           ))}
         </div>
         <Button onClick={exportCsv}>{t("export")}</Button>
+        <Button onClick={() => window.print()}>{t("exportPdf")}</Button>
       </PageHeader>
       <p aria-live="polite" className="m-0 -mt-3 text-sm text-ok">{status}</p>
 

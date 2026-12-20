@@ -17,3 +17,18 @@ describe("Legality voice: usted, no tuteo", () => {
     expect(checkText(pl, "You can track tu budget").some((c) => c.id === "usted")).toBe(false);
   });
 });
+
+import { createMemoryRepo } from "./store";
+describe("data deletion", () => {
+  it("deletePerson erases every thread with that person in that brand only", () => {
+    const repo = createMemoryRepo();
+    const t = repo.get().threads.find((x) => x.brandId === "legality")!;
+    const before = repo.get().threads.length;
+    const n = repo.deletePerson("legality", t.person);
+    expect(n).toBeGreaterThan(0);
+    expect(repo.get().threads.length).toBe(before - n);
+    expect(repo.get().threads.some((x) => x.brandId === "legality" && x.person === t.person)).toBe(false);
+    expect(repo.deletePerson("legality", t.person)).toBe(0);
+    expect(repo.deletePerson("aldia", "nobody")).toBe(0);
+  });
+});

@@ -1,4 +1,4 @@
-import { collection, doc, onSnapshot, query, setDoc, updateDoc, where, type Firestore, type Unsubscribe } from "firebase/firestore";
+import { collection, deleteDoc, doc, onSnapshot, query, setDoc, updateDoc, where, type Firestore, type Unsubscribe } from "firebase/firestore";
 import { initialState, transition, edit as editPost, type Brand, type Idea, type Role, type Post, type PostState, type Repo, type State, type Thread } from "@brandcd/domain";
 
 /**
@@ -89,6 +89,11 @@ export function createFirestoreRepo(db: Firestore, brandIds: string[] | "all", o
     addPostComment(id, atSec, text, by) {
       const brandId = brandOf("posts", id); const p = s.posts.find((x) => x.id === id);
       if (brandId && p) updateDoc(doc(db, `brands/${brandId}/posts/${id}`), { comments: [...(p.comments ?? []), { atSec, text, by }] }).catch(err);
+    },
+    deletePerson(brandId, person) {
+      const gone = s.threads.filter((t) => t.brandId === brandId && t.person === person);
+      for (const t of gone) deleteDoc(doc(db, `brands/${brandId}/threads/${t.id}`)).catch(err);
+      return gone.length;
     },
     markThreadHandled(id) {
       const brandId = brandOf("threads", id);

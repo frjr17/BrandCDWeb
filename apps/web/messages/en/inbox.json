@@ -1,12 +1,27 @@
 {
   "kicker": "{brand} · Inbox · {count, plural, one {# network} other {# networks}}",
   "title": "{count, plural, =0 {Nobody is waiting for an answer} one {# person is waiting for an answer} other {# people are waiting for an answer}}",
-  "empty": { "title": "No conversations yet", "body": "When people comment or write to this brand, their messages will show up here with suggested replies." },
-  "filters": { "label": "Filter conversations", "all": "All", "clients": "Possible clients · {count}", "comments": "Comments", "dms": "Direct messages" },
+  "empty": {
+    "title": "No conversations yet",
+    "body": "When people comment or write to this brand, their messages will show up here with suggested replies."
+  },
+  "filters": {
+    "label": "Filter conversations",
+    "all": "All",
+    "clients": "Possible clients · {count}",
+    "comments": "Comments",
+    "dms": "Direct messages"
+  },
   "none": "No conversations match this filter.",
   "list": "Conversations",
-  "kind": { "comment": "{network} comment", "dm": "{network} message" },
-  "flag": { "client": "POSSIBLE CLIENT", "partner": "POSSIBLE PARTNER" },
+  "kind": {
+    "comment": "{network} comment",
+    "dm": "{network} message"
+  },
+  "flag": {
+    "client": "POSSIBLE CLIENT",
+    "partner": "POSSIBLE PARTNER"
+  },
   "handled": "Handled",
   "autoNote": "Thank-yous: liked and answered automatically",
   "autoThread": "This thread was liked and answered automatically. Nothing to do.",
@@ -18,17 +33,51 @@
   "sent": "Reply sent. This conversation is marked as handled.",
   "emptyReply": "Pick a suggested reply or write your own first.",
   "blocked": "This reply can’t be sent yet because it breaks the brand rules:",
-  "person": { "label": "About this person", "found": "Found you through", "earlier": "Earlier questions", "interest": "Interest" },
+  "person": {
+    "label": "About this person",
+    "found": "Found you through",
+    "earlier": "Earlier questions",
+    "interest": "Interest"
+  },
   "people": {
-    "th1": { "found": "Reel, Dec 7", "earlier": "Visa de Pensionado", "interest": "Retiring next year" },
-    "th2": { "found": "LinkedIn profile visit", "earlier": "None yet", "interest": "Referring retirees from Canada" },
-    "th3": { "found": "TikTok reel", "earlier": "None yet", "interest": "Eligibility from Colombia" },
-    "th4": { "found": "Facebook post", "earlier": "None", "interest": "Followers saying thanks" },
-    "unknown": { "found": "Not known yet", "earlier": "None yet", "interest": "Not known yet" }
+    "th1": {
+      "found": "Reel, Dec 7",
+      "earlier": "Visa de Pensionado",
+      "interest": "Retiring next year"
+    },
+    "th2": {
+      "found": "LinkedIn profile visit",
+      "earlier": "None yet",
+      "interest": "Referring retirees from Canada"
+    },
+    "th3": {
+      "found": "TikTok reel",
+      "earlier": "None yet",
+      "interest": "Eligibility from Colombia"
+    },
+    "th4": {
+      "found": "Facebook post",
+      "earlier": "None",
+      "interest": "Followers saying thanks"
+    },
+    "unknown": {
+      "found": "Not known yet",
+      "earlier": "None yet",
+      "interest": "Not known yet"
+    }
   },
   "actions": {
-    "consult": "Create consultation request", "consultDone": "Consultation request created for {person} (sample data).",
-    "whatsapp": "Continue on WhatsApp", "whatsappDone": "WhatsApp would open with a message for {person} (sample data).",
-    "idea": "Save the question as a post idea", "ideaDone": "Saved to your ideas.", "ideaLink": "Open Ideas"
+    "consult": "Create consultation request",
+    "consultDone": "Consultation request created for {person} (sample data).",
+    "whatsapp": "Continue on WhatsApp",
+    "whatsappDone": "WhatsApp would open with a message for {person} (sample data).",
+    "idea": "Save the question as a post idea",
+    "ideaDone": "Saved to your ideas.",
+    "ideaLink": "Open Ideas"
+  },
+  "erase": {
+    "button": "Delete this person's data",
+    "confirm": "Delete every conversation with {person}? This cannot be undone.",
+    "done": "Deleted {count, plural, one {# conversation} other {# conversations}} with {person}."
   }
 }

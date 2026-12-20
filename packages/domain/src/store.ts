@@ -20,6 +20,8 @@ export interface Repo {
   patchPost(postId: string, patch: Partial<Post>): void;
   addPostComment(postId: string, atSec: number, text: string, by: string): void;
   markThreadHandled(threadId: string): void;
+  /** Erases every conversation with one person of a brand (data deletion request). */
+  deletePerson(brandId: string, person: string): number;
   addBrand(brand: Brand): void;
   updateBrand(brandId: string, patch: Partial<Brand>): void;
 }
@@ -42,6 +44,11 @@ export function createMemoryRepo(seed: State = initialState()): Repo {
     patchPost(id, patch) { set({ ...s, posts: s.posts.map((p) => (p.id === id ? editPost(p, patch) : p)) }); },
     addPostComment(id, atSec, text, by) {
       set({ ...s, posts: s.posts.map((p) => (p.id === id ? { ...p, comments: [...(p.comments ?? []), { atSec, text, by }] } : p)) });
+    },
+    deletePerson(brandId, person) {
+      const gone = s.threads.filter((t) => t.brandId === brandId && t.person === person);
+      if (gone.length) set({ ...s, threads: s.threads.filter((t) => !gone.includes(t)) });
+      return gone.length;
     },
     markThreadHandled(id) { set({ ...s, threads: s.threads.map((t) => (t.id === id ? { ...t, handled: true } : t)) }); },
     addBrand(brand) { set({ ...s, brands: [...s.brands, brand] }); },

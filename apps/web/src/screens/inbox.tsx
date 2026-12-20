@@ -108,7 +108,7 @@ export function InboxScreen() {
             )}
             <div aria-live="polite">
               {status && (
-                <div role={status.tone === "error" ? "alert" : undefined} className={cx("text-sm", status.tone === "error" ? "text-danger" : "text-ok")}>
+                <div role={status.tone === "error" ? "alert" : "status"} className={cx("text-sm", status.tone === "error" ? "text-danger" : "text-ok")}>
                   <p className="m-0">{status.text}</p>
                   {status.problems && <ul className="m-0 mt-1 pl-5">{status.problems.map((p, i) => <li key={i}>{p}</li>)}</ul>}
                 </div>
@@ -125,6 +125,11 @@ export function InboxScreen() {
               ))}
             </dl>
             <PersonActions key={sel.id} thread={sel} brandId={brand.id} />
+            <Button variant="ghost" className="self-start text-danger!" onClick={() => {
+              if (!window.confirm(t("erase.confirm", { person: sel.person }))) return;
+              const n = repo.deletePerson(brand.id, sel.person);
+              setStatus({ tone: "ok", text: t("erase.done", { person: sel.person, count: n }) });
+            }}>{t("erase.button")}</Button>
           </Card>
         </div>
       )}

@@ -58,3 +58,13 @@ test("Ask Approver to check: a clean draft goes to the client, a flagged one is 
   await expect(page.getByRole("status").filter({ hasText: "espera la aprobación" })).toBeVisible();
   await expect(page.getByRole("button", { name: "Pedir al aprobador que revise" })).toHaveCount(0);
 });
+
+test("inbox: erasing a person's data removes their conversations", async ({ page }) => {
+  await page.goto("/es/b/legality/inbox");
+  const first = page.locator("main h2").filter({ hasText: /\S/ }).last();
+  const name = (await first.textContent())!.trim();
+  page.once("dialog", (d) => void d.accept());
+  await page.getByRole("button", { name: "Borrar los datos de esta persona" }).click();
+  await expect(page.getByRole("status").filter({ hasText: "Se borraron" }).first()).toBeVisible();
+  await expect(page.getByText(name, { exact: true })).toHaveCount(0);
+});

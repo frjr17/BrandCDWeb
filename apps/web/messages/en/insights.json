@@ -1,27 +1,79 @@
 {
   "kicker": "{brand} · Insights · {sample}",
   "title": "How the last {days} days landed",
-  "range": { "label": "Date range", "7": "7 d", "30": "30 d", "90": "90 d" },
-  "export": "Export report", "exported": "Report downloaded as {file}.",
-  "csv": { "section": "Section", "label": "Label", "value": "Value", "detail": "Detail", "kpi": "KPI", "weekly": "Reach by week", "network": "By network", "top": "Top posts", "range": "Range" },
+  "range": {
+    "label": "Date range",
+    "7": "7 d",
+    "30": "30 d",
+    "90": "90 d"
+  },
+  "export": "Export report",
+  "exported": "Report downloaded as {file}.",
+  "csv": {
+    "section": "Section",
+    "label": "Label",
+    "value": "Value",
+    "detail": "Detail",
+    "kpi": "KPI",
+    "weekly": "Reach by week",
+    "network": "By network",
+    "top": "Top posts",
+    "range": "Range"
+  },
   "kpi": {
-    "label": { "reach": "Reach", "engagement": "Engagement rate", "followers": "New followers", "consults": "Consult requests from social" },
+    "label": {
+      "reach": "Reach",
+      "engagement": "Engagement rate",
+      "followers": "New followers",
+      "consults": "Consult requests from social"
+    },
     "vsPrev": "{delta} vs previous {days} d",
-    "note": { "consults": "WhatsApp + link clicks" }
+    "note": {
+      "consults": "WhatsApp + link clicks"
+    }
   },
   "stats": "Key numbers",
-  "weekly": { "title": "Reach by week", "scope": "All networks", "alt": "Weekly reach rising from about {first} to {last} over {count} weeks. Highest week: {peak}.", "peak": "Peak week: the face-on reel “¿Invertir sin vivir aquí?”", "tableCaption": "Reach by week, all networks", "week": "Week of", "reach": "Reach" },
-  "networks": { "title": "By network", "network": "Network", "reach": "Reach", "eng": "Eng." },
-  "top": { "title": "Top posts", "reach": "{value} reach", "saves": "{value} saves", "replies": "{value} replies" },
+  "weekly": {
+    "title": "Reach by week",
+    "scope": "All networks",
+    "alt": "Weekly reach rising from about {first} to {last} over {count} weeks. Highest week: {peak}.",
+    "peak": "Peak week: the face-on reel “¿Invertir sin vivir aquí?”",
+    "tableCaption": "Reach by week, all networks",
+    "week": "Week of",
+    "reach": "Reach"
+  },
+  "networks": {
+    "title": "By network",
+    "network": "Network",
+    "reach": "Reach",
+    "eng": "Eng."
+  },
+  "top": {
+    "title": "Top posts",
+    "reach": "{value} reach",
+    "saves": "{value} saves",
+    "replies": "{value} replies"
+  },
   "learned": {
     "title": "What this means for next month",
     "a": "Face-on reels reach about 3× more than faceless posts. Saves are highest on “how-to” carousels.",
     "b": "Comments keep asking about costs and timelines for the Visa de Pensionado.",
-    "ideas": "Turn into 3 new ideas", "ideasDone": "3 new ideas added to your Ideas inbox.", "ideasLink": "Open Ideas",
+    "ideas": "Turn into 3 new ideas",
+    "ideasDone": "3 new ideas added to your Ideas inbox.",
+    "ideasLink": "Open Ideas",
     "reply": "Reply to {count} open comments"
   },
   "ideas": {
-    "es": ["Qué pesa más en la Visa de Pensionado: costos y tiempos reales", "Reel a cámara: 3 preguntas que nos hacen cada semana sobre costos", "Carrusel: paso a paso para preparar su expediente"],
-    "en": ["What really matters for the Pensionado visa: real costs and timelines", "Face-on reel: the 3 cost questions we get every week", "Carousel: how to prepare your file, step by step"]
-  }
+    "es": [
+      "Qué pesa más en la Visa de Pensionado: costos y tiempos reales",
+      "Reel a cámara: 3 preguntas que nos hacen cada semana sobre costos",
+      "Carrusel: paso a paso para preparar su expediente"
+    ],
+    "en": [
+      "What really matters for the Pensionado visa: real costs and timelines",
+      "Face-on reel: the 3 cost questions we get every week",
+      "Carousel: how to prepare your file, step by step"
+    ]
+  },
+  "exportPdf": "Export PDF"
 }

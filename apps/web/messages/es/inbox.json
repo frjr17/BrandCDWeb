@@ -1,12 +1,27 @@
 {
   "kicker": "{brand} · Bandeja · {count, plural, one {# red} other {# redes}}",
   "title": "{count, plural, =0 {Nadie espera una respuesta} one {# persona espera una respuesta} other {# personas esperan una respuesta}}",
-  "empty": { "title": "Aún no hay conversaciones", "body": "Cuando alguien comente o escriba a esta marca, sus mensajes aparecerán aquí con respuestas sugeridas." },
-  "filters": { "label": "Filtrar conversaciones", "all": "Todas", "clients": "Posibles clientes · {count}", "comments": "Comentarios", "dms": "Mensajes directos" },
+  "empty": {
+    "title": "Aún no hay conversaciones",
+    "body": "Cuando alguien comente o escriba a esta marca, sus mensajes aparecerán aquí con respuestas sugeridas."
+  },
+  "filters": {
+    "label": "Filtrar conversaciones",
+    "all": "Todas",
+    "clients": "Posibles clientes · {count}",
+    "comments": "Comentarios",
+    "dms": "Mensajes directos"
+  },
   "none": "Ninguna conversación coincide con este filtro.",
   "list": "Conversaciones",
-  "kind": { "comment": "Comentario en {network}", "dm": "Mensaje en {network}" },
-  "flag": { "client": "POSIBLE CLIENTE", "partner": "POSIBLE ALIADO" },
+  "kind": {
+    "comment": "Comentario en {network}",
+    "dm": "Mensaje en {network}"
+  },
+  "flag": {
+    "client": "POSIBLE CLIENTE",
+    "partner": "POSIBLE ALIADO"
+  },
   "handled": "Atendida",
   "autoNote": "Agradecimientos: con me gusta y respuesta automática",
   "autoThread": "Esta conversación se marcó con me gusta y se respondió automáticamente. No hay nada que hacer.",
@@ -18,17 +33,51 @@
   "sent": "Respuesta enviada. La conversación quedó como atendida.",
   "emptyReply": "Primero elige una respuesta sugerida o escribe la tuya.",
   "blocked": "Esta respuesta no se puede enviar todavía porque incumple las reglas de la marca:",
-  "person": { "label": "Sobre esta persona", "found": "Llegó por", "earlier": "Preguntas anteriores", "interest": "Interés" },
+  "person": {
+    "label": "Sobre esta persona",
+    "found": "Llegó por",
+    "earlier": "Preguntas anteriores",
+    "interest": "Interés"
+  },
   "people": {
-    "th1": { "found": "Reel, 7 dic", "earlier": "Visa de Pensionado", "interest": "Se jubila el próximo año" },
-    "th2": { "found": "Visita al perfil de LinkedIn", "earlier": "Ninguna aún", "interest": "Refiere jubilados desde Canadá" },
-    "th3": { "found": "Reel de TikTok", "earlier": "Ninguna aún", "interest": "Elegibilidad desde Colombia" },
-    "th4": { "found": "Publicación de Facebook", "earlier": "Ninguna", "interest": "Seguidores que agradecen" },
-    "unknown": { "found": "Aún no se sabe", "earlier": "Ninguna aún", "interest": "Aún no se sabe" }
+    "th1": {
+      "found": "Reel, 7 dic",
+      "earlier": "Visa de Pensionado",
+      "interest": "Se jubila el próximo año"
+    },
+    "th2": {
+      "found": "Visita al perfil de LinkedIn",
+      "earlier": "Ninguna aún",
+      "interest": "Refiere jubilados desde Canadá"
+    },
+    "th3": {
+      "found": "Reel de TikTok",
+      "earlier": "Ninguna aún",
+      "interest": "Elegibilidad desde Colombia"
+    },
+    "th4": {
+      "found": "Publicación de Facebook",
+      "earlier": "Ninguna",
+      "interest": "Seguidores que agradecen"
+    },
+    "unknown": {
+      "found": "Aún no se sabe",
+      "earlier": "Ninguna aún",
+      "interest": "Aún no se sabe"
+    }
   },
   "actions": {
-    "consult": "Crear solicitud de consulta", "consultDone": "Solicitud de consulta creada para {person} (datos de ejemplo).",
-    "whatsapp": "Continuar por WhatsApp", "whatsappDone": "Se abriría WhatsApp con un mensaje para {person} (datos de ejemplo).",
-    "idea": "Guardar la pregunta como idea de publicación", "ideaDone": "Guardada en tus ideas.", "ideaLink": "Abrir Ideas"
+    "consult": "Crear solicitud de consulta",
+    "consultDone": "Solicitud de consulta creada para {person} (datos de ejemplo).",
+    "whatsapp": "Continuar por WhatsApp",
+    "whatsappDone": "Se abriría WhatsApp con un mensaje para {person} (datos de ejemplo).",
+    "idea": "Guardar la pregunta como idea de publicación",
+    "ideaDone": "Guardada en tus ideas.",
+    "ideaLink": "Abrir Ideas"
+  },
+  "erase": {
+    "button": "Borrar los datos de esta persona",
+    "confirm": "¿Borrar todas las conversaciones con {person}? No se puede deshacer.",
+    "done": "Se borraron {count, plural, one {# conversación} other {# conversaciones}} con {person}."
   }
 }

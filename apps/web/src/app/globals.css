@@ -32,3 +32,11 @@ body { margin: 0; background: var(--bd-bg); color: var(--bd-ink); font-family: v
 @layer base { a { color: inherit; } }
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* "Export PDF" is the browser's print dialog: show only the page content, on paper colors. */
+@media print {
+  nav, aside, [data-noprint], button, a[href="#main"] { display: none !important; }
+  html, body { background: #fff !important; color: #000 !important; }
+  main { padding: 0 !important; }
+  * { box-shadow: none !important; }
+}
