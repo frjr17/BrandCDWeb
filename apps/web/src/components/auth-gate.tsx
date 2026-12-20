@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useMemo, type ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import { useTranslations } from "next-intl";
 import { useRouter } from "@/i18n/navigation";
 import { RepoProvider } from "@/lib/providers";
@@ -9,8 +9,16 @@ import { createFirestoreRepo } from "@/lib/firebase/firestore-repo";
 import { Button } from "./ui";
 
 function Live({ children, role, brandIds }: { children: ReactNode; role: "owner" | "editor" | "approver"; brandIds: string[] | "all" }) {
-  const repo = useMemo(() => createFirestoreRepo(firebase().db, brandIds, console.error, role), [brandIds, role]);
-  useEffect(() => () => repo.dispose(), [repo]);
+  // Created inside the effect: React dev mode mounts, cleans up and mounts again, and a repo disposed by the first
+  // cleanup would stay silent forever (no brands on screen).
+  const t = useTranslations("auth");
+  const [repo, setRepo] = useState<ReturnType<typeof createFirestoreRepo> | null>(null);
+  useEffect(() => {
+    const r = createFirestoreRepo(firebase().db, brandIds, console.error, role);
+    setRepo(r);
+    return () => { r.dispose(); setRepo(null); };
+  }, [brandIds, role]);
+  if (!repo) return <p role="status" className="p-10 text-muted">{t("loading")}</p>;
   return <RepoProvider repo={repo}>{children}</RepoProvider>;
 }
 
