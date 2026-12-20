@@ -1,4 +1,6 @@
 {
+ "decisionFailed": "We could not save your decision. Check your connection and try again.",
+ "retry": "Try again",
  "none": "Nothing to approve",
  "noneBody": "This link has no posts waiting for your approval.",
  "counter": "{brand} · {n} of {total}",

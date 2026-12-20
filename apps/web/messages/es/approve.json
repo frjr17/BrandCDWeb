@@ -1,4 +1,6 @@
 {
+ "decisionFailed": "No pudimos guardar tu decisión. Revisa tu conexión e inténtalo de nuevo.",
+ "retry": "Reintentar",
  "none": "No hay nada por aprobar",
  "noneBody": "Este enlace no tiene publicaciones esperando tu aprobación.",
  "counter": "{brand} · {n} de {total}",

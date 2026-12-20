@@ -30,6 +30,8 @@ function Live({ token }: { token: string }) {
 }
 
 function LiveInner({ token, data }: { token: string; data: Loaded }) {
+  const t = useTranslations("approve");
+  const [failed, setFailed] = useState(false);
   const repo = useMemo<Repo>(() => {
     const inner = createMemoryRepo({ ...initialState(), brands: [data.brand], posts: data.posts, ideas: [], threads: [], proposals: [], trends: [], members: [] });
     const pending = new Map<string, { atSec: number; text: string }[]>();
@@ -40,10 +42,19 @@ function LiveInner({ token, data }: { token: string; data: Loaded }) {
         if (to !== "approved" && to !== "changes_requested") return;
         inner.setPostState(id, to);
         fetch(`/api/approval/${encodeURIComponent(token)}`, { method: "POST", headers: { "content-type": "application/json" },
-          body: JSON.stringify({ postId: id, action: to === "approved" ? "approve" : "changes", comments: pending.get(id) ?? [] }) }).catch(() => {});
+          body: JSON.stringify({ postId: id, action: to === "approved" ? "approve" : "changes", comments: pending.get(id) ?? [] }) }).then((r) => { if (!r.ok) setFailed(true); }).catch(() => setFailed(true));
       },
     };
   }, [data, token]);
-  useEffect(() => () => {}, []);
-  return <RepoProvider repo={repo}><ApproveScreen brandId={data.brand.id} /></RepoProvider>;
+  return (
+    <RepoProvider repo={repo}>
+      {failed ? (
+        <div role="alert" className="m-4 flex flex-col gap-2 rounded-r border border-danger p-4 text-ink">
+          <p className="m-0">{t("decisionFailed")}</p>
+          <button type="button" onClick={() => window.location.reload()} className="min-h-11 cursor-pointer rounded-rs border border-line bg-transparent px-3 text-ink">{t("retry")}</button>
+        </div>
+      ) : null}
+      <ApproveScreen brandId={data.brand.id} />
+    </RepoProvider>
+  );
 }
