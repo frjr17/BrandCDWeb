@@ -8,3 +8,4 @@ export * from "./permissions";
 export * from "./approval-link";
 export * from "./pulse";
 export * from "./new-brand";
+export * from "./jobs";
