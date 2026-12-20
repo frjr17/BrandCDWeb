@@ -242,16 +242,16 @@ Answered 12-19-2026. "As recommended" means the recommendation in the table stan
 
 ## 7. Status
 
-Last updated 12-19-2026. Details of what was and was not verified: `docs/VALIDATION.md`.
+Last updated 12-20-2026. Details of what was and was not verified: `docs/VALIDATION.md`.
 
 | Phase | Status | What exists | What is left |
 |-------|--------|-------------|--------------|
 | P0 Canvas + plan | Done | Plan, decisions, logos | |
 | P1 Shell + all screens (mock) | **Done, one criterion open** | Monorepo, CI files, tokens with contrast guard, shell, 15 screens in es/en, brand look toggle, PWA, 91 E2E/a11y tests | Automated pixel comparison with the canvas; Spanish versions of seed content |
-| P2 Auth, roles, brand kit | **Mostly done, emulator-verified** | Identity Platform tenant sign-in (email link, Google), auth gate, prefixed claims `bcd_*`, role matrix, rules + tests, `FirestoreRepo` behind `Repo`, signed and revocable approver links with API routes and live phone screen, grant-access and seed scripts, brand-kit extractor, `docs/DEPLOY.md` | Run against the real project; UI to invite members and create approver links; wire the extractor to the brand-guide upload; proposals/trends/members in Firestore |
-| P3 Ideas, proposals, plan | **Partial** | UI with mock; `suggestIdeas`, `brandCheck` (deterministic + model pass, blocks "!"), usage budget meter, provider switch (Claude default, OpenAI, Google) | Call the AI layer from the UI via server routes (needs auth first); month-fill generation; eval fixtures |
-| P4 Studio + carousel | **Partial** | Studio and Carousel UI; EDL type and schema; **real worker**: Whisper transcription, silence cut, captions, B-roll, music, 3 aspect ratios (tested end to end) | Upload to storage, job queue, LLM-driven re-cut, UI-to-worker wiring, slide rendering to images |
-| P5 Approval, calendar, publishing | **Partial** | Calendar, Publish, phone approval UI; post state machine; publish gate; mock publish adapters; idempotent scheduler tick | Real approval link flow, reminders, Cloud Scheduler job, live adapters (out of scope by D16) |
-| P6 Inbox + insights | **Partial (UI + mocks)** | Both screens, reply check against brand rules, CSV export | Ingestion, consent/deletion, report PDF |
-| P7 Pulse | **Partial (UI + logic)** | Screen, deterministic scoring with explanation, hidden filters, alert dedupe, Instagram hashtag quota planner | Collectors (mock only by D16), history storage |
-| P8 Desktop | **Scaffold, unbuilt** | Tauri project, `render_edl` command, docs | Rust toolchain, static export, compile, rpm, sidecar |
+| P2 Auth, roles, brand kit | **Done, verified on emulators and by hand on `nonprod-782ef`** | Tenant sign-in, auth gate, `bcd_*` claims, role matrix with rules tests, `FirestoreRepo`, owner-only member invite and removal and approver links (create, copy, revoke) in the UI, brand kit extraction from an uploaded guide (PDF read on the server, merged without losing the owner's edits), create a new brand from Home, sign out | Email-link sign-in against the real tenant |
+| P3 Ideas, proposals, plan | **Done (live AI untested)** | Server routes `/api/ai/*` (ideas, proposals, month plan, brand check, brand kit) behind roles and a monthly token budget per brand, call log with prompt version, brand-safe proposals, month plan within 5 points of the topic shares, usted check for formal-Spanish brands | First real AI call with the owner's key; Spanish seed content |
+| P4 Studio + carousel | **Mostly done** | Real worker (Whisper, silence cut, captions, B-roll, music, 3 aspect ratios), job queue in Firestore, Storage upload from Studio, job status in the UI | Carousel slide-to-image, LLM-driven re-cut; worker not deployed |
+| P5 Approval, calendar, publishing | **Done on mocks** | Staff cannot approve (rules), "Ask the approver to check" behind the brand-rules gate, phone link flow with a visible error and retry, transactional publish tick and its Cloud Scheduler endpoint, mock adapters | Reminders by email; live adapters (D16) |
+| P6 Inbox + insights | **Done on mocks** | Both screens, reply check against brand rules, CSV and PDF export, erase a person's conversations | Live ingestion (D16) |
+| P7 Pulse | **Done on mock collectors** | Collector job with retry and back-off, history, per-brand fit scoring, one alert per trend, collector health in the screen | Live sources (D16, D18) |
+| P8 Desktop | **Guard done and tested; Tauri shell not compiled** | Render guard in Rust (allow-list of ffmpeg arguments, tested with a real render), Tauri shell that loads the web app and renders locally from Studio, manual rpm workflow | `sudo dnf install` of the system libraries, `cargo check` and fix, `tauri build --bundles rpm` (steps in `docs/DESKTOP.md`) |
