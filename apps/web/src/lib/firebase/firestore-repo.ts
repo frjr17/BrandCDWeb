@@ -74,7 +74,11 @@ export function createFirestoreRepo(db: Firestore, brandIds: string[] | "all", o
       const brandId = brandOf("posts", id); const p = s.posts.find((x) => x.id === id);
       if (!brandId || !p) return;
       const n = transition(p, to);
-      updateDoc(doc(db, `brands/${brandId}/posts/${id}`), clean({ state: n.state, approvedAt: n.approvedAt ?? null, editedAt: n.editedAt ?? null })).catch(err);
+      // Send only what changed: an approver's rule allows exactly state, approvedAt and comments.
+      const patch: Record<string, unknown> = { state: n.state };
+      if ((n.approvedAt ?? null) !== (p.approvedAt ?? null)) patch.approvedAt = n.approvedAt ?? null;
+      if ((n.editedAt ?? null) !== (p.editedAt ?? null)) patch.editedAt = n.editedAt ?? null;
+      updateDoc(doc(db, `brands/${brandId}/posts/${id}`), patch).catch(err);
     },
     patchPost(id, patch: Partial<Post>) {
       const brandId = brandOf("posts", id); const p = s.posts.find((x) => x.id === id);
