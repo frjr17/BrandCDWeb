@@ -2,8 +2,9 @@
 import { useFormatter, useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import { useData } from "@/lib/providers";
-import { Kicker, LinkButton, PageHeader, cx } from "@/components/ui";
+import { Kicker, PageHeader, cx } from "@/components/ui";
 import { SHORT } from "@/components/shell";
+import { AddBrand } from "@/components/add-brand";
 import { TeamCard } from "@/components/team-card";
 
 export function HomeScreen() {
@@ -23,7 +24,7 @@ export function HomeScreen() {
   return (
     <>
       <PageHeader kicker={t("kicker", { date })} title={t("title")}>
-        <LinkButton href="/b/legality/brand-kit" variant="primary">{t("addBrand")}</LinkButton>
+        <AddBrand />
       </PageHeader>
       <section aria-label={t("needs")} className="grid grid-cols-[repeat(auto-fit,minmax(240px,1fr))] gap-3">
         {cards.map((c) => (

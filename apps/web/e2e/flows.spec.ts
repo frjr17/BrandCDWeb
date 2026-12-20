@@ -31,3 +31,19 @@ test("home: the invite form opens, is labelled, and says invitations are off in 
   await page.locator("form").getByRole("button", { name: "Invitar" }).click();
   await expect(page.getByRole("status").filter({ hasText: "modo demostración" })).toBeVisible();
 });
+
+test("a new brand can be created and every screen opens for it without crashing", async ({ page }) => {
+  const errors: string[] = [];
+  page.on("pageerror", (e) => errors.push(e.message));
+  await page.goto("/es");
+  await page.locator("button[aria-expanded]", { hasText: "Agregar una marca" }).click();
+  await page.getByLabel("Nombre de la marca").fill("Café Ñandú");
+  await page.getByRole("button", { name: "Crear marca" }).click();
+  await expect(page).toHaveURL(/\/es\/b\/cafe-nandu\/brand-kit/);
+  for (const r of ["ideas", "pulse", "plan", "studio", "calendar", "inbox", "insights", "brand-kit"]) {
+    await page.locator(`nav a[href$="/b/cafe-nandu/${r}"]`).first().click(); // client navigation keeps the in-memory brand
+    await expect(page).toHaveURL(new RegExp(`/b/cafe-nandu/${r}$`));
+    await expect(page.locator("main h1, main h2").first()).toBeVisible();
+  }
+  expect(errors).toEqual([]);
+});

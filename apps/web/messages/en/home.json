@@ -70,5 +70,12 @@
     "cannot-demote-self": "You cannot change your own role.",
     "cannot-remove-self": "You cannot remove yourself.",
     "unauthenticated": "Please sign in again."
-  }
+  },
+  "brandName": "Brand name",
+  "brandLanguage": "Content language",
+  "langEs": "Spanish",
+  "langEn": "English",
+  "brandCreate": "Create brand",
+  "brandNameShort": "Enter a name of at least 2 letters.",
+  "brandExists": "A brand with that name already exists."
 }

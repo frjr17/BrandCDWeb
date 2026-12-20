@@ -70,5 +70,12 @@
     "cannot-demote-self": "No puedes cambiar tu propio rol.",
     "cannot-remove-self": "No puedes quitarte a ti mismo.",
     "unauthenticated": "Vuelve a iniciar sesión."
-  }
+  },
+  "brandName": "Nombre de la marca",
+  "brandLanguage": "Idioma del contenido",
+  "langEs": "Español",
+  "langEn": "Inglés",
+  "brandCreate": "Crear marca",
+  "brandNameShort": "Escribe un nombre de al menos 2 letras.",
+  "brandExists": "Ya existe una marca con ese nombre."
 }
