@@ -1,0 +1,52 @@
+{
+  "kicker": "{brand} · Reports · Sample data",
+  "title": "{month} report for the client",
+  "copyLink": "Copy share link",
+  "linkCopied": "Link copied.",
+  "linkFailed": "Couldn't copy. Copy the address from the browser bar.",
+  "exportPdf": "Export PDF",
+  "sectionsTitle": "Sections",
+  "sections": {
+    "summary": "Summary written by the AI",
+    "results": "Results vs last month",
+    "top": "Top posts",
+    "competitors": "Competitor benchmark",
+    "allPosts": "Every post, as a table",
+    "plan": "Plan for next month"
+  },
+  "look": "Look",
+  "lookValue": "{brand}'s brand kit",
+  "send": "Send",
+  "sendValue": "1st of each month",
+  "to": "To",
+  "toValue": "The brand's approver",
+  "preview": "Report preview",
+  "previewKicker": "Monthly report · {month}",
+  "sampleHeadline": "More reach with fewer posts",
+  "sampleSummary": "Reels with a person on camera carried most of the reach. For next month we suggest one recording session a week and a series on the most asked question.",
+  "kpi": {
+    "reach": "Reach",
+    "engagement": "Engagement",
+    "followers": "New followers"
+  },
+  "allPostsNote": "Table with {count} posts and their results.",
+  "planNote": "Next month: the topics and rhythm from the content plan.",
+  "footer": "Exported with {brand}'s logo, not Brand CD's.",
+  "benchTitle": "Competitor benchmark · Instagram · last 30 days",
+  "editCompetitors": "Edit competitors",
+  "editNote": "Competitors are set per brand; live numbers arrive with the Instagram connection.",
+  "cols": {
+    "account": "Account",
+    "growth": "Follower growth",
+    "perWeek": "Posts per week",
+    "engagement": "Avg. engagement",
+    "format": "Top format"
+  },
+  "formats": {
+    "reels-face": "Reels, person on camera",
+    "carousels": "Carousels",
+    "reels-faceless": "Reels, no face",
+    "images": "Images"
+  },
+  "benchNote": "Public numbers from each account's professional profile. Competitors must be Instagram Business or Creator accounts. Names in brackets are placeholders."
+}

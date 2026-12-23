@@ -75,3 +75,11 @@ export const LIBRARY: Asset[] = [
   { id: "a7", brandId: "legality", name: "Logo plata", kind: "logo", rights: "owned", usedIn: 24, tags: ["logo"], source: "brand-kit" },
   { id: "a8", brandId: "legality", name: "Piano tranquilo", kind: "music", length: "0:30", rights: "cleared", usedIn: 4, tags: ["música"], source: "library" },
 ];
+
+/** Competitor benchmark (Reports). Public numbers from professional profiles; placeholders until a source is connected (D16). */
+export const COMPETITORS = [
+  { id: "self", name: "Legality Panamá", growth: 9, perWeek: 3, engagement: 5.2, format: "reels-face" },
+  { id: "ca", name: "[Competitor A]", growth: 3, perWeek: 5.5, engagement: 2.1, format: "carousels" },
+  { id: "cb", name: "[Competitor B]", growth: 6, perWeek: 2, engagement: 3.8, format: "reels-faceless" },
+  { id: "cc", name: "[Competitor C]", growth: -1, perWeek: 1, engagement: 1.4, format: "images" },
+] as const;

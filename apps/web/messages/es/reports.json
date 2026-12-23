@@ -1,0 +1,52 @@
+{
+  "kicker": "{brand} · Informes · Datos de ejemplo",
+  "title": "Informe de {month} para el cliente",
+  "copyLink": "Copiar enlace para compartir",
+  "linkCopied": "Enlace copiado.",
+  "linkFailed": "No se pudo copiar. Copia la dirección desde la barra del navegador.",
+  "exportPdf": "Exportar PDF",
+  "sectionsTitle": "Secciones",
+  "sections": {
+    "summary": "Resumen escrito por la IA",
+    "results": "Resultados vs. el mes anterior",
+    "top": "Mejores publicaciones",
+    "competitors": "Comparación con competidores",
+    "allPosts": "Todas las publicaciones, en tabla",
+    "plan": "Plan del próximo mes"
+  },
+  "look": "Estilo",
+  "lookValue": "Kit de marca de {brand}",
+  "send": "Envío",
+  "sendValue": "El día 1 de cada mes",
+  "to": "Para",
+  "toValue": "Quien aprueba en la marca",
+  "preview": "Vista previa del informe",
+  "previewKicker": "Informe mensual · {month}",
+  "sampleHeadline": "Más alcance con menos publicaciones",
+  "sampleSummary": "Los reels con una persona en cámara llevaron la mayor parte del alcance. Para el próximo mes proponemos una sesión de grabación por semana y una serie sobre la pregunta más frecuente.",
+  "kpi": {
+    "reach": "Alcance",
+    "engagement": "Interacción",
+    "followers": "Nuevos seguidores"
+  },
+  "allPostsNote": "Tabla con {count} publicaciones y sus resultados.",
+  "planNote": "Próximo mes: los temas y el ritmo del plan de contenido.",
+  "footer": "Se exporta con el logo de {brand}, no el de Brand CD.",
+  "benchTitle": "Comparación con competidores · Instagram · últimos 30 días",
+  "editCompetitors": "Editar competidores",
+  "editNote": "Los competidores se definen por marca; los números reales llegan con la conexión de Instagram.",
+  "cols": {
+    "account": "Cuenta",
+    "growth": "Crecimiento de seguidores",
+    "perWeek": "Publicaciones por semana",
+    "engagement": "Interacción media",
+    "format": "Formato principal"
+  },
+  "formats": {
+    "reels-face": "Reels, persona en cámara",
+    "carousels": "Carruseles",
+    "reels-faceless": "Reels, sin rostro",
+    "images": "Imágenes"
+  },
+  "benchNote": "Números públicos del perfil profesional de cada cuenta. Los competidores deben ser cuentas Business o Creator de Instagram. Los nombres entre corchetes son de ejemplo."
+}
