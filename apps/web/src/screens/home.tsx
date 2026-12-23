@@ -16,7 +16,7 @@ export function HomeScreen() {
   const onHold = brands.find((b) => b.expired.length > 0);
   const date = f.dateTime(new Date(`${today}T12:00:00`), { weekday: "long", month: "short", day: "numeric" });
   const cards = [
-    { k: "approval", href: "/b/legality/calendar", tone: "text-accent", vals: { count: waiting } },
+    { k: "approval", href: "/b/legality/approvals", tone: "text-warn", vals: { count: waiting } },
     { k: "disconnected", href: "/b/aldia/states", tone: "text-danger", vals: {} },
     { k: "pulse", href: "/b/legality/pulse", tone: "text-accent", vals: {} },
     { k: "quiet", href: "/b/pocketledger/ideas", tone: "text-muted", vals: {} },
@@ -28,7 +28,7 @@ export function HomeScreen() {
       </PageHeader>
       <section aria-label={t("needs")} className="grid grid-cols-[repeat(auto-fit,minmax(240px,1fr))] gap-3">
         {cards.map((c) => (
-          <Link key={c.k} href={c.k === "disconnected" && onHold ? `/b/${onHold.id}/states` : c.href} className="flex flex-col gap-1.5 rounded-r border border-line bg-s1 p-4 no-underline hover:bg-s2">
+          <Link key={c.k} href={c.k === "disconnected" && onHold ? `/b/${onHold.id}/states` : c.href} className={cx("flex flex-col gap-1.5 rounded-r border bg-s1 p-4 no-underline hover:bg-s2", c.k === "approval" && waiting ? "border-warn" : "border-line")}>
             <span className={cx("text-[11px] font-bold tracking-[0.06em]", c.tone)}>{t(`cards.${c.k}.tag`)}</span>
             <span className="font-semibold">{t(`cards.${c.k}.title`, c.vals)}</span>
             <span className="text-xs text-muted">{t(`cards.${c.k}.body`)}</span>
