@@ -4,7 +4,7 @@ import { useFormatter, useTranslations } from "next-intl";
 import { LIBRARY, type AssetKind } from "@brandcd/domain";
 import { Button, Chip, Input, Label, LinkButton, PageHeader, cx } from "@/components/ui";
 import { Reveal } from "@/components/motion";
-import { useCurrentBrand } from "@/lib/providers";
+import { useCurrentBrand, useData } from "@/lib/providers";
 
 const KINDS: (AssetKind | "all")[] = ["all", "video", "photo", "logo", "template", "music"];
 const tint: Record<AssetKind, string> = { video: "bg-s2", photo: "bg-s2", logo: "bg-bg", template: "bg-bg", music: "bg-s2" };
@@ -13,6 +13,7 @@ export function LibraryScreen() {
   const t = useTranslations("library");
   const f = useFormatter();
   const brand = useCurrentBrand();
+  const { today } = useData();
   const [kind, setKind] = useState<AssetKind | "all">("all");
   const [q, setQ] = useState("");
   const [sel, setSel] = useState("a1");
@@ -21,7 +22,7 @@ export function LibraryScreen() {
   const shown = assets.filter((a) => (kind === "all" || a.kind === kind) && (!q.trim() || `${a.name} ${a.tags.join(" ")}`.toLowerCase().includes(q.trim().toLowerCase())));
   if (!brand) return null;
   const current = assets.find((a) => a.id === sel) ?? assets[0];
-  const expiringSoon = (iso?: string) => !!iso && new Date(iso).getTime() - Date.now() < 45 * 86400000;
+  const expiringSoon = (iso?: string) => !!iso && new Date(iso).getTime() - new Date(`${today}T12:00:00`).getTime() < 45 * 86400000;
   const rightsText = (a: (typeof assets)[number]) => a.rights === "licensed" && a.expires
     ? t("licensedUntil", { date: f.dateTime(new Date(`${a.expires}T12:00:00`), { month: "short", day: "numeric", year: "numeric" }) })
     : t(`rights.${a.rights}`);
