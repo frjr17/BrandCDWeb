@@ -31,6 +31,38 @@ body { margin: 0; background: var(--bd-bg); color: var(--bd-ink); font-family: v
 :where(a, button, input, textarea, select, [tabindex]):focus-visible { outline: 2px solid var(--bd-accent); outline-offset: 2px; }
 @layer base { a { color: inherit; } }
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+/* Motion (canvas 12-23-2026). Every element keeps its finished look without animation; the reduced-motion rule above turns all of it off. */
+@keyframes bd-rise { from { opacity: 0; transform: translateY(14px) scale(.99); } to { opacity: 1; transform: none; } }
+@keyframes bd-fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes bd-wipe { from { transform: translateX(-140%) skewX(-14deg); } to { transform: translateX(240%) skewX(-14deg); } }
+@keyframes bd-shimmer { from { background-position: 200% 0; } to { background-position: -200% 0; } }
+@keyframes bd-drawer { from { transform: translateX(104%); } to { transform: none; } }
+@keyframes bd-pop { from { opacity: 0; transform: translateY(-10px) scale(.97); } to { opacity: 1; transform: none; } }
+@keyframes bd-check { from { stroke-dashoffset: 48; } to { stroke-dashoffset: 0; } }
+@keyframes bd-bar { from { width: 4%; } to { width: 100%; } }
+.bd-enter { animation: bd-rise .56s cubic-bezier(.16,1,.3,1) both; }
+[data-motion="calm"] .bd-enter { animation: bd-fade .2s ease-out both; }
+[data-motion="bold"] .bd-route { animation-delay: .22s; }
+.bd-skel { background: linear-gradient(90deg, var(--bd-s2) 0%, color-mix(in srgb, var(--bd-s2), var(--bd-ink) 9%) 50%, var(--bd-s2) 100%); background-size: 200% 100%; animation: bd-shimmer 1.4s linear infinite; }
+.bd-wipe-band { transform: translateX(240%) skewX(-14deg); animation: bd-wipe .7s cubic-bezier(.65,0,.35,1) both; }
+.bd-drawer { animation: bd-drawer .36s cubic-bezier(.16,1,.3,1) both; }
+.bd-pop { animation: bd-pop .28s cubic-bezier(.16,1,.3,1) both; }
+.bd-backdrop { animation: bd-fade .2s ease-out both; }
+.bd-check { stroke-dasharray: 48; animation: bd-check .5s .45s ease-out both; }
+.bd-bar { animation: bd-bar 2.8s cubic-bezier(.65,0,.35,1) both; }
+/* Transitions between clips in a reel (Studio presets) */
+@keyframes t-slash { 0%, 40% { clip-path: polygon(0 0, 0 0, -20% 100%, -20% 100%); } 70%, 100% { clip-path: polygon(0 0, 120% 0, 100% 100%, -20% 100%); } }
+@keyframes t-slash-band { 0%, 38% { transform: translateX(-160%) skewX(-14deg); } 72%, 100% { transform: translateX(260%) skewX(-14deg); } }
+@keyframes t-cut { 0%, 49% { opacity: 0; } 50%, 100% { opacity: 1; } }
+@keyframes t-zoom { 0%, 35% { opacity: 0; transform: scale(1.25); } 55%, 100% { opacity: 1; transform: scale(1); } }
+@keyframes t-whip { 0%, 40% { transform: translateX(100%); filter: blur(6px); } 60%, 100% { transform: none; filter: none; } }
+@keyframes t-fade { 0%, 30% { opacity: 0; } 70%, 100% { opacity: 1; } }
+.t-slash { animation: t-slash 2.4s cubic-bezier(.65,0,.35,1) infinite; }
+.t-slash-band { transform: translateX(260%) skewX(-14deg); animation: t-slash-band 2.4s cubic-bezier(.65,0,.35,1) infinite; }
+.t-cut { animation: t-cut 2.4s steps(1) infinite; }
+.t-zoom { animation: t-zoom 2.4s cubic-bezier(.16,1,.3,1) infinite; }
+.t-whip { animation: t-whip 2.4s cubic-bezier(.65,0,.35,1) infinite; }
+.t-fade { animation: t-fade 2.4s ease-in-out infinite; }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
 /* "Export PDF" is the browser's print dialog: show only the page content, on paper colors. */

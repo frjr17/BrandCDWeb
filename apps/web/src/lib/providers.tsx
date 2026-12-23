@@ -19,8 +19,9 @@ export function useData(): State {
   return useSyncExternalStore(r.subscribe, r.get, r.get);
 }
 
-type Workspace = { look: boolean; setLook: (v: boolean) => void };
-const WsCtx = createContext<Workspace>({ look: false, setLook: () => {} });
+export type Motion = "bold" | "calm";
+type Workspace = { look: boolean; setLook: (v: boolean) => void; motion: Motion; setMotion: (m: Motion) => void };
+const WsCtx = createContext<Workspace>({ look: false, setLook: () => {}, motion: "bold", setMotion: () => {} });
 export const useWorkspace = () => useContext(WsCtx);
 
 /** The brand in the URL (`/b/[brand]/...`), if any. */
@@ -40,15 +41,46 @@ export function useTheme() {
   }, [look, brand]);
 }
 
+/** True when animations should run: the person's motion setting is not "calm" and the system does not ask for reduced motion. */
+export function useBoldMotion(): boolean {
+  const { motion } = useWorkspace();
+  const reduced = useSyncExternalStore(
+    (fn) => { const m = window.matchMedia("(prefers-reduced-motion: reduce)"); m.addEventListener("change", fn); return () => m.removeEventListener("change", fn); },
+    () => window.matchMedia("(prefers-reduced-motion: reduce)").matches,
+    () => false,
+  );
+  return motion === "bold" && !reduced;
+}
+
+/**
+ * Progressive loading. Real data arrives per section; `?loading=demo` staggers sections on purpose
+ * so the skeletons can be seen against the in-memory repo. Returns true when section `index` may show.
+ */
+export function useSectionReady(index: number): boolean {
+  const [ready, setReady] = useState(true);
+  useEffect(() => {
+    if (new URLSearchParams(window.location.search).get("loading") !== "demo") return;
+    setReady(false);
+    const id = window.setTimeout(() => setReady(true), 350 + index * 280 + (index % 3) * 120);
+    return () => window.clearTimeout(id);
+  }, [index]);
+  return ready;
+}
+
 /** Applies the active brand's tokens as CSS variables to everything inside. */
 export function ThemeScope({ children }: { children: ReactNode }) {
   const [look, setLook] = useState(false);
+  const [motion, setMotion] = useState<Motion>("bold");
   useEffect(() => {
     const q = new URLSearchParams(window.location.search).get("look");
     const saved = q ? q === "brand" : window.localStorage.getItem("bd-look") === "1";
     setLook(saved);
+    if (window.localStorage.getItem("bd-motion") === "calm") setMotion("calm");
   }, []);
-  const ws = useMemo<Workspace>(() => ({ look, setLook: (v) => { setLook(v); window.localStorage.setItem("bd-look", v ? "1" : "0"); } }), [look]);
+  const ws = useMemo<Workspace>(() => ({
+    look, setLook: (v) => { setLook(v); window.localStorage.setItem("bd-look", v ? "1" : "0"); },
+    motion, setMotion: (m) => { setMotion(m); window.localStorage.setItem("bd-motion", m); },
+  }), [look, motion]);
   return <WsCtx.Provider value={ws}><Themed>{children}</Themed></WsCtx.Provider>;
 }
 function Themed({ children }: { children: ReactNode }) {
@@ -59,6 +91,7 @@ function Themed({ children }: { children: ReactNode }) {
     document.documentElement.style.colorScheme = dark ? "dark" : "light";
     document.documentElement.dataset.brand = kitId;
   }, [tokens, dark, kitId]);
+  const { motion } = useWorkspace();
   const style = { ...toCssVars(tokens), colorScheme: dark ? "dark" : "light" } as CSSProperties;
-  return <div data-brand={kitId} style={style} className="min-h-screen bg-bg text-ink">{children}</div>;
+  return <div data-brand={kitId} data-motion={motion} style={style} className="min-h-screen bg-bg text-ink">{children}</div>;
 }
