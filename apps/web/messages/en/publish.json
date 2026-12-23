@@ -57,5 +57,9 @@
   "askCheck": "Ask Approver to check",
   "checking": "Checking the brand rules…",
   "sendBlocked": "Not sent: fix what the brand rules flag first.",
-  "sentToApprover": "Done: the post is waiting for the client's approval."
+  "sentToApprover": "Done: the post is waiting for the client's approval.",
+  "savedSets": "Saved",
+  "aiLabel": "\"Made with AI\" label",
+  "aiLabelHint": "Shown on networks that ask for it when the AI edited the video.",
+  "trackedLink": "Tracked link (added to the link in the profile)"
 }

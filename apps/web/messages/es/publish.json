@@ -57,5 +57,9 @@
   "askCheck": "Pedir al aprobador que revise",
   "checking": "Revisando las reglas de la marca…",
   "sendBlocked": "No se envió: corrige primero lo que marcan las reglas de la marca.",
-  "sentToApprover": "Listo: la publicación espera la aprobación del cliente."
+  "sentToApprover": "Listo: la publicación espera la aprobación del cliente.",
+  "savedSets": "Guardados",
+  "aiLabel": "Etiqueta \"Hecho con IA\"",
+  "aiLabelHint": "Se muestra en las redes que la piden cuando la IA editó el video.",
+  "trackedLink": "Enlace con seguimiento (se agrega al enlace del perfil)"
 }

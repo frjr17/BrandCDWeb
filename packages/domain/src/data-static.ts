@@ -83,3 +83,17 @@ export const COMPETITORS = [
   { id: "cb", name: "[Competitor B]", growth: 6, perWeek: 2, engagement: 3.8, format: "reels-faceless" },
   { id: "cc", name: "[Competitor C]", growth: -1, perWeek: 1, engagement: 1.4, format: "images" },
 ] as const;
+
+/** Saved hashtag sets and caption snippets per brand (Publish). Brand content, written in the brand's language. */
+export const SAVED_SETS: Record<string, { hashtags: { name: string; tags: string[] }[]; snippets: { name: string; text: string }[] }> = {
+  legality: {
+    hashtags: [
+      { name: "Visas", tags: ["#VisaPanamá", "#Pensionado", "#VivirEnPanamá"] },
+      { name: "Empresas", tags: ["#SociedadAnónima", "#EmprenderEnPanamá", "#AbogadosPanamá"] },
+    ],
+    snippets: [
+      { name: "Agendar consulta", text: "Agende su consulta: enlace en el perfil." },
+      { name: "Aviso legal", text: "Información general; no sustituye asesoría legal para su caso." },
+    ],
+  },
+};

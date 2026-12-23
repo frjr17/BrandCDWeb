@@ -2,9 +2,9 @@
 import { useMemo, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { useFormatter, useTranslations } from "next-intl";
-import { canPublish, checkText, detectClaims, type Network, type Post } from "@brandcd/domain";
+import { SAVED_SETS, canPublish, checkText, detectClaims, type Network, type Post } from "@brandcd/domain";
 import { useAi } from "@/lib/ai-client";
-import { Button, Card, Label, Input, LinkButton, PageHeader, Textarea, cx } from "@/components/ui";
+import { Button, Card, Chip, Label, Input, LinkButton, PageHeader, Textarea, cx } from "@/components/ui";
 import { useCurrentBrand, useData, useRepo } from "@/lib/providers";
 
 type Log = "live" | "processing" | "failed";
@@ -29,7 +29,9 @@ export function PublishScreen() {
   const [status, setStatus] = useState("");
   const ai = useAi();
   const [checking, setChecking] = useState(false);
+  const [aiLabel, setAiLabel] = useState(true);
   if (!brand) return null;
+  const saved = SAVED_SETS[brand.id];
   if (!post) {
     return (
       <>
@@ -129,10 +131,25 @@ export function PublishScreen() {
             </p>
             <Label htmlFor="tags">{t("hashtags")}</Label>
             <Input id="tags" value={(post.hashtags ?? []).join(" ")} onChange={(e) => patch({ hashtags: e.target.value.split(/\s+/).filter(Boolean) })} />
+            {saved ? (
+              <div role="group" aria-label={t("savedSets")} className="flex flex-wrap items-center gap-2 text-xs">
+                <span className="text-muted">{t("savedSets")}</span>
+                {saved.hashtags.map((h) => <Chip key={h.name} onClick={() => patch({ hashtags: [...new Set([...(post.hashtags ?? []), ...h.tags])] })}>{h.name}</Chip>)}
+                {saved.snippets.map((sn) => <Chip key={sn.name} onClick={() => patch({ caption: `${post.caption}\n\n${sn.text}` })}>+ {sn.name}</Chip>)}
+              </div>
+            ) : null}
             <Label htmlFor="fc">{t("firstComment")}</Label>
             <Input id="fc" value={post.firstComment ?? ""} onChange={(e) => patch({ firstComment: e.target.value })} />
             <Label htmlFor="alt">{t("altText")}</Label>
             <Input id="alt" value={post.altText ?? ""} onChange={(e) => patch({ altText: e.target.value })} />
+            <label className="flex min-h-11 cursor-pointer items-center justify-between gap-3 text-[13px]">
+              <span>{t("aiLabel")}<br /><span className="text-xs text-muted">{t("aiLabelHint")}</span></span>
+              <input type="checkbox" role="switch" checked={aiLabel} onChange={(e) => setAiLabel(e.target.checked)} className="size-5 accent-[var(--bd-accent)]" />
+            </label>
+            <div className="flex flex-col gap-1 text-[13px]">
+              <span className="text-muted">{t("trackedLink")}</span>
+              <code className="break-all rounded-rs bg-bg px-2 py-1.5 text-xs">{`?utm_source=${net}&utm_medium=social&utm_campaign=${post.id}`}</code>
+            </div>
             <div className="flex flex-col gap-1.5 text-[13px]">
               <div className="flex justify-between gap-2.5">
                 <span className="text-muted">{t("rules")}</span>
