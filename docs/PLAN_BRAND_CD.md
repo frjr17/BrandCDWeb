@@ -6,7 +6,7 @@ Last updated: 12-19-2026
 Brand CD is an AI-first social media manager for agencies that run several brands. One app covers the loop:
 idea → AI proposals → AI video/post editing → client approval → scheduling/publishing → inbox → insights → trends (Pulse) → back to ideas.
 
-Source of truth for the design: Claude design canvas `410a7a88-9c9c-4bc1-859e-9a34e6bb72c4` (version `1797705133-e503`, read 12-19-2026).
+Source of truth for the design: Claude design canvas `410a7a88-9c9c-4bc1-859e-9a34e6bb72c4` (version `1797705133-e503`, read 12-19-2026; updated to version `1798059637-f990` on 12-23-2026, copied to `docs/canvas-reference/`).
 Logo SVGs are already saved in `public/brand/` (lockup and wordmark, dark and light, plus `app-icon.svg`).
 
 ---
@@ -242,7 +242,7 @@ Answered 12-19-2026. "As recommended" means the recommendation in the table stan
 
 ## 7. Status
 
-Last updated 12-20-2026. Details of what was and was not verified: `docs/VALIDATION.md`.
+Last updated 12-23-2026. Details of what was and was not verified: `docs/VALIDATION.md`.
 
 | Phase | Status | What exists | What is left |
 |-------|--------|-------------|--------------|
@@ -255,3 +255,15 @@ Last updated 12-20-2026. Details of what was and was not verified: `docs/VALIDAT
 | P6 Inbox + insights | **Done on mocks** | Both screens, reply check against brand rules, CSV and PDF export, erase a person's conversations | Live ingestion (D16) |
 | P7 Pulse | **Done on mock collectors** | Collector job with retry and back-off, history, per-brand fit scoring, one alert per trend, collector health in the screen | Live sources (D16, D18) |
 | P8 Desktop | **Compiles and packages; click-through pending** | Render guard in Rust (allow-list of ffmpeg arguments, tested with a real render), Tauri shell that loads the web app and renders locally from Studio, rpm built (3.8 MiB), binary starts, manual rpm workflow | Install the rpm and try Studio render inside the window; deb and AppImage; production origin in the capability |
+| P9 Canvas update of 12-23-2026 | **Done on mocks** (branch `feat/canvas-12-23`) | Menu grouped by loop stage; top bar with search (Ctrl K), Create, notifications, help and account; motion (route wipe, skeleton reveals, drawer, approved moment, bold or calm setting, off with reduced motion); new screens Approvals, Library, Reports, Settings and phone Today; Calendar status words and time zone; Publish saved hashtag sets, snippets, "Made with AI" label and tracked link; Ideas status, owner, due date and board view; Insights comparison note and link to Reports; Studio undo and redo, transcript, AI cut or raw view, transition presets, export note; Home waiting card goes to Approvals | Real storage for Library uploads and Drive import; settings are not saved yet (local state only); report PDF uses the browser's print; competitor numbers are placeholders; reel transitions are previews, not yet in the render |
+
+### 7.1 How to try the 12-23-2026 update
+
+1. Run `npm install`, then `npm run dev -w @brandcd/web`.
+2. Open `/es/b/legality/approvals`. Click a post, then "Aprobar + programar" to see the approved moment.
+3. Press Ctrl K anywhere and type "calendar" to jump there.
+4. Open `/es/settings#motion` and switch between Intenso and Tranquilo.
+5. Open `/es/b/legality/studio`, change the ratio to 1:1, then press Ctrl Z.
+6. Open `/es/today` on a phone-sized window.
+7. Add `?loading=demo` to any screen to see the skeletons load section by section.
+

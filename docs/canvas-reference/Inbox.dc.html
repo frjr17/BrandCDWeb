@@ -12,29 +12,59 @@
 <style>
 body{margin:0}
 a{color:inherit}a:hover{opacity:.85}
+a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid #FF6A3D;outline-offset:2px}
+main section,main aside,main article,main nav{box-sizing:border-box}
+.bcd-side{flex:1 1 232px;box-sizing:border-box;padding:22px 14px;border-right-width:1px;border-right-style:solid;display:flex;flex-direction:column;gap:16px}
+.bcd-links{display:flex;flex-direction:column;gap:1px}
+.bcd-group{padding:12px 10px 4px;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase}
+@media (max-width:760px){.bcd-side{flex-basis:100%;padding:12px 16px;border-right-width:0;border-bottom-width:1px;border-bottom-style:solid;gap:8px}.bcd-links{flex-direction:row;overflow-x:auto;gap:4px}.bcd-group,.bcd-switch{display:none}.bcd-top{padding:10px 16px}}
 </style>
 </helmet>
-<div style="min-height: 1000px; display: flex; flex-wrap: wrap; background: #0B0B0C; color: #F4F2EE; font-family: 'Inter Tight', Inter, system-ui, sans-serif; font-size: 14px; line-height: 1.45">
-  <nav aria-label="Main" style="flex: 1 1 232px; box-sizing: border-box; padding: 24px 16px; border-right: 1px solid #2C2C30; background: #141416; display: flex; flex-direction: column; gap: 22px">
-    <a href="Home.dc.html" style="display: block; padding: 2px 10px"><img src="/_blob/1cf1a60e13a3a4231bfa96d0c3cfe4a5" alt="Brand CD" style="display: block; height: 30px; width: auto"></a>
-    <button style="display: flex; align-items: center; gap: 10px; width: 100%; padding: 10px; border: 1px solid #2C2C30; border-radius: 12px; background: #1C1C1F; color: #F4F2EE; font: inherit; text-align: left; cursor: pointer">
+<div style="min-height: 1060px; display: flex; flex-wrap: wrap; background: #0B0B0C; color: #F4F2EE; font-family: 'Inter Tight', Inter, system-ui, sans-serif; font-size: 14px; line-height: 1.45">
+  <nav aria-label="Main" class="bcd-side" style="border-color: #2C2C30; background: #141416">
+    <a href="Home.dc.html" style="display: block; padding: 2px 10px"><img src="/_blob/1cf1a60e13a3a4231bfa96d0c3cfe4a5" alt="Brand CD, home" style="display: block; height: 30px; width: auto"></a>
+    <button class="bcd-switch" style="display: flex; align-items: center; gap: 10px; width: 100%; padding: 10px; border: 1px solid #2C2C30; border-radius: 12px; background: #1C1C1F; color: #F4F2EE; font: inherit; text-align: left; cursor: pointer">
       <span style="width: 32px; height: 32px; flex: none; display: grid; place-items: center; border-radius: 8px; background: #0a202a; color: #e29f25; font-weight: 700; font-size: 12px; border: 1px solid #757575">LP</span>
-      <span style="display: flex; flex-direction: column; flex: 1"><span style="font-weight: 600">Legality Panamá</span><span style="font-size: 12px; color: #A6A39D">Switch brand</span></span>
+      <span style="display: flex; flex-direction: column; flex: 1; min-width: 0"><span style="font-weight: 600">Legality Panamá</span><span style="font-size: 12px; color: #A6A39D">Switch brand</span></span>
+      <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="m7 10 5-5 5 5M7 14l5 5 5-5"/></svg>
     </button>
-    <div style="display: flex; flex-direction: column; gap: 2px">
-      <a href="Home.dc.html" style="padding: 10px; color: #A6A39D; text-decoration: none">Home</a>
-      <a href="Pulse.dc.html" style="padding: 10px; color: #A6A39D; text-decoration: none">Pulse</a>
-      <a href="Main.dc.html" style="padding: 10px; color: #A6A39D; text-decoration: none">Ideas</a>
-      <a href="Plan.dc.html" style="padding: 10px; color: #A6A39D; text-decoration: none">Plan</a>
-      <a href="Studio.dc.html" style="padding: 10px; color: #A6A39D; text-decoration: none">Studio</a>
-      <a href="Calendar.dc.html" style="padding: 10px; color: #A6A39D; text-decoration: none">Calendar</a>
-      <a href="Inbox.dc.html" style="padding: 10px; border-radius: 8px; background: rgba(255,106,61,0.12); color: #F4F2EE; text-decoration: none; font-weight: 600">Inbox</a>
-      <a href="Insights.dc.html" style="padding: 10px; color: #A6A39D; text-decoration: none">Insights</a>
-      <a href="BrandKit.dc.html" style="padding: 10px; color: #A6A39D; text-decoration: none">Brand kit</a>
+    <div class="bcd-links">
+      <a href="Home.dc.html" style="display: flex; align-items: center; gap: 8px; padding: 9px 10px; border-radius: 8px; color: #A6A39D; text-decoration: none; white-space: nowrap">Home</a>
+      <a href="Pulse.dc.html" style="display: flex; align-items: center; gap: 8px; padding: 9px 10px; border-radius: 8px; color: #A6A39D; text-decoration: none; white-space: nowrap">Pulse</a>
+      <span class="bcd-group" style="color: #A6A39D">Plan</span>
+      <a href="Main.dc.html" style="display: flex; align-items: center; gap: 8px; padding: 9px 10px; border-radius: 8px; color: #A6A39D; text-decoration: none; white-space: nowrap">Ideas</a>
+      <a href="Plan.dc.html" style="display: flex; align-items: center; gap: 8px; padding: 9px 10px; border-radius: 8px; color: #A6A39D; text-decoration: none; white-space: nowrap">Content plan</a>
+      <span class="bcd-group" style="color: #A6A39D">Create</span>
+      <a href="Studio.dc.html" style="display: flex; align-items: center; gap: 8px; padding: 9px 10px; border-radius: 8px; color: #A6A39D; text-decoration: none; white-space: nowrap">Studio</a>
+      <a href="Library.dc.html" style="display: flex; align-items: center; gap: 8px; padding: 9px 10px; border-radius: 8px; color: #A6A39D; text-decoration: none; white-space: nowrap">Library</a>
+      <span class="bcd-group" style="color: #A6A39D">Publish</span>
+      <a href="Approvals.dc.html" style="display: flex; align-items: center; gap: 8px; padding: 9px 10px; border-radius: 8px; color: #A6A39D; text-decoration: none; white-space: nowrap">Approvals<span style="margin-left: auto; min-width: 20px; padding: 1px 6px; border-radius: 999px; background: #1C1C1F; color: #F4F2EE; font-size: 11px; font-weight: 700; text-align: center">4</span></a>
+      <a href="Calendar.dc.html" style="display: flex; align-items: center; gap: 8px; padding: 9px 10px; border-radius: 8px; color: #A6A39D; text-decoration: none; white-space: nowrap">Calendar</a>
+      <span class="bcd-group" style="color: #A6A39D">Engage</span>
+      <a href="Inbox.dc.html" aria-current="page" style="display: flex; align-items: center; gap: 8px; padding: 9px 10px; border-radius: 8px; background: rgba(255,106,61,0.12); color: #F4F2EE; text-decoration: none; font-weight: 600; white-space: nowrap">Inbox<span style="margin-left: auto; min-width: 20px; padding: 1px 6px; border-radius: 999px; background: #1C1C1F; color: #F4F2EE; font-size: 11px; font-weight: 700; text-align: center">18</span></a>
+      <span class="bcd-group" style="color: #A6A39D">Measure</span>
+      <a href="Insights.dc.html" style="display: flex; align-items: center; gap: 8px; padding: 9px 10px; border-radius: 8px; color: #A6A39D; text-decoration: none; white-space: nowrap">Insights</a>
+      <a href="Reports.dc.html" style="display: flex; align-items: center; gap: 8px; padding: 9px 10px; border-radius: 8px; color: #A6A39D; text-decoration: none; white-space: nowrap">Reports</a>
+      <span class="bcd-group" style="color: #A6A39D">Brand</span>
+      <a href="BrandKit.dc.html" style="display: flex; align-items: center; gap: 8px; padding: 9px 10px; border-radius: 8px; color: #A6A39D; text-decoration: none; white-space: nowrap">Brand kit</a>
+      <a href="Settings.dc.html" style="display: flex; align-items: center; gap: 8px; padding: 9px 10px; border-radius: 8px; color: #A6A39D; text-decoration: none; white-space: nowrap">Settings</a>
     </div>
   </nav>
-
-  <main style="flex: 999 1 560px; min-width: 0; box-sizing: border-box; padding: 28px 36px 40px; display: flex; flex-direction: column; gap: 22px">
+  <div style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column">
+  <div class="bcd-top" style="display: flex; flex-wrap: wrap; gap: 12px; align-items: center; padding: 14px 36px; border-bottom: 1px solid #2C2C30">
+    <a href="Search.dc.html" style="flex: 1 1 260px; max-width: 540px; display: flex; align-items: center; gap: 10px; padding: 10px 14px; border: 1px solid #2C2C30; border-radius: 10px; background: #141416; color: #A6A39D; text-decoration: none; font-size: 14px">
+      <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+      <span style="flex: 1">Search posts, ideas, assets, people…</span>
+      <span style="padding: 2px 6px; border: 1px solid #2C2C30; border-radius: 6px; font-size: 11px">Ctrl K</span>
+    </a>
+    <span style="margin-left: auto; display: flex; gap: 8px; align-items: center">
+      <a href="Studio.dc.html" style="display: flex; align-items: center; gap: 8px; height: 44px; box-sizing: border-box; padding: 0 16px; border-radius: 12px; background: #FF6A3D; color: #0B0B0C; font-weight: 600; text-decoration: none"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 5v14M5 12h14"/></svg>Create</a>
+      <a href="Search.dc.html" aria-label="Notifications, 5 unread" style="position: relative; width: 44px; height: 44px; display: grid; place-items: center; border: 1px solid #2C2C30; border-radius: 12px; color: #F4F2EE"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4zM10 20a2 2 0 0 0 4 0"/></svg><span style="position: absolute; top: 6px; right: 6px; min-width: 16px; height: 16px; padding: 0 4px; box-sizing: border-box; border-radius: 999px; background: #FF6A3D; color: #0B0B0C; font-size: 10px; font-weight: 700; display: grid; place-items: center">5</span></a>
+      <a href="Settings.dc.html" aria-label="Help and shortcuts" style="width: 44px; height: 44px; display: grid; place-items: center; border: 1px solid #2C2C30; border-radius: 12px; color: #F4F2EE; text-decoration: none; font-weight: 700">?</a>
+      <a href="Settings.dc.html" aria-label="Your account" style="width: 44px; height: 44px; display: grid; place-items: center; border-radius: 50%; background: #1C1C1F; border: 1px solid #2C2C30; color: #F4F2EE; text-decoration: none; font-size: 13px; font-weight: 700">HD</a>
+    </span>
+  </div>
+  <main style="flex: 1; min-width: 0; box-sizing: border-box; padding: 28px 36px 40px; display: flex; flex-direction: column; gap: 22px">
     <header style="display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-end; justify-content: space-between">
       <div style="display: flex; flex-direction: column; gap: 6px">
         <span style="font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: #A6A39D">Legality Panamá · Inbox · 4 networks</span>
@@ -101,9 +131,10 @@ a{color:inherit}a:hover{opacity:.85}
     </div>
 
   </main>
+  </div>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1000}}'>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1060}}'>
 class Component extends DCLogic {
   renderVals() {
     return {};

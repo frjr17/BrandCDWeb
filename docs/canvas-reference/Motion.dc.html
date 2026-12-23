@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Motion prototype: transitions, skeletons and big moments</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=Instrument+Serif&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:inherit}
+button{font:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible{outline:2px solid #FF6A3D;outline-offset:2px}
+@keyframes bcdIn{from{opacity:0;transform:translateY(14px) scale(.99)}to{opacity:1;transform:none}}
+@keyframes bcdInCalm{from{opacity:0}to{opacity:1}}
+@keyframes bcdWipe{from{transform:translateX(-140%) skewX(-14deg)}to{transform:translateX(140%) skewX(-14deg)}}
+@keyframes bcdShimmer{from{background-position:200% 0}to{background-position:-200% 0}}
+@keyframes bcdDrawer{from{transform:translateX(104%)}to{transform:none}}
+@keyframes bcdPop{from{opacity:0;transform:translateY(-10px) scale(.97)}to{opacity:1;transform:none}}
+@keyframes bcdFade{from{opacity:0}to{opacity:1}}
+@keyframes bcdCheck{from{stroke-dashoffset:48}to{stroke-dashoffset:0}}
+@keyframes bcdBar{from{width:4%}to{width:100%}}
+@keyframes tSlash{0%,40%{clip-path:polygon(0 0,0 0,-20% 100%,-20% 100%)}70%,100%{clip-path:polygon(0 0,120% 0,100% 100%,-20% 100%)}}
+@keyframes tSlashBand{0%,38%{transform:translateX(-160%) skewX(-14deg)}72%,100%{transform:translateX(260%) skewX(-14deg)}}
+@keyframes tCut{0%,49%{opacity:0}50%,100%{opacity:1}}
+@keyframes tZoom{0%,35%{opacity:0;transform:scale(1.25)}55%,100%{opacity:1;transform:scale(1)}}
+@keyframes tZoomA{0%{transform:scale(1)}45%,100%{transform:scale(1.25)}}
+@keyframes tWhip{0%,40%{transform:translateX(100%);filter:blur(6px)}60%,100%{transform:none;filter:none}}
+@keyframes tFade{0%,30%{opacity:0}70%,100%{opacity:1}}
+.in-bold{animation:bcdIn .56s cubic-bezier(.16,1,.3,1) both}
+.in-calm{animation:bcdInCalm .2s ease-out both}
+.sk{background:linear-gradient(90deg,#1C1C1F 0%,#2A2A2F 50%,#1C1C1F 100%);background-size:200% 100%;animation:bcdShimmer 1.4s linear infinite}
+.t-slash{animation:tSlash 2.4s cubic-bezier(.65,0,.35,1) infinite}.t-slash-band{animation:tSlashBand 2.4s cubic-bezier(.65,0,.35,1) infinite}
+.t-cut{animation:tCut 2.4s steps(1) infinite}.t-zoom{animation:tZoom 2.4s cubic-bezier(.16,1,.3,1) infinite}.t-zoomA{animation:tZoomA 2.4s ease-in infinite}
+.t-whip{animation:tWhip 2.4s cubic-bezier(.65,0,.35,1) infinite}.t-fade{animation:tFade 2.4s ease-in-out infinite}
+@media (prefers-reduced-motion: reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;animation-delay:0s!important}}
+</style>
+</helmet>
+<div style="position: relative; height: 900px; overflow: hidden; display: flex; background: #0B0B0C; color: #F4F2EE; font-family: 'Inter Tight', Inter, system-ui, sans-serif; font-size: 14px; line-height: 1.45">
+
+  <nav aria-label="Prototype screens" style="flex: 0 0 220px; box-sizing: border-box; padding: 22px 14px; border-right: 1px solid #2C2C30; background: #141416; display: flex; flex-direction: column; gap: 6px">
+    <img src="/_blob/1cf1a60e13a3a4231bfa96d0c3cfe4a5" alt="Brand CD" style="display: block; height: 28px; width: auto; margin: 0 10px 14px">
+    <sc-for list="{{ navItems }}" as="item" hint-placeholder-count="4">
+      <button onClick="{{ item.go }}" aria-current="{{ item.current }}" style="{{ item.style }}">{{ item.label }}</button>
+    </sc-for>
+    <div style="margin-top: auto; padding: 12px 10px; border-top: 1px solid #2C2C30; font-size: 12px; color: #A6A39D">Prototype · click the menu, Search, the bell, the Client card in Approvals, and Re-cut in Studio.</div>
+  </nav>
+
+  <div style="flex: 1; min-width: 0; display: flex; flex-direction: column">
+    <div style="display: flex; gap: 12px; align-items: center; padding: 14px 32px; border-bottom: 1px solid #2C2C30">
+      <button onClick="{{ openSearch }}" style="flex: 1; max-width: 520px; display: flex; align-items: center; gap: 10px; padding: 10px 14px; border: 1px solid #2C2C30; border-radius: 10px; background: #141416; color: #A6A39D; text-align: left"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>Search posts, ideas, assets…</button>
+      <button onClick="{{ openNotif }}" aria-label="Notifications, 3 unread" style="margin-left: auto; position: relative; width: 44px; height: 44px; display: grid; place-items: center; border: 1px solid #2C2C30; border-radius: 12px; background: transparent; color: #F4F2EE"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4zM10 20a2 2 0 0 0 4 0"/></svg><span style="position: absolute; top: 6px; right: 6px; width: 16px; height: 16px; border-radius: 999px; background: #FF6A3D; color: #0B0B0C; font-size: 10px; font-weight: 700; display: grid; place-items: center">3</span></button>
+    </div>
+
+    <main style="position: relative; flex: 1; min-height: 0; overflow: hidden; padding: 28px 32px">
+
+      <sc-if value="{{ isHome }}" hint-placeholder-val="{{ true }}">
+        <div class="{{ screenClass }}" style="display: flex; flex-direction: column; gap: 20px">
+          <div style="display: flex; flex-direction: column; gap: 4px"><span style="font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: #A6A39D">All brands · Home</span><h1 style="margin: 0; font-family: 'Instrument Serif', Georgia, serif; font-weight: 400; font-size: 40px; line-height: 1.05">Today across your brands</h1></div>
+          <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px">
+            <sc-if value="{{ ld.h1 }}" hint-placeholder-val="{{ false }}"><div class="{{ itemClass }}" style="height: 118px; box-sizing: border-box; padding: 16px; border: 1px solid #E8C468; border-radius: 12px; background: #141416; display: flex; flex-direction: column; gap: 4px"><span style="font-size: 12px; font-weight: 700; color: #E8C468">WAITING ON THE CLIENT</span><strong>3 Legality posts need approval</strong><span style="font-size: 13px; color: #A6A39D">First one goes out Tue 6:30 p.m.</span></div></sc-if>
+            <sc-if value="{{ sk.h1 }}" hint-placeholder-val="{{ true }}"><div class="sk" aria-label="Loading" style="height: 118px; border-radius: 12px"></div></sc-if>
+            <sc-if value="{{ ld.h2 }}" hint-placeholder-val="{{ false }}"><div class="{{ itemClass }}" style="height: 118px; box-sizing: border-box; padding: 16px; border: 1px solid #2C2C30; border-radius: 12px; background: #141416; display: flex; flex-direction: column; gap: 4px"><span style="font-size: 12px; font-weight: 700; color: #F2B8A8">ACCOUNT DISCONNECTED</span><strong>AlDía · Instagram expired</strong><span style="font-size: 13px; color: #A6A39D">2 posts on hold</span></div></sc-if>
+            <sc-if value="{{ sk.h2 }}" hint-placeholder-val="{{ true }}"><div class="sk" aria-label="Loading" style="height: 118px; border-radius: 12px"></div></sc-if>
+            <sc-if value="{{ ld.h3 }}" hint-placeholder-val="{{ false }}"><div class="{{ itemClass }}" style="height: 118px; box-sizing: border-box; padding: 16px; border: 1px solid #2C2C30; border-radius: 12px; background: #141416; display: flex; flex-direction: column; gap: 4px"><span style="font-size: 12px; font-weight: 700; color: #FF6A3D">PULSE · RISING FAST</span><strong>Pensionado rules in the news</strong><span style="font-size: 13px; color: #A6A39D">Fits Legality (94)</span></div></sc-if>
+            <sc-if value="{{ sk.h3 }}" hint-placeholder-val="{{ true }}"><div class="sk" aria-label="Loading" style="height: 118px; border-radius: 12px"></div></sc-if>
+          </div>
+          <h2 style="margin: 8px 0 0; font-size: 16px">Your brands</h2>
+          <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px">
+            <sc-if value="{{ ld.h4 }}" hint-placeholder-val="{{ false }}"><div class="{{ itemClass }}" style="height: 150px; box-sizing: border-box; padding: 18px; border: 1px solid #2C2C30; border-radius: 12px; background: #141416; display: flex; flex-direction: column; gap: 10px"><span style="display: flex; gap: 12px; align-items: center"><span style="width: 40px; height: 40px; display: grid; place-items: center; background: #0a202a; color: #e29f25; border: 1px solid #757575; font-weight: 700; font-size: 13px">LP</span><strong style="font-size: 15px">Legality Panamá</strong></span><span style="font-size: 13px; color: #A6A39D">5 scheduled · 3 waiting approval</span></div></sc-if>
+            <sc-if value="{{ sk.h4 }}" hint-placeholder-val="{{ true }}"><div class="sk" aria-label="Loading" style="height: 150px; border-radius: 12px"></div></sc-if>
+            <sc-if value="{{ ld.h5 }}" hint-placeholder-val="{{ false }}"><div class="{{ itemClass }}" style="height: 150px; box-sizing: border-box; padding: 18px; border: 1px solid #2C2C30; border-radius: 12px; background: #141416; display: flex; flex-direction: column; gap: 10px"><span style="display: flex; gap: 12px; align-items: center"><span style="width: 40px; height: 40px; border-radius: 8px; background: #23262b"></span><strong style="font-size: 15px">AlDía</strong></span><span style="font-size: 13px; color: #A6A39D">2 scheduled · on hold</span></div></sc-if>
+            <sc-if value="{{ sk.h5 }}" hint-placeholder-val="{{ true }}"><div class="sk" aria-label="Loading" style="height: 150px; border-radius: 12px"></div></sc-if>
+            <sc-if value="{{ ld.h6 }}" hint-placeholder-val="{{ false }}"><div class="{{ itemClass }}" style="height: 150px; box-sizing: border-box; padding: 18px; border: 1px solid #2C2C30; border-radius: 12px; background: #141416; display: flex; flex-direction: column; gap: 10px"><span style="display: flex; gap: 12px; align-items: center"><span style="width: 40px; height: 40px; border-radius: 8px; background: #23262b"></span><strong style="font-size: 15px">Pocket Ledger</strong></span><span style="font-size: 13px; color: #A6A39D">Quiet for 9 days</span></div></sc-if>
+            <sc-if value="{{ sk.h6 }}" hint-placeholder-val="{{ true }}"><div class="sk" aria-label="Loading" style="height: 150px; border-radius: 12px"></div></sc-if>
+          </div>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{ isPulse }}" hint-placeholder-val="{{ false }}">
+        <div class="{{ screenClass }}" style="display: flex; flex-direction: column; gap: 18px">
+          <div style="display: flex; flex-direction: column; gap: 4px"><span style="font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: #A6A39D">Legality Panamá · Pulse</span><h1 style="margin: 0; font-family: 'Instrument Serif', Georgia, serif; font-weight: 400; font-size: 40px; line-height: 1.05">What’s moving this week</h1></div>
+          <sc-if value="{{ ld.p1 }}" hint-placeholder-val="{{ false }}"><div class="{{ itemClass }}" style="height: 170px; box-sizing: border-box; padding: 20px; border: 1px solid #FF6A3D; border-radius: 12px; background: rgba(255,106,61,0.08); display: flex; flex-direction: column; gap: 8px"><span style="font-size: 12px; font-weight: 700; color: #FF6A3D">BEST FIT RIGHT NOW · NEWS · PANAMÁ</span><strong style="font-size: 22px">New Pensionado visa requirements under discussion</strong><span style="color: #C9C5BE">Fit 94 · rising fast · post within 3–5 days</span></div></sc-if>
+          <sc-if value="{{ sk.p1 }}" hint-placeholder-val="{{ true }}"><div class="sk" aria-label="Loading" style="height: 170px; border-radius: 12px"></div></sc-if>
+          <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px">
+            <sc-if value="{{ ld.p2 }}" hint-placeholder-val="{{ false }}"><div class="{{ itemClass }}" style="height: 120px; box-sizing: border-box; padding: 16px; border: 1px solid #2C2C30; border-radius: 12px; background: #141416"><span style="font-size: 12px; color: #A6A39D">Topic · Google Search · Fit 88</span><br><strong>“jubilarse en Panamá” searches are up</strong></div></sc-if>
+            <sc-if value="{{ sk.p2 }}" hint-placeholder-val="{{ true }}"><div class="sk" aria-label="Loading" style="height: 120px; border-radius: 12px"></div></sc-if>
+            <sc-if value="{{ ld.p3 }}" hint-placeholder-val="{{ false }}"><div class="{{ itemClass }}" style="height: 120px; box-sizing: border-box; padding: 16px; border: 1px solid #2C2C30; border-radius: 12px; background: #141416"><span style="font-size: 12px; color: #A6A39D">Format · Instagram · Fit 90</span><br><strong>“3 mitos” myth-busting reels</strong></div></sc-if>
+            <sc-if value="{{ sk.p3 }}" hint-placeholder-val="{{ true }}"><div class="sk" aria-label="Loading" style="height: 120px; border-radius: 12px"></div></sc-if>
+            <sc-if value="{{ ld.p4 }}" hint-placeholder-val="{{ false }}"><div class="{{ itemClass }}" style="height: 120px; box-sizing: border-box; padding: 16px; border: 1px solid #2C2C30; border-radius: 12px; background: #141416"><span style="font-size: 12px; color: #A6A39D">Sound · TikTok · Fit 72</span><br><strong>Calm piano loop under explainers</strong></div></sc-if>
+            <sc-if value="{{ sk.p4 }}" hint-placeholder-val="{{ true }}"><div class="sk" aria-label="Loading" style="height: 120px; border-radius: 12px"></div></sc-if>
+            <sc-if value="{{ ld.p5 }}" hint-placeholder-val="{{ false }}"><div class="{{ itemClass }}" style="height: 120px; box-sizing: border-box; padding: 16px; border: 1px solid #2C2C30; border-radius: 12px; background: #141416"><span style="font-size: 12px; color: #A6A39D">Style · your niche · Fit 85</span><br><strong>Dark editorial covers, big serif type</strong></div></sc-if>
+            <sc-if value="{{ sk.p5 }}" hint-placeholder-val="{{ true }}"><div class="sk" aria-label="Loading" style="height: 120px; border-radius: 12px"></div></sc-if>
+          </div>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{ isStudio }}" hint-placeholder-val="{{ false }}">
+        <div class="{{ screenClass }}" style="display: flex; flex-direction: column; gap: 18px">
+          <div style="display: flex; justify-content: space-between; align-items: flex-end; gap: 16px"><div style="display: flex; flex-direction: column; gap: 4px"><span style="font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: #A6A39D">Studio · Reel · 45 s</span><h1 style="margin: 0; font-family: 'Instrument Serif', Georgia, serif; font-weight: 400; font-size: 40px; line-height: 1.05">Visa de Pensionado: 3 mitos</h1></div><button onClick="{{ recut }}" style="padding: 12px 18px; border: 0; border-radius: 12px; background: #FF6A3D; color: #0B0B0C; font-weight: 600">Re-cut with AI</button></div>
+          <div style="display: flex; gap: 20px; align-items: flex-start">
+            <sc-if value="{{ ld.s1 }}" hint-placeholder-val="{{ false }}">
+              <div class="{{ itemClass }}" style="flex: 0 0 auto; display: flex; flex-direction: column; align-items: center; gap: 10px">
+                <div style="position: relative; width: 230px; height: 409px; border-radius: 18px; overflow: hidden; background: #3a3229">
+                  <div class="{{ transA }}" style="position: absolute; inset: 0; display: grid; place-items: center; background: #3a3229; font-size: 13px; color: #E9E2D6">Clip 1 · to camera</div>
+                  <div class="{{ transB }}" style="position: absolute; inset: 0; display: grid; place-items: center; background: #26313a; font-size: 13px; color: #DCE6EE">Clip 2 · B-roll oficina</div>
+                  <sc-if value="{{ showBand }}" hint-placeholder-val="{{ false }}"><div class="t-slash-band" style="position: absolute; top: -10%; bottom: -10%; left: 0; width: 34%; background: #FF6A3D"></div></sc-if>
+                </div>
+                <span style="font-size: 12px; color: #A6A39D">Preview loops the cut between clip 1 and clip 2</span>
+              </div>
+            </sc-if>
+            <sc-if value="{{ sk.s1 }}" hint-placeholder-val="{{ true }}"><div class="sk" aria-label="Loading" style="flex: 0 0 230px; height: 409px; border-radius: 18px"></div></sc-if>
+            <sc-if value="{{ ld.s2 }}" hint-placeholder-val="{{ false }}">
+              <section class="{{ itemClass }}" aria-label="Transitions between clips" style="flex: 1; min-width: 0; box-sizing: border-box; padding: 18px; border: 1px solid #2C2C30; border-radius: 12px; background: #141416; display: flex; flex-direction: column; gap: 10px">
+                <h2 style="margin: 0; font-size: 16px">Transitions between clips</h2>
+                <span style="font-size: 13px; color: #A6A39D">Pick one for the whole reel, or let the AI choose per cut from the brand’s allowed set.</span>
+                <sc-for list="{{ presets }}" as="item" hint-placeholder-count="5">
+                  <button onClick="{{ item.pick }}" aria-pressed="{{ item.pressed }}" style="{{ item.style }}"><strong>{{ item.name }}</strong><span style="color: #A6A39D; font-size: 13px">{{ item.note }}</span></button>
+                </sc-for>
+              </section>
+            </sc-if>
+            <sc-if value="{{ sk.s2 }}" hint-placeholder-val="{{ true }}"><div class="sk" aria-label="Loading" style="flex: 1; height: 409px; border-radius: 12px"></div></sc-if>
+          </div>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{ isApprovals }}" hint-placeholder-val="{{ false }}">
+        <div class="{{ screenClass }}" style="display: flex; flex-direction: column; gap: 18px">
+          <div style="display: flex; flex-direction: column; gap: 4px"><span style="font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: #A6A39D">Legality Panamá · Approvals</span><h1 style="margin: 0; font-family: 'Instrument Serif', Georgia, serif; font-weight: 400; font-size: 40px; line-height: 1.05">Every post, every step</h1></div>
+          <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; font-size: 13px">
+            <div style="display: flex; flex-direction: column; gap: 10px"><span style="color: #A6A39D; font-weight: 600">Attorney check · 1</span>
+              <sc-if value="{{ ld.a1 }}" hint-placeholder-val="{{ false }}"><div class="{{ itemClass }}" style="height: 110px; box-sizing: border-box; padding: 14px; border: 1px solid #E8C468; border-radius: 10px; background: #141416; display: flex; flex-direction: column; gap: 6px"><strong>Carousel: Mito / Realidad</strong><span style="color: #E8C468; font-weight: 600">Overdue · 26 h</span></div></sc-if>
+              <sc-if value="{{ sk.a1 }}" hint-placeholder-val="{{ true }}"><div class="sk" aria-label="Loading" style="height: 110px; border-radius: 10px"></div></sc-if>
+            </div>
+            <div style="display: flex; flex-direction: column; gap: 10px"><span style="color: #A6A39D; font-weight: 600">Client · {{ clientCount }}</span>
+              <sc-if value="{{ showReelInClient }}" hint-placeholder-val="{{ false }}"><button onClick="{{ openDrawer }}" class="{{ itemClass }}" style="height: 110px; box-sizing: border-box; padding: 14px; border: 2px solid #FF6A3D; border-radius: 10px; background: rgba(255,106,61,0.08); color: #F4F2EE; text-align: left; display: flex; flex-direction: column; gap: 6px"><strong>Reel: Pensionado 3 mitos</strong><span>v3 · open to review</span></button></sc-if>
+              <sc-if value="{{ sk.a2 }}" hint-placeholder-val="{{ true }}"><div class="sk" aria-label="Loading" style="height: 110px; border-radius: 10px"></div></sc-if>
+              <sc-if value="{{ ld.a2 }}" hint-placeholder-val="{{ false }}"><div class="{{ itemClass }}" style="height: 110px; box-sizing: border-box; padding: 14px; border: 1px solid #2C2C30; border-radius: 10px; background: #141416; display: flex; flex-direction: column; gap: 6px"><strong>Feliz Navidad card</strong><span style="color: #A6A39D">Sent 3 h ago</span></div></sc-if>
+            </div>
+            <div style="display: flex; flex-direction: column; gap: 10px"><span style="color: #A6A39D; font-weight: 600">Scheduled · {{ schedCount }}</span>
+              <sc-if value="{{ reelApproved }}" hint-placeholder-val="{{ false }}"><div class="in-bold" style="height: 110px; box-sizing: border-box; padding: 14px; border: 1px solid #7FD1A8; border-radius: 10px; background: #141416; display: flex; flex-direction: column; gap: 6px"><strong>Reel: Pensionado 3 mitos</strong><span style="color: #7FD1A8">Approved · Tue 6:30 p.m.</span></div></sc-if>
+              <sc-if value="{{ ld.a3 }}" hint-placeholder-val="{{ false }}"><div class="{{ itemClass }}" style="height: 110px; box-sizing: border-box; padding: 14px; border: 1px solid #2C2C30; border-radius: 10px; background: #141416; display: flex; flex-direction: column; gap: 6px"><strong>Sociedad anónima: 3 errores</strong><span style="color: #7FD1A8">Approved · Mon 9:00 a.m.</span></div></sc-if>
+              <sc-if value="{{ sk.a3 }}" hint-placeholder-val="{{ true }}"><div class="sk" aria-label="Loading" style="height: 110px; border-radius: 10px"></div></sc-if>
+            </div>
+          </div>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{ wipeOn }}" hint-placeholder-val="{{ false }}"><div aria-hidden="true" style="position: absolute; inset: 0; pointer-events: none; overflow: hidden"><div style="position: absolute; top: -10%; bottom: -10%; left: 0; width: 60%; background: #FF6A3D; animation: bcdWipe .7s cubic-bezier(.65,0,.35,1) both"></div></div></sc-if>
+    </main>
+  </div>
+
+  <sc-if value="{{ drawer }}" hint-placeholder-val="{{ false }}">
+    <button onClick="{{ closeAll }}" aria-label="Close" style="position: absolute; inset: 0; width: 100%; border: 0; padding: 0; background: rgba(0,0,0,0.45); animation: bcdFade .24s ease-out both; cursor: default"></button>
+    <aside aria-label="Post detail" style="position: absolute; top: 0; right: 0; bottom: 0; width: 420px; box-sizing: border-box; padding: 24px; border-left: 1px solid #2C2C30; background: #141416; display: flex; flex-direction: column; gap: 14px; animation: bcdDrawer .36s cubic-bezier(.16,1,.3,1) both">
+      <div style="display: flex; justify-content: space-between; align-items: center"><h2 style="margin: 0; font-size: 18px">Reel: Pensionado 3 mitos</h2><button onClick="{{ closeAll }}" aria-label="Close" style="width: 40px; height: 40px; border: 1px solid #2C2C30; border-radius: 10px; background: transparent; color: #F4F2EE">✕</button></div>
+      <div style="height: 220px; border-radius: 12px; background: #3a3229; display: grid; place-items: center; color: #A6A39D; font-size: 13px">Video v3</div>
+      <span style="font-size: 13px"><span style="color: #7FD1A8">Internal ✓</span> · <span style="color: #7FD1A8">Attorney ✓</span> · <span style="color: #E8C468">Client: your turn</span></span>
+      <div style="padding: 10px 12px; border-radius: 10px; background: #1C1C1F; font-size: 13px"><span style="color: #A6A39D">You · at 0:12</span><br>Swapped the take for myth 2 as asked.</div>
+      <div style="margin-top: auto; display: flex; gap: 10px"><button onClick="{{ approve }}" style="flex: 1; height: 48px; border: 0; border-radius: 12px; background: #FF6A3D; color: #0B0B0C; font-weight: 700">Approve + schedule</button><button onClick="{{ closeAll }}" style="flex: 1; height: 48px; border: 1px solid #2C2C30; border-radius: 12px; background: transparent; color: #F4F2EE; font-weight: 600">Request changes</button></div>
+    </aside>
+  </sc-if>
+
+  <sc-if value="{{ search }}" hint-placeholder-val="{{ false }}">
+    <button onClick="{{ closeAll }}" aria-label="Close" style="position: absolute; inset: 0; width: 100%; border: 0; padding: 0; background: rgba(0,0,0,0.55); animation: bcdFade .2s ease-out both; cursor: default"></button>
+    <section role="dialog" aria-label="Search" style="position: absolute; left: calc(50% + 110px); top: 96px; width: 620px; margin-left: -310px; border: 1px solid #2C2C30; border-radius: 16px; background: #141416; box-shadow: 0 24px 64px rgba(0,0,0,0.5); overflow: hidden; animation: bcdPop .28s cubic-bezier(.16,1,.3,1) both">
+      <div style="display: flex; align-items: center; gap: 12px; padding: 16px 18px; border-bottom: 1px solid #2C2C30; font-size: 18px">pensionado<span style="margin-left: auto"><button onClick="{{ closeAll }}" style="padding: 4px 8px; border: 1px solid #2C2C30; border-radius: 6px; background: transparent; color: #A6A39D; font-size: 12px">Esc</button></span></div>
+      <button onClick="{{ goApprovals }}" style="display: flex; justify-content: space-between; width: 100%; padding: 12px 18px; border: 0; background: #1C1C1F; color: #F4F2EE; text-align: left"><strong>Reel: Visa de Pensionado, 3 mitos</strong><span style="color: #E8C468">Client step</span></button>
+      <button onClick="{{ goPulse }}" style="display: flex; justify-content: space-between; width: 100%; padding: 12px 18px; border: 0; background: transparent; color: #F4F2EE; text-align: left"><span>New Pensionado requirements</span><span style="color: #A6A39D">Pulse · Fit 94</span></button>
+      <button onClick="{{ goStudio }}" style="display: flex; justify-content: space-between; width: 100%; padding: 12px 18px; border: 0; background: transparent; color: #F4F2EE; text-align: left"><span>Create a reel about pensionado</span><span style="color: #A6A39D">Command</span></button>
+    </section>
+  </sc-if>
+
+  <sc-if value="{{ notif }}" hint-placeholder-val="{{ false }}">
+    <button onClick="{{ closeAll }}" aria-label="Close" style="position: absolute; inset: 0; width: 100%; border: 0; padding: 0; background: rgba(0,0,0,0.35); animation: bcdFade .2s ease-out both; cursor: default"></button>
+    <aside aria-label="Notifications" style="position: absolute; top: 72px; right: 24px; width: 360px; border: 1px solid #2C2C30; border-radius: 16px; background: #141416; box-shadow: 0 24px 64px rgba(0,0,0,0.5); overflow: hidden; transform-origin: top right; animation: bcdPop .26s cubic-bezier(.16,1,.3,1) both">
+      <div style="padding: 14px 18px; border-bottom: 1px solid #2C2C30; font-weight: 700">Notifications · 3 new</div>
+      <button onClick="{{ goApprovals }}" style="display: block; width: 100%; padding: 12px 18px; border: 0; background: #1C1C1F; color: #F4F2EE; text-align: left; font-size: 13px"><span style="color: #E8C468; font-weight: 700; font-size: 11px">NEEDS YOU</span><br>Client asked for changes on the Pensionado reel</button>
+      <button onClick="{{ goHome }}" style="display: block; width: 100%; padding: 12px 18px; border: 0; border-top: 1px solid #2C2C30; background: transparent; color: #F4F2EE; text-align: left; font-size: 13px"><span style="color: #F2B8A8; font-weight: 700; font-size: 11px">FAILED</span><br>AlDía’s Instagram connection expired</button>
+      <button onClick="{{ goPulse }}" style="display: block; width: 100%; padding: 12px 18px; border: 0; border-top: 1px solid #2C2C30; background: transparent; color: #F4F2EE; text-align: left; font-size: 13px"><span style="color: #A6A39D; font-weight: 700; font-size: 11px">PULSE</span><br>Pensionado news is rising fast</button>
+    </aside>
+  </sc-if>
+
+  <sc-if value="{{ approved }}" hint-placeholder-val="{{ false }}">
+    <div style="position: absolute; inset: 0; background: rgba(11,11,12,0.7); animation: bcdFade .2s ease-out both"></div>
+    <sc-if value="{{ bold }}" hint-placeholder-val="{{ false }}"><div aria-hidden="true" style="position: absolute; inset: 0; overflow: hidden; pointer-events: none"><div style="position: absolute; top: -10%; bottom: -10%; left: 0; width: 50%; background: #FF6A3D; animation: bcdWipe .8s cubic-bezier(.65,0,.35,1) both"></div></div></sc-if>
+    <div role="status" style="position: absolute; left: 50%; top: 50%; width: 400px; margin: -110px 0 0 -200px; box-sizing: border-box; padding: 28px; border-radius: 18px; background: #141416; border: 1px solid #2C2C30; display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center; animation: bcdPop .4s .25s cubic-bezier(.16,1,.3,1) both">
+      <svg aria-hidden="true" width="56" height="56" viewBox="0 0 56 56" fill="none"><circle cx="28" cy="28" r="26" stroke="#7FD1A8" stroke-width="3"/><path d="M17 29l7 7 15-16" stroke="#7FD1A8" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="48" style="animation: bcdCheck .5s .45s ease-out both"/></svg>
+      <strong style="font-size: 20px">Approved and scheduled</strong>
+      <span style="color: #A6A39D">Tue Dec 22 · 6:30 p.m. · Instagram, TikTok, Facebook</span>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{ working }}" hint-placeholder-val="{{ false }}">
+    <div style="position: absolute; inset: 0; background: rgba(11,11,12,0.7); animation: bcdFade .2s ease-out both"></div>
+    <div role="status" style="position: absolute; left: 50%; top: 50%; width: 420px; margin: -130px 0 0 -210px; box-sizing: border-box; padding: 26px; border-radius: 18px; background: #141416; border: 1px solid #2C2C30; display: flex; flex-direction: column; gap: 12px; animation: bcdPop .32s cubic-bezier(.16,1,.3,1) both">
+      <strong style="font-size: 18px">Re-cutting with AI</strong>
+      <div style="height: 6px; border-radius: 3px; background: #2C2C30; overflow: hidden"><div style="height: 100%; background: #FF6A3D; animation: bcdBar 2.8s cubic-bezier(.65,0,.35,1) both"></div></div>
+      <sc-for list="{{ steps }}" as="item" hint-placeholder-count="4"><span style="{{ item.style }}">{{ item.text }}</span></sc-for>
+    </div>
+  </sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"motion":{"editor":"enum","options":["bold","calm"],"default":"bold"},"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { screen: 'home', loaded: {}, wipeOn: false, search: false, notif: false, drawer: false, approved: false, working: false, step: 0, trans: 'slash', reelApproved: false };
+    this.timers = [];
+    this.SCHED = {
+      home: { h1: 350, h2: 600, h3: 1100, h4: 900, h5: 1500, h6: 2100 },
+      pulse: { p1: 500, p2: 800, p3: 1000, p4: 1600, p5: 2200 },
+      studio: { s1: 700, s2: 400 },
+      approvals: { a1: 500, a2: 900, a3: 1300 }
+    };
+  }
+  reduced() { try { return window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) { return false; } }
+  bold() { return (this.props.motion ?? 'bold') === 'bold' && !this.reduced(); }
+  later(fn, ms) { this.timers.push(setTimeout(fn, ms)); }
+  clear() { this.timers.forEach(clearTimeout); this.timers = []; }
+  go(screen) {
+    this.clear();
+    const bold = this.bold();
+    this.setState({ screen, loaded: {}, wipeOn: bold, search: false, notif: false, drawer: false });
+    if (bold) this.later(() => this.setState({ wipeOn: false }), 720);
+    const sched = this.SCHED[screen] || {};
+    Object.keys(sched).forEach((k) => {
+      this.later(() => this.setState({ loaded: Object.assign({}, this.state.loaded, { [k]: true }) }), sched[k] + (bold ? 260 : 0));
+    });
+  }
+  componentDidMount() { this.go('home'); }
+  componentWillUnmount() { this.clear(); }
+  approve() {
+    this.setState({ drawer: false, approved: true });
+    this.later(() => this.setState({ approved: false, reelApproved: true }), this.bold() ? 2000 : 1400);
+  }
+  recut() {
+    this.setState({ working: true, step: 0 });
+    [1, 2, 3, 4].forEach((n) => this.later(() => this.setState({ step: n }), n * 700));
+    this.later(() => this.setState({ working: false }), 3300);
+  }
+  renderVals() {
+    const s = this.state, bold = this.bold();
+    const navDef = [['home', 'Home'], ['pulse', 'Pulse'], ['studio', 'Studio'], ['approvals', 'Approvals']];
+    const navItems = navDef.map(([id, label]) => ({
+      label, go: () => this.go(id), current: s.screen === id ? 'page' : 'false',
+      style: 'display: block; width: 100%; padding: 10px; border: 0; border-radius: 8px; text-align: left; '
+        + (s.screen === id ? 'background: rgba(255,106,61,0.12); color: #F4F2EE; font-weight: 600' : 'background: transparent; color: #A6A39D')
+    }));
+    const keys = Object.values(this.SCHED).reduce((a, o) => a.concat(Object.keys(o)), []);
+    const ld = {}, sk = {};
+    keys.forEach((k) => { ld[k] = !!s.loaded[k]; sk[k] = !s.loaded[k]; });
+    const presetDef = [
+      ['slash', 'Slash wipe', 'The brand’s orange slash sweeps across. Use for openers and big reveals.'],
+      ['cut', 'Hard cut', 'Clean and fast. The default between talking-head takes.'],
+      ['zoom', 'Zoom punch', 'Pushes in on the new clip. Good to land a key line.'],
+      ['whip', 'Whip pan', 'Fast blurred slide. Energetic; use sparingly.'],
+      ['fade', 'Soft fade', 'Quiet. For serious or emotional moments.']
+    ];
+    const presets = presetDef.map(([id, name, note]) => ({
+      name, note, pick: () => this.setState({ trans: id }), pressed: s.trans === id ? 'true' : 'false',
+      style: 'display: flex; flex-direction: column; gap: 2px; width: 100%; padding: 10px 12px; border-radius: 10px; text-align: left; color: #F4F2EE; '
+        + (s.trans === id ? 'border: 2px solid #FF6A3D; background: rgba(255,106,61,0.08)' : 'border: 1px solid #2C2C30; background: transparent')
+    }));
+    const transB = { slash: 't-slash', cut: 't-cut', zoom: 't-zoom', whip: 't-whip', fade: 't-fade' }[s.trans];
+    const stepDef = ['Transcribing the new take', 'Removing silences', 'Placing B-roll', 'Captions and brand outro'];
+    const steps = stepDef.map((text, i) => ({
+      text: (s.step > i ? 'Done · ' : s.step === i ? 'Working · ' : 'Next · ') + text,
+      style: 'font-size: 13px; color: ' + (s.step > i ? '#7FD1A8' : s.step === i ? '#F4F2EE' : '#A6A39D')
+    }));
+    return {
+      navItems, ld, sk, presets, steps, bold,
+      isHome: s.screen === 'home', isPulse: s.screen === 'pulse', isStudio: s.screen === 'studio', isApprovals: s.screen === 'approvals',
+      screenClass: bold ? 'in-bold' : 'in-calm', itemClass: bold ? 'in-bold' : 'in-calm',
+      wipeOn: s.wipeOn, search: s.search, notif: s.notif, drawer: s.drawer, approved: s.approved, working: s.working,
+      transA: s.trans === 'zoom' ? 't-zoomA' : '', transB, showBand: s.trans === 'slash',
+      showReelInClient: !s.reelApproved && !!s.loaded.a2, reelApproved: s.reelApproved,
+      clientCount: s.reelApproved ? 1 : 2, schedCount: s.reelApproved ? 6 : 5,
+      openSearch: () => this.setState({ search: true, notif: false }),
+      openNotif: () => this.setState({ notif: true, search: false }),
+      openDrawer: () => this.setState({ drawer: true }),
+      closeAll: () => this.setState({ search: false, notif: false, drawer: false }),
+      approve: () => this.approve(), recut: () => this.recut(),
+      goHome: () => this.go('home'), goPulse: () => this.go('pulse'), goStudio: () => this.go('studio'), goApprovals: () => this.go('approvals')
+    };
+  }
+}
+</script>
+</body>
+</html>

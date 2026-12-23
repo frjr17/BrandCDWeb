@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Settings</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=Instrument+Serif&family=Montserrat:wght@400;600;700&family=Cormorant+Garamond:wght@500;600&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:inherit}a:hover{opacity:.85}
+a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid #FF6A3D;outline-offset:2px}
+main section,main aside,main article,main nav{box-sizing:border-box}
+.bcd-side{flex:1 1 232px;box-sizing:border-box;padding:22px 14px;border-right-width:1px;border-right-style:solid;display:flex;flex-direction:column;gap:16px}
+.bcd-links{display:flex;flex-direction:column;gap:1px}
+.bcd-group{padding:12px 10px 4px;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase}
+@media (max-width:760px){.bcd-side{flex-basis:100%;padding:12px 16px;border-right-width:0;border-bottom-width:1px;border-bottom-style:solid;gap:8px}.bcd-links{flex-direction:row;overflow-x:auto;gap:4px}.bcd-group,.bcd-switch{display:none}.bcd-top{padding:10px 16px}}
+</style>
+</helmet>
+<div style="min-height: 2500px; display: flex; flex-wrap: wrap; background: #0B0B0C; color: #F4F2EE; font-family: 'Inter Tight', Inter, system-ui, sans-serif; font-size: 14px; line-height: 1.45">
+  <nav aria-label="Main" class="bcd-side" style="border-color: #2C2C30; background: #141416">
+    <a href="Home.dc.html" style="display: block; padding: 2px 10px"><img src="/_blob/1cf1a60e13a3a4231bfa96d0c3cfe4a5" alt="Brand CD, home" style="display: block; height: 30px; width: auto"></a>
+    <button class="bcd-switch" style="display: flex; align-items: center; gap: 10px; width: 100%; padding: 10px; border: 1px solid #2C2C30; border-radius: 12px; background: #1C1C1F; color: #F4F2EE; font: inherit; text-align: left; cursor: pointer">
+      <span style="width: 32px; height: 32px; flex: none; display: grid; place-items: center; border-radius: 8px; background: #2C2C30; color: #F4F2EE; font-weight: 700; font-size: 12px; border: 1px solid #757575">ALL</span>
+      <span style="display: flex; flex-direction: column; flex: 1; min-width: 0"><span style="font-weight: 600">All brands</span><span style="font-size: 12px; color: #A6A39D">Switch brand</span></span>
+      <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="m7 10 5-5 5 5M7 14l5 5 5-5"/></svg>
+    </button>
+    <div class="bcd-links">
+      <a href="Home.dc.html" style="display: flex; align-items: center; gap: 8px; padding: 9px 10px; border-radius: 8px; color: #A6A39D; text-decoration: none; white-space: nowrap">Home</a>
+      <a href="Pulse.dc.html" style="display: flex; align-items: center; gap: 8px; padding: 9px 10px; border-radius: 8px; color: #A6A39D; text-decoration: none; white-space: nowrap">Pulse</a>
+      <span class="bcd-group" style="color: #A6A39D">Plan</span>
+      <a href="Main.dc.html" style="display: flex; align-items: center; gap: 8px; padding: 9px 10px; border-radius: 8px; color: #A6A39D; text-decoration: none; white-space: nowrap">Ideas</a>
+      <a href="Plan.dc.html" style="display: flex; align-items: center; gap: 8px; padding: 9px 10px; border-radius: 8px; color: #A6A39D; text-decoration: none; white-space: nowrap">Content plan</a>
+      <span class="bcd-group" style="color: #A6A39D">Create</span>
+      <a href="Studio.dc.html" style="display: flex; align-items: center; gap: 8px; padding: 9px 10px; border-radius: 8px; color: #A6A39D; text-decoration: none; white-space: nowrap">Studio</a>
+      <a href="Library.dc.html" style="display: flex; align-items: center; gap: 8px; padding: 9px 10px; border-radius: 8px; color: #A6A39D; text-decoration: none; white-space: nowrap">Library</a>
+      <span class="bcd-group" style="color: #A6A39D">Publish</span>
+      <a href="Approvals.dc.html" style="display: flex; align-items: center; gap: 8px; padding: 9px 10px; border-radius: 8px; color: #A6A39D; text-decoration: none; white-space: nowrap">Approvals<span style="margin-left: auto; min-width: 20px; padding: 1px 6px; border-radius: 999px; background: #1C1C1F; color: #F4F2EE; font-size: 11px; font-weight: 700; text-align: center">4</span></a>
+      <a href="Calendar.dc.html" style="display: flex; align-items: center; gap: 8px; padding: 9px 10px; border-radius: 8px; color: #A6A39D; text-decoration: none; white-space: nowrap">Calendar</a>
+      <span class="bcd-group" style="color: #A6A39D">Engage</span>
+      <a href="Inbox.dc.html" style="display: flex; align-items: center; gap: 8px; padding: 9px 10px; border-radius: 8px; color: #A6A39D; text-decoration: none; white-space: nowrap">Inbox<span style="margin-left: auto; min-width: 20px; padding: 1px 6px; border-radius: 999px; background: #1C1C1F; color: #F4F2EE; font-size: 11px; font-weight: 700; text-align: center">18</span></a>
+      <span class="bcd-group" style="color: #A6A39D">Measure</span>
+      <a href="Insights.dc.html" style="display: flex; align-items: center; gap: 8px; padding: 9px 10px; border-radius: 8px; color: #A6A39D; text-decoration: none; white-space: nowrap">Insights</a>
+      <a href="Reports.dc.html" style="display: flex; align-items: center; gap: 8px; padding: 9px 10px; border-radius: 8px; color: #A6A39D; text-decoration: none; white-space: nowrap">Reports</a>
+      <span class="bcd-group" style="color: #A6A39D">Brand</span>
+      <a href="BrandKit.dc.html" style="display: flex; align-items: center; gap: 8px; padding: 9px 10px; border-radius: 8px; color: #A6A39D; text-decoration: none; white-space: nowrap">Brand kit</a>
+      <a href="Settings.dc.html" aria-current="page" style="display: flex; align-items: center; gap: 8px; padding: 9px 10px; border-radius: 8px; background: rgba(255,106,61,0.12); color: #F4F2EE; text-decoration: none; font-weight: 600; white-space: nowrap">Settings</a>
+    </div>
+  </nav>
+  <div style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column">
+  <div class="bcd-top" style="display: flex; flex-wrap: wrap; gap: 12px; align-items: center; padding: 14px 36px; border-bottom: 1px solid #2C2C30">
+    <a href="Search.dc.html" style="flex: 1 1 260px; max-width: 540px; display: flex; align-items: center; gap: 10px; padding: 10px 14px; border: 1px solid #2C2C30; border-radius: 10px; background: #141416; color: #A6A39D; text-decoration: none; font-size: 14px">
+      <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+      <span style="flex: 1">Search posts, ideas, assets, people…</span>
+      <span style="padding: 2px 6px; border: 1px solid #2C2C30; border-radius: 6px; font-size: 11px">Ctrl K</span>
+    </a>
+    <span style="margin-left: auto; display: flex; gap: 8px; align-items: center">
+      <a href="Studio.dc.html" style="display: flex; align-items: center; gap: 8px; height: 44px; box-sizing: border-box; padding: 0 16px; border-radius: 12px; background: #FF6A3D; color: #0B0B0C; font-weight: 600; text-decoration: none"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 5v14M5 12h14"/></svg>Create</a>
+      <a href="Search.dc.html" aria-label="Notifications, 5 unread" style="position: relative; width: 44px; height: 44px; display: grid; place-items: center; border: 1px solid #2C2C30; border-radius: 12px; color: #F4F2EE"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4zM10 20a2 2 0 0 0 4 0"/></svg><span style="position: absolute; top: 6px; right: 6px; min-width: 16px; height: 16px; padding: 0 4px; box-sizing: border-box; border-radius: 999px; background: #FF6A3D; color: #0B0B0C; font-size: 10px; font-weight: 700; display: grid; place-items: center">5</span></a>
+      <a href="Settings.dc.html" aria-label="Help and shortcuts" style="width: 44px; height: 44px; display: grid; place-items: center; border: 1px solid #2C2C30; border-radius: 12px; color: #F4F2EE; text-decoration: none; font-weight: 700">?</a>
+      <a href="Settings.dc.html" aria-label="Your account" style="width: 44px; height: 44px; display: grid; place-items: center; border-radius: 50%; background: #1C1C1F; border: 1px solid #2C2C30; color: #F4F2EE; text-decoration: none; font-size: 13px; font-weight: 700">HD</a>
+    </span>
+  </div>
+  <main style="flex: 1; min-width: 0; box-sizing: border-box; padding: 28px 36px 40px; display: flex; flex-direction: column; gap: 22px">
+    <header style="display: flex; flex-direction: column; gap: 6px">
+      <span style="font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: #A6A39D">adrien() agency workspace · Settings</span>
+      <h1 style="margin: 0; font-family: 'Instrument Serif', Georgia, serif; font-weight: 400; font-size: 40px; line-height: 1.05">Settings</h1>
+    </header>
+
+    <div style="display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start">
+      <nav aria-label="Settings sections" style="flex: 1 1 200px; min-width: 0; display: flex; flex-direction: column; gap: 2px; font-size: 14px">
+        <a href="#accounts" style="padding: 9px 10px; border-radius: 8px; background: #1C1C1F; font-weight: 600; text-decoration: none">Connected accounts</a>
+        <a href="#team" style="padding: 9px 10px; color: #A6A39D; text-decoration: none">Team and permissions</a>
+        <a href="#steps" style="padding: 9px 10px; color: #A6A39D; text-decoration: none">Approval steps</a>
+        <a href="#ai" style="padding: 9px 10px; color: #A6A39D; text-decoration: none">AI, labels and consent</a>
+        <a href="#privacy" style="padding: 9px 10px; color: #A6A39D; text-decoration: none">Privacy and data</a>
+        <a href="#notify" style="padding: 9px 10px; color: #A6A39D; text-decoration: none">Notifications</a>
+        <a href="#integrations" style="padding: 9px 10px; color: #A6A39D; text-decoration: none">Integrations</a>
+        <a href="#billing" style="padding: 9px 10px; color: #A6A39D; text-decoration: none">Plan, billing and AI usage</a>
+        <a href="#whitelabel" style="padding: 9px 10px; color: #A6A39D; text-decoration: none">Client portal and white-label</a>
+        <a href="#shortcuts" style="padding: 9px 10px; color: #A6A39D; text-decoration: none">Keyboard shortcuts</a>
+      </nav>
+
+      <div style="flex: 4 1 600px; min-width: 0; display: flex; flex-direction: column; gap: 20px; font-size: 14px">
+
+        <section id="accounts" aria-label="Connected accounts" style="padding: 20px; border: 1px solid #2C2C30; border-radius: 12px; background: #141416; display: flex; flex-direction: column; gap: 10px">
+          <h2 style="margin: 0; font-size: 18px">Connected accounts</h2>
+          <div style="display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; padding: 10px 0; border-top: 1px solid #2C2C30"><strong style="flex: 1 1 220px">Legality · Instagram Business</strong><span style="color: #7FD1A8">Connected · publishing, comments, insights</span></div>
+          <div style="display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; padding: 10px 0; border-top: 1px solid #2C2C30"><strong style="flex: 1 1 220px">Legality · TikTok</strong><span style="color: #7FD1A8">Connected</span></div>
+          <div style="display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; padding: 10px 0; border-top: 1px solid #2C2C30"><strong style="flex: 1 1 220px">Legality · LinkedIn page</strong><span style="color: #7FD1A8">Connected</span></div>
+          <div style="display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; padding: 10px 0; border-top: 1px solid #2C2C30"><strong style="flex: 1 1 220px">AlDía · Instagram</strong><span style="color: #F2B8A8">Expired · 2 posts on hold</span><button style="margin-left: auto; padding: 8px 12px; border: 0; border-radius: 8px; background: #F4F2EE; color: #0B0B0C; font: inherit; font-weight: 600; cursor: pointer">Reconnect</button></div>
+          <button style="align-self: flex-start; padding: 9px 14px; border: 1px dashed #4a4a50; border-radius: 8px; background: transparent; color: #A6A39D; font: inherit; cursor: pointer">+ Connect an account</button>
+        </section>
+
+        <section id="team" aria-label="Team and permissions" style="padding: 20px; border: 1px solid #2C2C30; border-radius: 12px; background: #141416; display: flex; flex-direction: column; gap: 10px">
+          <div style="display: flex; justify-content: space-between; align-items: center"><h2 style="margin: 0; font-size: 18px">Team and permissions</h2><button style="padding: 8px 12px; border: 1px solid #2C2C30; border-radius: 8px; background: transparent; color: #F4F2EE; font: inherit; font-weight: 600; cursor: pointer">Invite</button></div>
+          <div style="overflow-x: auto"><table style="width: 100%; min-width: 560px; border-collapse: collapse; font-size: 13px">
+            <thead><tr style="color: #A6A39D; text-align: left"><th style="padding: 8px 0; font-weight: 500">Can…</th><th style="font-weight: 500">Owner</th><th style="font-weight: 500">Editor</th><th style="font-weight: 500">Attorney / reviewer</th><th style="font-weight: 500">Client approver</th></tr></thead>
+            <tbody>
+              <tr style="border-top: 1px solid #2C2C30"><td style="padding: 9px 0">Create and edit posts</td><td>Yes</td><td>Yes</td><td>No</td><td>No</td></tr>
+              <tr style="border-top: 1px solid #2C2C30"><td style="padding: 9px 0">Approve a step</td><td>Yes</td><td>Internal only</td><td>Attorney step</td><td>Client step</td></tr>
+              <tr style="border-top: 1px solid #2C2C30"><td style="padding: 9px 0">Publish without approval</td><td>Yes, logged</td><td>No</td><td>No</td><td>No</td></tr>
+              <tr style="border-top: 1px solid #2C2C30"><td style="padding: 9px 0">Reply in Inbox</td><td>Yes</td><td>Yes</td><td>No</td><td>Optional</td></tr>
+              <tr style="border-top: 1px solid #2C2C30"><td style="padding: 9px 0">See billing and reports</td><td>Yes</td><td>Reports</td><td>No</td><td>Their reports</td></tr>
+            </tbody>
+          </table></div>
+        </section>
+
+        <section id="steps" aria-label="Approval steps" style="padding: 20px; border: 1px solid #2C2C30; border-radius: 12px; background: #141416; display: flex; flex-direction: column; gap: 10px">
+          <h2 style="margin: 0; font-size: 18px">Approval steps · Legality Panamá</h2>
+          <ol style="margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 6px">
+            <li>Internal review by an Editor or Owner</li>
+            <li>Attorney check, only when the AI finds a legal claim</li>
+            <li>Client approves on their phone</li>
+          </ol>
+          <span style="color: #A6A39D">Remind after 24 h · Escalate to Owner after 48 h · Posts that miss approval are held, never published.</span>
+        </section>
+
+        <section id="ai" aria-label="AI, labels and consent" style="padding: 20px; border: 1px solid #2C2C30; border-radius: 12px; background: #141416; display: flex; flex-direction: column; gap: 10px">
+          <h2 style="margin: 0; font-size: 18px">AI, labels and consent</h2>
+          <label style="display: flex; gap: 12px; align-items: center"><input type="checkbox" checked style="width: 18px; height: 18px; accent-color: #FF6A3D">Add “Made with AI” labels where each network asks for them</label>
+          <label style="display: flex; gap: 12px; align-items: center"><input type="checkbox" checked style="width: 18px; height: 18px; accent-color: #FF6A3D">Add content credentials to AI-edited images and video</label>
+          <label style="display: flex; gap: 12px; align-items: center"><input type="checkbox" checked style="width: 18px; height: 18px; accent-color: #FF6A3D">Never publish AI replies in Inbox without a person sending them</label>
+          <div style="display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; padding: 12px; border-radius: 10px; background: #1C1C1F"><span style="flex: 1 1 280px"><strong>People on camera</strong><br><span style="color: #A6A39D">Signed consent to use their face and voice in AI edits: 2 people for Legality. Consent can be withdrawn at any time.</span></span><button style="padding: 8px 12px; border: 1px solid #2C2C30; border-radius: 8px; background: transparent; color: #F4F2EE; font: inherit; font-weight: 600; cursor: pointer">Manage consents</button></div>
+        </section>
+
+        <section id="privacy" aria-label="Privacy and data" style="padding: 20px; border: 1px solid #2C2C30; border-radius: 12px; background: #141416; display: flex; flex-direction: column; gap: 10px">
+          <h2 style="margin: 0; font-size: 18px">Privacy and data</h2>
+          <span style="color: #A6A39D">Inbox messages and contacts are personal data under Panama’s Ley 81 of 2019.</span>
+          <span style="display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap"><span>Keep Inbox messages for</span><strong>24 months, then delete</strong></span>
+          <span style="display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap"><span>Requests from people about their data</span><strong>0 open</strong></span>
+          <div style="display: flex; gap: 10px; flex-wrap: wrap">
+            <button style="padding: 9px 14px; border: 1px solid #2C2C30; border-radius: 8px; background: transparent; color: #F4F2EE; font: inherit; font-weight: 600; cursor: pointer">Export a brand’s data</button>
+            <button style="padding: 9px 14px; border: 1px solid #5a2a1c; border-radius: 8px; background: transparent; color: #F2B8A8; font: inherit; font-weight: 600; cursor: pointer">Delete a brand’s data…</button>
+          </div>
+        </section>
+
+        <section id="notify" aria-label="Notifications" style="padding: 20px; border: 1px solid #2C2C30; border-radius: 12px; background: #141416; display: flex; flex-direction: column; gap: 8px">
+          <h2 style="margin: 0; font-size: 18px">Notifications</h2>
+          <span style="display: flex; justify-content: space-between; gap: 8px"><span>A client comments or approves</span><strong>App + email</strong></span>
+          <span style="display: flex; justify-content: space-between; gap: 8px"><span>A post fails to publish</span><strong>App + email + phone</strong></span>
+          <span style="display: flex; justify-content: space-between; gap: 8px"><span>Possible client in Inbox</span><strong>App + phone</strong></span>
+          <span style="display: flex; justify-content: space-between; gap: 8px"><span>Pulse: fit 80+ and rising fast</span><strong>App</strong></span>
+          <span style="display: flex; justify-content: space-between; gap: 8px"><span>Quiet hours</span><strong>9 p.m. – 7 a.m.</strong></span>
+        </section>
+
+        <section id="integrations" aria-label="Integrations" style="padding: 20px; border: 1px solid #2C2C30; border-radius: 12px; background: #141416; display: flex; flex-direction: column; gap: 8px">
+          <h2 style="margin: 0; font-size: 18px">Integrations</h2>
+          <span style="display: flex; justify-content: space-between; gap: 8px"><span>Canva · open designs and templates</span><strong style="color: #7FD1A8">Connected</strong></span>
+          <span style="display: flex; justify-content: space-between; gap: 8px"><span>Google Drive · import footage</span><strong style="color: #7FD1A8">Connected</strong></span>
+          <span style="display: flex; justify-content: space-between; gap: 8px"><span>WhatsApp Business · hand off leads</span><strong>Connect</strong></span>
+          <span style="display: flex; justify-content: space-between; gap: 8px"><span>Slack · approval alerts for the team</span><strong>Connect</strong></span>
+          <span style="display: flex; justify-content: space-between; gap: 8px"><span>Public API and webhooks</span><strong>Create key</strong></span>
+        </section>
+
+        <section id="billing" aria-label="Plan, billing and AI usage" style="padding: 20px; border: 1px solid #2C2C30; border-radius: 12px; background: #141416; display: flex; flex-direction: column; gap: 10px">
+          <h2 style="margin: 0; font-size: 18px">Plan, billing and AI usage</h2>
+          <span style="display: flex; justify-content: space-between; gap: 8px"><span>Plan</span><strong>[PLAN NAME] · 3 of [N] brands</strong></span>
+          <span>AI usage this month</span>
+          <div style="height: 8px; border-radius: 4px; background: #2C2C30; overflow: hidden"><span style="display: block; width: 25%; height: 100%; background: #F4F2EE"></span></div>
+          <span style="color: #A6A39D">Video edits use the most. Usage per brand is in the monthly invoice, so you can bill each client.</span>
+        </section>
+
+        <section id="whitelabel" aria-label="Client portal and white-label" style="padding: 20px; border: 1px solid #2C2C30; border-radius: 12px; background: #141416; display: flex; flex-direction: column; gap: 8px">
+          <h2 style="margin: 0; font-size: 18px">Client portal and white-label</h2>
+          <span style="display: flex; justify-content: space-between; gap: 8px"><span>Approval links and reports show</span><strong>Your agency’s logo</strong></span>
+          <span style="display: flex; justify-content: space-between; gap: 8px"><span>Portal address</span><strong>[clients.your-agency.com]</strong></span>
+        </section>
+
+        <section id="shortcuts" aria-label="Keyboard shortcuts" style="padding: 20px; border: 1px solid #2C2C30; border-radius: 12px; background: #141416; display: flex; flex-direction: column; gap: 8px">
+          <h2 style="margin: 0; font-size: 18px">Keyboard shortcuts</h2>
+          <span style="display: flex; justify-content: space-between"><span>Search and commands</span><strong>Ctrl K</strong></span>
+          <span style="display: flex; justify-content: space-between"><span>New post</span><strong>C</strong></span>
+          <span style="display: flex; justify-content: space-between"><span>Approve selected post</span><strong>A</strong></span>
+          <span style="display: flex; justify-content: space-between"><span>Play / pause in Studio</span><strong>Space</strong></span>
+        </section>
+      </div>
+    </div>
+
+  </main>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":2500}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {};
+  }
+}
+</script>
+</body>
+</html>

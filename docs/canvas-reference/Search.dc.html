@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Search, commands and notifications</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:inherit}
+</style>
+</helmet>
+<div style="position: relative; width: 1440px; height: 900px; overflow: hidden; background: #0B0B0C; color: #F4F2EE; font-family: 'Inter Tight', Inter, sans-serif; font-size: 14px; line-height: 1.45">
+  <div aria-hidden="true" style="position: absolute; inset: 0; background: rgba(0,0,0,0.55)"></div>
+
+  <section role="dialog" aria-label="Search and commands" style="position: absolute; left: 230px; top: 90px; width: 640px; border: 1px solid #2C2C30; border-radius: 16px; background: #141416; box-shadow: 0 24px 64px rgba(0,0,0,0.5); display: flex; flex-direction: column; overflow: hidden">
+    <div style="display: flex; align-items: center; gap: 12px; padding: 16px 18px; border-bottom: 1px solid #2C2C30">
+      <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#A6A39D" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+      <label for="q" style="position: absolute; left: -9999px">Search</label>
+      <input id="q" value="pensionado" style="flex: 1; border: 0; background: transparent; color: #F4F2EE; font: inherit; font-size: 18px; outline: none">
+      <span style="padding: 2px 6px; border: 1px solid #2C2C30; border-radius: 6px; font-size: 11px; color: #A6A39D">Esc</span>
+    </div>
+    <div style="display: flex; gap: 6px; padding: 10px 18px; border-bottom: 1px solid #2C2C30; font-size: 12px">
+      <span style="padding: 5px 10px; border-radius: 999px; background: #F4F2EE; color: #0B0B0C; font-weight: 700">All brands</span><span style="padding: 5px 10px; border-radius: 999px; border: 1px solid #2C2C30; color: #A6A39D">Posts</span><span style="padding: 5px 10px; border-radius: 999px; border: 1px solid #2C2C30; color: #A6A39D">Ideas</span><span style="padding: 5px 10px; border-radius: 999px; border: 1px solid #2C2C30; color: #A6A39D">Library</span><span style="padding: 5px 10px; border-radius: 999px; border: 1px solid #2C2C30; color: #A6A39D">Inbox</span>
+    </div>
+    <div style="display: flex; flex-direction: column; padding: 8px 0">
+      <span style="padding: 8px 18px 4px; font-size: 11px; font-weight: 700; letter-spacing: 0.1em; color: #A6A39D">POSTS</span>
+      <a href="Approvals.dc.html" style="display: flex; justify-content: space-between; gap: 12px; padding: 10px 18px; background: #1C1C1F; text-decoration: none"><span><strong>Reel: Visa de Pensionado, 3 mitos</strong> <span style="color: #A6A39D">· Legality</span></span><span style="color: #E8C468">Client · changes asked</span></a>
+      <a href="Calendar.dc.html" style="display: flex; justify-content: space-between; gap: 12px; padding: 10px 18px; text-decoration: none"><span><strong>Carousel: Mito / Realidad</strong> <span style="color: #A6A39D">· Legality</span></span><span style="color: #A6A39D">Attorney check</span></a>
+      <span style="padding: 12px 18px 4px; font-size: 11px; font-weight: 700; letter-spacing: 0.1em; color: #A6A39D">INBOX</span>
+      <a href="Inbox.dc.html" style="display: flex; justify-content: space-between; gap: 12px; padding: 10px 18px; text-decoration: none"><span>“¿Cuánto cuesta el trámite de <strong>pensionado</strong>?” <span style="color: #A6A39D">· @maria.retiro</span></span><span style="color: #A6A39D">12 min</span></a>
+      <span style="padding: 12px 18px 4px; font-size: 11px; font-weight: 700; letter-spacing: 0.1em; color: #A6A39D">PULSE</span>
+      <a href="Pulse.dc.html" style="display: flex; justify-content: space-between; gap: 12px; padding: 10px 18px; text-decoration: none"><span>New <strong>Pensionado</strong> requirements under discussion</span><span style="color: #A6A39D">Fit 94</span></a>
+      <span style="padding: 12px 18px 4px; font-size: 11px; font-weight: 700; letter-spacing: 0.1em; color: #A6A39D">COMMANDS</span>
+      <a href="Studio.dc.html" style="display: flex; justify-content: space-between; gap: 12px; padding: 10px 18px; text-decoration: none"><span>Create a reel about <strong>pensionado</strong></span><span style="color: #A6A39D">C</span></a>
+      <a href="Home.dc.html" style="display: flex; justify-content: space-between; gap: 12px; padding: 10px 18px; text-decoration: none"><span>Switch brand…</span><span style="color: #A6A39D">B</span></a>
+    </div>
+    <div style="display: flex; gap: 16px; padding: 10px 18px; border-top: 1px solid #2C2C30; font-size: 12px; color: #A6A39D"><span>↑↓ to move</span><span>Enter to open</span><span>Tab to filter</span></div>
+  </section>
+
+  <aside aria-label="Notifications" style="position: absolute; right: 24px; top: 24px; bottom: 24px; width: 380px; border: 1px solid #2C2C30; border-radius: 16px; background: #141416; box-shadow: 0 24px 64px rgba(0,0,0,0.5); display: flex; flex-direction: column; overflow: hidden">
+    <div style="display: flex; justify-content: space-between; align-items: center; padding: 16px 18px; border-bottom: 1px solid #2C2C30"><h2 style="margin: 0; font-size: 17px">Notifications · 5 new</h2><button style="padding: 8px 10px; border: 0; background: transparent; color: #A6A39D; font: inherit; font-size: 13px; cursor: pointer">Mark all read</button></div>
+    <div style="display: flex; gap: 6px; padding: 10px 18px; font-size: 12px"><span style="padding: 5px 10px; border-radius: 999px; background: #F4F2EE; color: #0B0B0C; font-weight: 700">All</span><span style="padding: 5px 10px; border-radius: 999px; border: 1px solid #2C2C30; color: #A6A39D">Needs me · 3</span><span style="padding: 5px 10px; border-radius: 999px; border: 1px solid #2C2C30; color: #A6A39D">Mentions</span></div>
+    <div style="display: flex; flex-direction: column; font-size: 13px">
+      <a href="Approvals.dc.html" style="display: flex; flex-direction: column; gap: 3px; padding: 12px 18px; border-top: 1px solid #2C2C30; text-decoration: none; background: #1C1C1F"><span style="font-size: 11px; font-weight: 700; color: #E8C468">NEEDS YOU · 12 MIN</span><span>Legality client asked for changes on the Pensionado reel at 0:12</span></a>
+      <a href="Settings.dc.html" style="display: flex; flex-direction: column; gap: 3px; padding: 12px 18px; border-top: 1px solid #2C2C30; text-decoration: none; background: #1C1C1F"><span style="font-size: 11px; font-weight: 700; color: #F2B8A8">FAILED · 1 H</span><span>AlDía’s Instagram connection expired. 2 posts are on hold.</span></a>
+      <a href="Approvals.dc.html" style="display: flex; flex-direction: column; gap: 3px; padding: 12px 18px; border-top: 1px solid #2C2C30; text-decoration: none; background: #1C1C1F"><span style="font-size: 11px; font-weight: 700; color: #E8C468">OVERDUE · 2 H</span><span>Attorney check on “Mito / Realidad” is 26 hours late</span></a>
+      <a href="Inbox.dc.html" style="display: flex; flex-direction: column; gap: 3px; padding: 12px 18px; border-top: 1px solid #2C2C30; text-decoration: none"><span style="font-size: 11px; font-weight: 700; color: #A6A39D">POSSIBLE CLIENT · 12 MIN</span><span>@maria.retiro asked about costs on Instagram</span></a>
+      <a href="Pulse.dc.html" style="display: flex; flex-direction: column; gap: 3px; padding: 12px 18px; border-top: 1px solid #2C2C30; text-decoration: none"><span style="font-size: 11px; font-weight: 700; color: #A6A39D">PULSE · 3 H</span><span>Pensionado news is rising fast and fits Legality (94)</span></a>
+      <a href="Reports.dc.html" style="display: flex; flex-direction: column; gap: 3px; padding: 12px 18px; border-top: 1px solid #2C2C30; text-decoration: none"><span style="font-size: 11px; font-weight: 700; color: #A6A39D">DONE · YESTERDAY</span><span>November report sent to the Legality client</span></a>
+    </div>
+    <a href="Settings.dc.html#notify" style="margin-top: auto; padding: 14px 18px; border-top: 1px solid #2C2C30; font-size: 13px; color: #A6A39D">Notification settings</a>
+  </aside>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {};
+  }
+}
+</script>
+</body>
+</html>
