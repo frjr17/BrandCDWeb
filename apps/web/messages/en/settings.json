@@ -1,0 +1,113 @@
+{
+  "kicker": "Workspace · All brands",
+  "title": "Settings",
+  "jump": "Settings sections",
+  "nav": {
+    "accounts": "Connected accounts",
+    "team": "Team and permissions",
+    "approval": "Approval steps",
+    "ai": "AI labels and consent",
+    "privacy": "Privacy and data (Ley 81)",
+    "notify": "Notifications",
+    "integrations": "Integrations",
+    "plan": "Plan, billing and AI usage",
+    "portal": "Client portal",
+    "shortcuts": "Keyboard shortcuts",
+    "motion": "Motion"
+  },
+  "state": {
+    "connected": "Connected",
+    "expired": "Sign-in expired",
+    "off": "Not connected"
+  },
+  "reconnect": "Reconnect",
+  "connect": "Connect",
+  "matrixCaption": "What each role can do. Approvers only approve; staff never approve for the client.",
+  "permission": "Permission",
+  "roles": {
+    "owner": "Owner",
+    "editor": "Editor",
+    "approver": "Approver"
+  },
+  "perms": {
+    "create": "Create and edit posts",
+    "publish": "Schedule and publish approved posts",
+    "approve": "Approve or request changes",
+    "billing": "Plan and billing",
+    "team": "Invite and remove people"
+  },
+  "yes": "Yes",
+  "no": "No",
+  "approvalBody": "Choose which steps a post goes through before it can be scheduled.",
+  "steps": {
+    "internal": "Internal review by the team",
+    "check": "Ask Approver to check (a claim that needs review)",
+    "client": "Client approval by phone link"
+  },
+  "approvalRule": "Nothing is published without a current approval, whatever is switched on here.",
+  "aiLabel": "Add the \"Made with AI\" label when a network asks for it",
+  "aiConsent": "Ask for written consent before the AI uses someone's face or voice",
+  "privacyBody": "Personal data follows Panama's Ley 81 of 2019: people can ask to see, correct or delete their data.",
+  "retention": "Keep raw footage",
+  "retentionValue": "12 months, then delete",
+  "location": "Where data lives",
+  "locationValue": "Set when storage is connected",
+  "exportData": "Export all data",
+  "deleteData": "Delete a person's data",
+  "notify": {
+    "approvals": "A post needs me or the client asked for changes",
+    "expired": "A network sign-in expired",
+    "trends": "A trend rising fast fits a brand",
+    "digest": "Weekly email summary"
+  },
+  "integrations": {
+    "drive": {
+      "name": "Google Drive",
+      "body": "Bring footage and photos into the Library."
+    },
+    "whatsapp": {
+      "name": "WhatsApp",
+      "body": "Send approval links and reminders to clients."
+    },
+    "slack": {
+      "name": "Slack",
+      "body": "Post approvals and alerts in a channel."
+    },
+    "api": {
+      "name": "API and webhooks",
+      "body": "Send events to your own tools."
+    }
+  },
+  "planName": "Plan",
+  "planValue": "Agency · sample",
+  "brands": "Brands",
+  "brandsValue": "{count, plural, one {# brand} other {# brands}}",
+  "aiUsage": "AI this month",
+  "aiUsageValue": "[#] of [#] edits used",
+  "manageBilling": "Manage billing",
+  "portalBody": "Clients approve and read reports on a page with their agency's name and logo, not Brand CD's.",
+  "domain": "Address",
+  "domainValue": "[your-agency].example.com",
+  "logo": "Logo",
+  "logoValue": "Your agency's logo",
+  "keys": {
+    "search": "Search everything",
+    "create": "Create a post",
+    "approvals": "Go to Approvals",
+    "calendar": "Go to Calendar",
+    "close": "Close a panel or menu"
+  },
+  "motionBody": "How much the app moves when screens change and big moments happen.",
+  "motion": {
+    "bold": "Bold",
+    "calm": "Calm"
+  },
+  "motionReduced": "If your device asks for reduced motion, animations stay off either way.",
+  "notes": {
+    "reconnect": "Reconnecting opens the network's sign-in once real accounts are connected.",
+    "export": "The export arrives by email as a ZIP once storage is connected.",
+    "delete": "Deleting a person's data asks for confirmation and runs on the server.",
+    "integration": "This integration is a sample for now.",
+    "billing": "Billing opens once the plan is live."
+  }
+}

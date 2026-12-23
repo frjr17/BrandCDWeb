@@ -1,0 +1,113 @@
+{
+  "kicker": "Espacio de trabajo · Todas las marcas",
+  "title": "Ajustes",
+  "jump": "Secciones de ajustes",
+  "nav": {
+    "accounts": "Cuentas conectadas",
+    "team": "Equipo y permisos",
+    "approval": "Pasos de aprobación",
+    "ai": "Etiquetas de IA y consentimiento",
+    "privacy": "Privacidad y datos (Ley 81)",
+    "notify": "Notificaciones",
+    "integrations": "Integraciones",
+    "plan": "Plan, facturación y uso de IA",
+    "portal": "Portal del cliente",
+    "shortcuts": "Atajos de teclado",
+    "motion": "Movimiento"
+  },
+  "state": {
+    "connected": "Conectada",
+    "expired": "Sesión vencida",
+    "off": "Sin conectar"
+  },
+  "reconnect": "Volver a conectar",
+  "connect": "Conectar",
+  "matrixCaption": "Lo que puede hacer cada rol. Quien aprueba solo aprueba; el equipo nunca aprueba por el cliente.",
+  "permission": "Permiso",
+  "roles": {
+    "owner": "Dueño",
+    "editor": "Editor",
+    "approver": "Aprobador"
+  },
+  "perms": {
+    "create": "Crear y editar publicaciones",
+    "publish": "Programar y publicar lo aprobado",
+    "approve": "Aprobar o pedir cambios",
+    "billing": "Plan y facturación",
+    "team": "Invitar y quitar personas"
+  },
+  "yes": "Sí",
+  "no": "No",
+  "approvalBody": "Elige por qué pasos pasa una publicación antes de poder programarse.",
+  "steps": {
+    "internal": "Revisión interna del equipo",
+    "check": "Pedir al Aprobador que revise (afirmación que requiere revisión)",
+    "client": "Aprobación del cliente por enlace al teléfono"
+  },
+  "approvalRule": "Nada se publica sin una aprobación vigente, sin importar lo que esté activado aquí.",
+  "aiLabel": "Agregar la etiqueta \"Hecho con IA\" cuando la red lo pida",
+  "aiConsent": "Pedir consentimiento por escrito antes de que la IA use el rostro o la voz de alguien",
+  "privacyBody": "Los datos personales siguen la Ley 81 de 2019 de Panamá: las personas pueden pedir ver, corregir o borrar sus datos.",
+  "retention": "Guardar el material sin editar",
+  "retentionValue": "12 meses, luego se borra",
+  "location": "Dónde se guardan los datos",
+  "locationValue": "Se define al conectar el almacenamiento",
+  "exportData": "Exportar todos los datos",
+  "deleteData": "Borrar los datos de una persona",
+  "notify": {
+    "approvals": "Una publicación me necesita o el cliente pidió cambios",
+    "expired": "Venció la sesión de una red",
+    "trends": "Una tendencia que sube rápido encaja con una marca",
+    "digest": "Resumen semanal por correo"
+  },
+  "integrations": {
+    "drive": {
+      "name": "Google Drive",
+      "body": "Trae material y fotos a la Biblioteca."
+    },
+    "whatsapp": {
+      "name": "WhatsApp",
+      "body": "Envía enlaces de aprobación y recordatorios a clientes."
+    },
+    "slack": {
+      "name": "Slack",
+      "body": "Publica aprobaciones y alertas en un canal."
+    },
+    "api": {
+      "name": "API y webhooks",
+      "body": "Envía eventos a tus propias herramientas."
+    }
+  },
+  "planName": "Plan",
+  "planValue": "Agencia · ejemplo",
+  "brands": "Marcas",
+  "brandsValue": "{count, plural, one {# marca} other {# marcas}}",
+  "aiUsage": "IA este mes",
+  "aiUsageValue": "[#] de [#] ediciones usadas",
+  "manageBilling": "Gestionar facturación",
+  "portalBody": "Los clientes aprueban y leen informes en una página con el nombre y el logo de su agencia, no los de Brand CD.",
+  "domain": "Dirección",
+  "domainValue": "[tu-agencia].example.com",
+  "logo": "Logo",
+  "logoValue": "El logo de tu agencia",
+  "keys": {
+    "search": "Buscar en todo",
+    "create": "Crear una publicación",
+    "approvals": "Ir a Aprobaciones",
+    "calendar": "Ir al Calendario",
+    "close": "Cerrar un panel o menú"
+  },
+  "motionBody": "Cuánto se mueve la app al cambiar de pantalla y en los momentos importantes.",
+  "motion": {
+    "bold": "Intenso",
+    "calm": "Tranquilo"
+  },
+  "motionReduced": "Si tu dispositivo pide reducir el movimiento, las animaciones quedan apagadas de todos modos.",
+  "notes": {
+    "reconnect": "Volver a conectar abre el inicio de sesión de la red cuando haya cuentas reales.",
+    "export": "La exportación llega por correo como ZIP cuando el almacenamiento esté conectado.",
+    "delete": "Borrar los datos de una persona pide confirmación y se hace en el servidor.",
+    "integration": "Esta integración es de ejemplo por ahora.",
+    "billing": "La facturación se abre cuando el plan esté activo."
+  }
+}
