@@ -75,5 +75,7 @@
       "Carousel: how to prepare your file, step by step"
     ]
   },
-  "exportPdf": "Exportar PDF"
+  "exportPdf": "Exportar PDF",
+  "toReports": "Crear informe para el cliente",
+  "compared": "Los cambios se comparan con los {days} días anteriores."
 }

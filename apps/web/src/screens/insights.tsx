@@ -73,8 +73,10 @@ export function InsightsScreen() {
         </div>
         <Button onClick={exportCsv}>{t("export")}</Button>
         <Button onClick={() => window.print()}>{t("exportPdf")}</Button>
+        <LinkButton href={`/b/${brand.id}/reports`}>{t("toReports")}</LinkButton>
       </PageHeader>
-      <p aria-live="polite" className="m-0 -mt-3 text-sm text-ok">{status}</p>
+      <p className="m-0 -mt-3 text-xs text-muted">{t("compared", { days: range })}</p>
+      <p aria-live="polite" className="m-0 -mt-3 text-sm text-ok empty:hidden">{status}</p>
 
       <section aria-label={t("stats")} className="flex flex-wrap gap-3.5">
         {kpis.map((k) => (
