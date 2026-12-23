@@ -132,5 +132,17 @@
     "Sample AI idea: myth of the month"
   ],
   "aiProposalsReady": "Proposals ready. We checked each one against the brand rules.",
-  "needsFix": "Breaks a brand rule"
+  "needsFix": "Breaks a brand rule",
+  "viewLabel": "View",
+  "views": {
+    "list": "List",
+    "board": "Board"
+  },
+  "status": {
+    "new": "New",
+    "proposed": "Proposals ready",
+    "in_production": "In production"
+  },
+  "noOwner": "No owner",
+  "due": "Due {date}"
 }

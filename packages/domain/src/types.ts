@@ -27,7 +27,10 @@ export type Brand = {
 export type Member = { id: string; name: string; role: Role; brandIds: string[] | "all" };
 
 export type IdeaSource = "you" | "ai-client-questions" | "ai-evergreen" | "ai-pulse" | "ai-insights";
-export type Idea = { id: string; brandId: string; title: string; source: IdeaSource; note: string; saved?: boolean };
+export type IdeaStatus = "new" | "proposed" | "in_production";
+export type Idea = { id: string; brandId: string; title: string; source: IdeaSource; note: string; saved?: boolean;
+  /** Workflow fields shown in Ideas (list and board). Optional: older ideas have none and count as "new". */
+  status?: IdeaStatus; ownerId?: string; due?: string };
 export type ProposalKind = "reel" | "carousel" | "text";
 export type Proposal = {
   id: string; ideaId: string; kind: ProposalKind; label: string; face: boolean; networks: Network[];

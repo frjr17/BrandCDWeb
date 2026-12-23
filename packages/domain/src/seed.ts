@@ -78,9 +78,9 @@ export const MEMBERS: Member[] = [
 ];
 
 export const IDEAS: Idea[] = [
-  { id: "i1", brandId: "legality", title: "Visa de Pensionado: 3 mitos", source: "ai-client-questions", note: "Asked again and again on WhatsApp this month" },
-  { id: "i2", brandId: "legality", title: "¿Puedo invertir en Panamá sin vivir aquí?", source: "you", note: "Voice note · 0:48" },
-  { id: "i3", brandId: "legality", title: "3 errores al abrir una sociedad anónima", source: "ai-evergreen", note: "Fits your Corporate services pillar" },
+  { id: "i1", brandId: "legality", title: "Visa de Pensionado: 3 mitos", source: "ai-client-questions", note: "Asked again and again on WhatsApp this month", status: "in_production", ownerId: "m2", due: "2026-12-18" },
+  { id: "i2", brandId: "legality", title: "¿Puedo invertir en Panamá sin vivir aquí?", source: "you", note: "Voice note · 0:48", status: "proposed", ownerId: "m1", due: "2026-12-20" },
+  { id: "i3", brandId: "legality", title: "3 errores al abrir una sociedad anónima", source: "ai-evergreen", note: "Fits your Corporate services pillar", status: "proposed", ownerId: "m2", due: "2026-12-23" },
   { id: "i4", brandId: "legality", title: "Detrás de cámaras: cómo preparamos un expediente", source: "you", note: "Raw footage uploaded · 4 clips" },
   { id: "i5", brandId: "pocketledger", title: "Why your “emergency fund” keeps getting spent", source: "ai-evergreen", note: "Restarts the feed after 9 quiet days" },
   { id: "i6", brandId: "pocketledger", title: "Receipts: the 10-second habit", source: "ai-evergreen", note: "Short face-less reel" },

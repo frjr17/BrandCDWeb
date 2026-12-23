@@ -132,5 +132,17 @@
     "Idea de ejemplo de la IA: el mito del mes"
   ],
   "aiProposalsReady": "Propuestas listas. Revisamos cada una contra las reglas de la marca.",
-  "needsFix": "Rompe una regla de la marca"
+  "needsFix": "Rompe una regla de la marca",
+  "viewLabel": "Vista",
+  "views": {
+    "list": "Lista",
+    "board": "Tablero"
+  },
+  "status": {
+    "new": "Nueva",
+    "proposed": "Propuestas listas",
+    "in_production": "En producción"
+  },
+  "noOwner": "Sin responsable",
+  "due": "Vence {date}"
 }

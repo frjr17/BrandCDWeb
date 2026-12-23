@@ -1,6 +1,6 @@
 "use client";
 import { useState } from "react";
-import { useTranslations } from "next-intl";
+import { useFormatter, useTranslations } from "next-intl";
 import { PROPOSALS, type Idea, type Network, type Proposal } from "@brandcd/domain";
 import { useAi } from "@/lib/ai-client";
 import { useCurrentBrand, useData, useRepo, useWorkspace } from "@/lib/providers";
@@ -8,6 +8,7 @@ import { Button, Card, Chip, Input, Label, LinkButton, PageHeader, Pill, cx } fr
 
 type Filter = "all" | "you" | "ai" | "saved";
 const FILTERS: Filter[] = ["all", "you", "ai", "saved"];
+const STATUSES = ["new", "proposed", "in_production"] as const;
 type Shown = Omit<Proposal, "id" | "ideaId"> & { id: string; seeded: boolean; blocked?: boolean };
 type AiProposalOut = { kind: Proposal["kind"]; title: string; hook: string; description: string; face: boolean; shotList?: string; blocked: boolean };
 type T = ReturnType<typeof useTranslations>;
@@ -49,10 +50,12 @@ export function IdeasScreen() {
   const ai = useAi();
   const [busy, setBusy] = useState(false);
   const [aiProps, setAiProps] = useState<Record<string, Shown[]>>({});
-  const { ideas } = useData();
+  const { ideas, members } = useData();
+  const fmt = useFormatter();
   const brand = useCurrentBrand();
   const { look, setLook } = useWorkspace();
   const [filter, setFilter] = useState<Filter>("all");
+  const [view, setView] = useState<"list" | "board">("list");
   const [selected, setSelected] = useState<string | null>(null);
   const [variant, setVariant] = useState(0);
   const [draft, setDraft] = useState("");
@@ -102,6 +105,14 @@ export function IdeasScreen() {
     setStatus(t("aiProposalsReady"));
   };
   const pick = (id: string) => { setSelected(id); setVariant(0); };
+  const ownerName = (id?: string) => members.find((m) => m.id === id)?.name;
+  const meta = (i: Idea) => (
+    <span className="flex flex-wrap gap-x-2 text-[11px] text-muted">
+      <span className={(i.status ?? "new") === "in_production" ? "text-ok" : undefined}>{t(`status.${i.status ?? "new"}`)}</span>
+      {i.ownerId ? <span>· {ownerName(i.ownerId) ?? ""}</span> : <span>· {t("noOwner")}</span>}
+      {i.due ? <span>· {t("due", { date: fmt.dateTime(new Date(`${i.due}T12:00:00`), { month: "short", day: "numeric" }) })}</span> : null}
+    </span>
+  );
   const note = (i: Idea) => (i.note === "Just added" ? (i.source === "you" ? t("justAdded") : t("mockNote")) : i.note);
 
   return (
@@ -129,8 +140,26 @@ export function IdeasScreen() {
             <div className="flex items-baseline justify-between"><h2 id="inbox-h" className="m-0 text-base">{t("inbox")}</h2><span className="text-xs text-muted">{t("count", { count: mine.length })}</span></div>
             <div role="group" aria-label={t("filtersLabel")} className="flex flex-wrap gap-1.5">
               {FILTERS.map((f) => <Chip key={f} active={filter === f} onClick={() => setFilter(f)}>{t(`filters.${f}`)}</Chip>)}
+              <span className="ml-auto flex gap-1.5" role="group" aria-label={t("viewLabel")}>
+                {(["list", "board"] as const).map((v) => <Chip key={v} active={view === v} onClick={() => setView(v)}>{t(`views.${v}`)}</Chip>)}
+              </span>
             </div>
-            {shown.length === 0 ? <p className="m-0 text-sm text-muted">{t("noMatch")}</p> : shown.map((i) => {
+            {view === "board" ? (
+              <div className="grid grid-cols-[repeat(auto-fit,minmax(150px,1fr))] gap-2">
+                {STATUSES.map((st) => (
+                  <div key={st} className="flex flex-col gap-1.5 rounded-r border border-line bg-s1 p-2">
+                    <h3 className="m-0 px-1 py-1 text-xs font-semibold text-muted">{t(`status.${st}`)} · {shown.filter((i) => (i.status ?? "new") === st).length}</h3>
+                    {shown.filter((i) => (i.status ?? "new") === st).map((i) => (
+                      <button key={i.id} type="button" aria-pressed={current?.id === i.id} onClick={() => pick(i.id)}
+                        className={cx("flex min-h-11 cursor-pointer flex-col gap-1 rounded-rs border p-2.5 text-left font-[inherit] text-[13px] text-ink", current?.id === i.id ? "border-accent bg-soft" : "border-line bg-bg")}>
+                        <span className="font-semibold">{i.title}</span>
+                        {meta(i)}
+                      </button>
+                    ))}
+                  </div>
+                ))}
+              </div>
+            ) : shown.length === 0 ? <p className="m-0 text-sm text-muted">{t("noMatch")}</p> : shown.map((i) => {
               const on = current?.id === i.id;
               return (
                 <div key={i.id} className="flex items-stretch gap-1.5">
@@ -139,6 +168,7 @@ export function IdeasScreen() {
                     <span className={cx("text-[11px] font-bold tracking-[0.06em]", on ? "text-accent" : "text-muted")}>{t(`source.${i.source}`)}</span>
                     <span className="font-semibold">{i.title}</span>
                     <span className="text-xs text-muted">{note(i)}</span>
+                    {meta(i)}
                   </button>
                   <button type="button" aria-pressed={!!i.saved} aria-label={t(i.saved ? "unsave" : "save")} title={t(i.saved ? "unsave" : "save")} onClick={() => repo.toggleSaved(i.id)}
                     className={cx("grid min-h-11 min-w-11 cursor-pointer place-items-center rounded-r border border-line bg-s1", i.saved ? "text-accent" : "text-muted")}>
