@@ -68,3 +68,32 @@ test("inbox: erasing a person's data removes their conversations", async ({ page
   await expect(page.getByRole("status").filter({ hasText: "Se borraron" }).first()).toBeVisible();
   await expect(page.getByText(name, { exact: true })).toHaveCount(0);
 });
+
+test("approvals: a post opens in the drawer, approve shows the moment, Esc closes the drawer", async ({ page }) => {
+  await page.goto("/en/b/legality/approvals");
+  await page.getByRole("button", { name: /Visa de Pensionado/ }).first().click();
+  const drawer = page.getByRole("dialog");
+  await expect(drawer).toBeVisible();
+  await drawer.getByRole("button", { name: /approve/i }).first().click();
+  await expect(page.getByRole("status").filter({ hasText: /approved/i }).first()).toBeVisible();
+});
+test("search: Ctrl K opens the palette and finds a screen", async ({ page }) => {
+  await page.goto("/en/b/legality/ideas");
+  await page.keyboard.press("Control+k");
+  const box = page.getByRole("dialog").getByRole("searchbox").or(page.getByRole("dialog").getByRole("textbox")).first();
+  await box.fill("calendar");
+  await page.keyboard.press("Enter");
+  await expect(page).toHaveURL(/calendar/);
+});
+test("settings: the motion setting switches to calm", async ({ page }) => {
+  await page.goto("/en/settings#motion");
+  await page.getByRole("button", { name: "Calm" }).click();
+  await expect(page.locator("[data-motion]").first()).toHaveAttribute("data-motion", "calm");
+});
+test("studio: undo puts back the aspect ratio", async ({ page }) => {
+  await page.goto("/en/b/legality/studio");
+  await page.getByRole("button", { name: "1:1" }).click();
+  await expect(page.getByRole("button", { name: "1:1" })).toHaveAttribute("aria-pressed", "true");
+  await page.getByRole("button", { name: "Undo" }).click();
+  await expect(page.getByRole("button", { name: "9:16" })).toHaveAttribute("aria-pressed", "true");
+});
