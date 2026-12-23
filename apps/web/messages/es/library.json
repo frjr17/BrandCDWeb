@@ -1,0 +1,50 @@
+{
+  "kicker": "{brand} · Biblioteca · {count} archivos",
+  "title": "Todo lo que esta marca puede publicar",
+  "importDrive": "Importar desde Google Drive",
+  "importNote": "La importación desde Drive llega con la conexión real de almacenamiento. Por ahora, sube desde tu computadora.",
+  "upload": "Subir",
+  "uploadNote": "Hoy se sube desde Studio; la Biblioteca usará el mismo almacenamiento cuando esté conectado.",
+  "emptyTitle": "Aún no hay archivos",
+  "emptyBody": "Sube una vez el material, las fotos y los logos. La IA elige de aquí cuando edita.",
+  "type": "Tipo",
+  "kinds": {
+    "all": "Todo",
+    "video": "Video",
+    "photo": "Foto",
+    "logo": "Logo",
+    "template": "Plantilla",
+    "music": "Música"
+  },
+  "searchLabel": "Busca por lo que contiene",
+  "searchPlaceholder": "Por ejemplo: abogada en la oficina",
+  "noMatch": "Nada coincide con estos filtros.",
+  "rights": {
+    "owned": "Propio",
+    "licensed": "Con licencia",
+    "cleared": "Autorizado para uso comercial"
+  },
+  "licensedUntil": "Con licencia hasta {date}",
+  "details": "Detalles del archivo",
+  "fields": {
+    "type": "Tipo",
+    "rights": "Derechos",
+    "person": "Persona en cámara",
+    "used": "Usado en",
+    "tags": "Etiquetas",
+    "source": "Origen"
+  },
+  "consentYes": "Consentimiento registrado",
+  "consentNone": "Nadie en cámara",
+  "usedIn": "{count, plural, =0 {Aún sin usar} one {# publicación} other {# publicaciones}}",
+  "sources": {
+    "record": "Grabadora del teléfono",
+    "upload": "Subida",
+    "stock": "Licencia de stock",
+    "brand-kit": "Kit de marca",
+    "library": "Biblioteca de música"
+  },
+  "useInStudio": "Usar en Studio",
+  "download": "Descargar",
+  "downloadNote": "{name}: las descargas vienen del almacenamiento cuando esté conectado."
+}

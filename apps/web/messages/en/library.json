@@ -1,0 +1,50 @@
+{
+  "kicker": "{brand} · Library · {count} files",
+  "title": "Everything this brand can post with",
+  "importDrive": "Import from Google Drive",
+  "importNote": "Drive import arrives with the real storage connection. For now, upload from your computer.",
+  "upload": "Upload",
+  "uploadNote": "Upload works in Studio today; the Library upload uses the same storage once it's connected.",
+  "emptyTitle": "No files yet",
+  "emptyBody": "Upload footage, photos and logos once. The AI picks from here when it edits.",
+  "type": "Type",
+  "kinds": {
+    "all": "All",
+    "video": "Video",
+    "photo": "Photo",
+    "logo": "Logo",
+    "template": "Template",
+    "music": "Music"
+  },
+  "searchLabel": "Search by what's in it",
+  "searchPlaceholder": "For example: attorney at the office",
+  "noMatch": "Nothing matches these filters.",
+  "rights": {
+    "owned": "Owned",
+    "licensed": "Licensed",
+    "cleared": "Cleared for business use"
+  },
+  "licensedUntil": "Licensed until {date}",
+  "details": "File details",
+  "fields": {
+    "type": "Type",
+    "rights": "Rights",
+    "person": "Person on camera",
+    "used": "Used in",
+    "tags": "Tags",
+    "source": "Came from"
+  },
+  "consentYes": "Consent on file",
+  "consentNone": "Nobody on camera",
+  "usedIn": "{count, plural, =0 {Not used yet} one {# post} other {# posts}}",
+  "sources": {
+    "record": "Phone recorder",
+    "upload": "Upload",
+    "stock": "Stock licence",
+    "brand-kit": "Brand kit",
+    "library": "Music library"
+  },
+  "useInStudio": "Use in Studio",
+  "download": "Download",
+  "downloadNote": "{name}: downloads come from storage once it's connected."
+}

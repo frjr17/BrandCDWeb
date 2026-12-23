@@ -57,3 +57,21 @@ export const STUDIO = {
 
 /** Week of Dec 21-27, 2026 (Mon-Sun) used by the Calendar. */
 export const CALENDAR_WEEK_START = "2026-12-21";
+
+/** Library (canvas 12-23-2026): every asset a brand can post with, its rights and where it was used. */
+export type AssetKind = "video" | "photo" | "logo" | "template" | "music";
+export type Asset = {
+  id: string; brandId: string; name: string; kind: AssetKind; length?: string;
+  rights: "owned" | "licensed" | "cleared"; expires?: string; consent?: boolean;
+  usedIn: number; tags: string[]; source: string;
+};
+export const LIBRARY: Asset[] = [
+  { id: "a1", brandId: "legality", name: "Toma a cámara", kind: "video", length: "2:14", rights: "owned", consent: true, usedIn: 2, tags: ["abogada", "oficina", "a cámara"], source: "record" },
+  { id: "a2", brandId: "legality", name: "Oficina, recepción", kind: "photo", rights: "owned", usedIn: 5, tags: ["oficina"], source: "upload" },
+  { id: "a3", brandId: "legality", name: "Pareja jubilada, playa", kind: "photo", rights: "licensed", expires: "2027-01-15", usedIn: 1, tags: ["jubilados", "playa"], source: "stock" },
+  { id: "a4", brandId: "legality", name: "Portada de carrusel", kind: "template", rights: "owned", usedIn: 11, tags: ["plantilla"], source: "brand-kit" },
+  { id: "a5", brandId: "legality", name: "B-roll skyline", kind: "video", length: "0:41", rights: "owned", usedIn: 0, tags: ["ciudad"], source: "upload" },
+  { id: "a6", brandId: "legality", name: "Equipo 2026", kind: "photo", rights: "owned", consent: true, usedIn: 3, tags: ["equipo"], source: "upload" },
+  { id: "a7", brandId: "legality", name: "Logo plata", kind: "logo", rights: "owned", usedIn: 24, tags: ["logo"], source: "brand-kit" },
+  { id: "a8", brandId: "legality", name: "Piano tranquilo", kind: "music", length: "0:30", rights: "cleared", usedIn: 4, tags: ["música"], source: "library" },
+];
