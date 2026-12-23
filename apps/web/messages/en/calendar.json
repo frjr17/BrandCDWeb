@@ -91,5 +91,6 @@
   "linkExpired": "expired",
   "linkRevoke": "Revoke",
   "linksNone": "No links yet.",
-  "approveByClient": "Only the approver can approve. Share a link from “Approver links”."
+  "approveByClient": "Only the approver can approve. Share a link from “Approver links”.",
+  "timeZone": "Times in Panamá (GMT−5)"
 }

@@ -74,8 +74,9 @@ export function CalendarScreen() {
     const k = tone(p.state);
     return (
       <div key={p.id} className={cx("flex flex-col gap-0.5 rounded-rs p-2 text-xs", k === "accent" ? "border border-accent bg-soft" : "bg-s2")}>
-        <span className="text-muted"><span aria-hidden className={cx("mr-1.5 inline-block size-[7px] rounded-full", dot[k])} />{time(p)} · {nets(p)}<span className="sr-only"> · {t(`state.${p.state}`)}</span></span>
+        <span className="text-muted">{time(p)} · {nets(p)}</span>
         <span className="font-semibold">{p.title}</span>
+        <span className={cx("text-[11px]", k === "accent" ? "text-accent" : k === "ok" ? "text-ok" : k === "warn" ? "text-warn" : "text-muted")}><span aria-hidden className={cx("mr-1.5 inline-block size-[7px] rounded-full", dot[k])} />{t(`state.${p.state}`)}</span>
       </div>
     );
   };
@@ -162,6 +163,7 @@ export function CalendarScreen() {
               <Button aria-label={t(view === "month" ? "nextMonth" : "nextWeek")} className="min-w-11 px-0" onClick={() => move(1)}><svg aria-hidden width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"><path d="m9 6 6 6-6 6" /></svg></Button>
             </>}
             {view === "list" && <h2 className="m-0 text-base">{t("views.list")}</h2>}
+            <span className="text-xs text-muted">{t("timeZone")}</span>
             <span className="ml-auto flex gap-3.5 text-xs text-muted">
               {(["ok", "accent", "muted"] as const).map((k) => <span key={k}><span aria-hidden className={cx("mr-1.5 inline-block size-2 rounded-full", dot[k])} />{t(`legend.${k}`)}</span>)}
             </span>
