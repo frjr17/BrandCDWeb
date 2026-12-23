@@ -260,7 +260,7 @@ Last updated 12-23-2026. Details of what was and was not verified: `docs/VALIDAT
 ### 7.1 How to try the 12-23-2026 update
 
 1. Run `npm install`, then `npm run dev -w @brandcd/web`.
-2. Open `/es/b/legality/approvals`. Click a post, then "Aprobar + programar" to see the approved moment.
+2. Open `/es/b/legality/approvals`. Click a post, then "Aprobar y programar" to see the approved moment.
 3. Press Ctrl K anywhere and type "calendar" to jump there.
 4. Open `/es/settings#motion` and switch between Intenso and Tranquilo.
 5. Open `/es/b/legality/studio`, change the ratio to 1:1, then press Ctrl Z.
