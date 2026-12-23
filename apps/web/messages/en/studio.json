@@ -28,7 +28,8 @@
       "lightPulse": "Light pulse"
     },
     "trackNote": "−18 dB under the voice",
-    "selected": "Selected"
+    "selected": "Selected",
+    "transcript": "Transcript"
   },
   "preview": {
     "label": "Preview",
@@ -148,5 +149,25 @@
     "working": "Exporting…",
     "done": "Done: {path}",
     "error": "Could not export: {error}"
-  }
+  },
+  "undo": "Undo",
+  "redo": "Redo",
+  "undoKeys": "Undo (Ctrl Z)",
+  "redoKeys": "Redo (Ctrl Shift Z)",
+  "transcriptNote": "Choose a line to jump to it. Editing words changes the captions.",
+  "cut": {
+    "label": "Show",
+    "ai": "AI cut",
+    "raw": "Raw footage",
+    "rawTag": "Raw footage · no AI edits"
+  },
+  "transitions": {
+    "label": "Transitions between cuts",
+    "slash": "Slash",
+    "cut": "Cut",
+    "zoom": "Zoom",
+    "whip": "Whip",
+    "fade": "Fade"
+  },
+  "exportNote": "Exports an MP4 at {width}×{height}, {fps} fps, with captions burned in. The AI label is set in Publish."
 }

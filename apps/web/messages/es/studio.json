@@ -28,7 +28,8 @@
       "lightPulse": "Pulso ligero"
     },
     "trackNote": "−18 dB bajo la voz",
-    "selected": "Elegida"
+    "selected": "Elegida",
+    "transcript": "Transcripción"
   },
   "preview": {
     "label": "Vista previa",
@@ -148,5 +149,25 @@
     "working": "Exportando…",
     "done": "Listo: {path}",
     "error": "No se pudo exportar: {error}"
-  }
+  },
+  "undo": "Deshacer",
+  "redo": "Rehacer",
+  "undoKeys": "Deshacer (Ctrl Z)",
+  "redoKeys": "Rehacer (Ctrl Mayús Z)",
+  "transcriptNote": "Elige una línea para ir a ella. Editar las palabras cambia los subtítulos.",
+  "cut": {
+    "label": "Mostrar",
+    "ai": "Corte de la IA",
+    "raw": "Material sin editar",
+    "rawTag": "Material sin editar · sin cambios de la IA"
+  },
+  "transitions": {
+    "label": "Transiciones entre cortes",
+    "slash": "Barra",
+    "cut": "Corte",
+    "zoom": "Zoom",
+    "whip": "Barrido",
+    "fade": "Fundido"
+  },
+  "exportNote": "Exporta un MP4 de {width}×{height}, {fps} fps, con subtítulos integrados. La etiqueta de IA se define en Publicar."
 }

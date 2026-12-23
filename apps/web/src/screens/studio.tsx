@@ -6,7 +6,7 @@ import { STUDIO } from "@brandcd/domain";
 import { DesktopRender } from "@/components/desktop-render";
 import { StudioJob } from "@/components/studio-job";
 import { useStudioCloud } from "@/lib/studio-cloud";
-import { useCurrentBrand } from "@/lib/providers";
+import { useBoldMotion, useCurrentBrand } from "@/lib/providers";
 import { ASPECT_RATIO, clampTime, formatClock, itemPercent, itemsOf, seekFromClick, timelineToEdl, type Aspect } from "@/lib/edl";
 import { Button, Card, Chip, Input, Label, LinkButton, PageHeader, Textarea, cx } from "@/components/ui";
 
@@ -17,7 +17,9 @@ const PRESETS = [{ k: "clean", pacing: 62 }, { k: "fast", pacing: 85 }, { k: "do
 const STEPS = ["transcribed", "silences", "broll", "outro"] as const;
 const TRACKS = ["calmPiano", "softStrings", "lightPulse"] as const;
 const TICKS = [0, 10, 20, 30, 45];
-type Tab = "footage" | "brand" | "music";
+type Tab = "footage" | "brand" | "music" | "transcript";
+const TRANSITIONS = ["slash", "cut", "zoom", "whip", "fade"] as const;
+type Snap = { preset: (typeof PRESETS)[number]["k"]; pacing: number; aspect: Aspect; track: (typeof TRACKS)[number]; transition: (typeof TRANSITIONS)[number] };
 
 export function StudioScreen() {
   const cloud = useStudioCloud(useParams<{ brand?: string }>()?.brand ?? "legality");
@@ -36,6 +38,42 @@ export function StudioScreen() {
   const nowRef = useRef(12);
   const [preset, setPreset] = useState<(typeof PRESETS)[number]["k"]>("clean");
   const [pacing, setPacing] = useState(62);
+  const [transition, setTransition] = useState<Snap["transition"]>("slash");
+  const [cut, setCut] = useState<"ai" | "raw">("ai");
+  const bold = useBoldMotion();
+  // Undo/redo over the edit settings: each change records a snapshot; undo and redo restore one.
+  const [hist, setHist] = useState<{ list: Snap[]; pos: number }>({ list: [{ preset: "clean", pacing: 62, aspect: "9:16", track: "calmPiano", transition: "slash" }], pos: 0 });
+  const restore = (s: Snap) => { setPreset(s.preset); setPacing(s.pacing); setAspect(s.aspect); setTrack(s.track); setTransition(s.transition); };
+  const change = (patch: Partial<Snap>) => {
+    const { list, pos } = hist;
+    const top = list[pos]!;
+    const next = { ...top, ...patch };
+    // dragging the pacing slider replaces its own last step instead of adding one per tick
+    const prev = list[pos - 1];
+    const onlyPacing = Object.keys(patch).length === 1 && "pacing" in patch && !!prev && prev.pacing !== top.pacing
+      && JSON.stringify({ ...prev, pacing: 0 }) === JSON.stringify({ ...top, pacing: 0 });
+    const nextList = [...list.slice(0, onlyPacing ? pos : pos + 1), next].slice(-50);
+    setHist({ list: nextList, pos: nextList.length - 1 });
+    restore(next);
+  };
+  const canUndo = hist.pos > 0;
+  const canRedo = hist.pos < hist.list.length - 1;
+  const undo = () => { if (canUndo) { restore(hist.list[hist.pos - 1]!); setHist({ ...hist, pos: hist.pos - 1 }); } };
+  const redo = () => { if (canRedo) { restore(hist.list[hist.pos + 1]!); setHist({ ...hist, pos: hist.pos + 1 }); } };
+  useEffect(() => {
+    const onKey = (e: globalThis.KeyboardEvent) => {
+      const el = e.target as HTMLElement | null;
+      if (!(e.ctrlKey || e.metaKey) || e.key.toLowerCase() !== "z" || el?.closest("input[type=text], textarea, [contenteditable]")) return;
+      e.preventDefault();
+      const to = hist.pos + (e.shiftKey ? 1 : -1);
+      const snap = hist.list[to];
+      if (!snap) return;
+      setPreset(snap.preset); setPacing(snap.pacing); setAspect(snap.aspect); setTrack(snap.track); setTransition(snap.transition);
+      setHist({ ...hist, pos: to });
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [hist]);
   const [ask, setAsk] = useState(() => t("ai.askDefault"));
   const [job, setJob] = useState<{ status: "idle" | "working" | "done"; step: number }>({ status: "idle", step: 0 });
 
@@ -82,7 +120,7 @@ export function StudioScreen() {
   const playheadPct = (now / DURATION) * 100;
   const working = job.status === "working";
   const barPct = job.status === "done" ? 100 : job.status === "idle" ? 0 : Math.round(((job.step + 0.5) / STEPS.length) * 100);
-  const tabs: Tab[] = ["footage", "brand", "music"];
+  const tabs: Tab[] = ["footage", "transcript", "brand", "music"];
   const settings = [
     ["captions", t("ai.captionsValue")], ["silences", t("ai.silencesValue")], ["broll", t("ai.brollValue")],
     ["music", t("ai.musicValue", { track: t(`media.tracks.${track}`) })], ["outro", t("ai.outroValue")],
@@ -92,6 +130,12 @@ export function StudioScreen() {
     <>
       <PageHeader kicker={t("kicker")} title={t("title")}>
         <span className="text-[13px] text-muted">{t("saved")}</span>
+        <Button aria-label={t("undo")} title={t("undoKeys")} disabled={!canUndo} onClick={undo} className="min-w-11 px-0">
+          <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"><path d="M9 14 4 9l5-5" /><path d="M4 9h11a5 5 0 0 1 0 10h-3" /></svg>
+        </Button>
+        <Button aria-label={t("redo")} title={t("redoKeys")} disabled={!canRedo} onClick={redo} className="min-w-11 px-0">
+          <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"><path d="m15 14 5-5-5-5" /><path d="M20 9H9a5 5 0 0 0 0 10h3" /></svg>
+        </Button>
         <LinkButton href={`/b/${brandId}/publish`}>{t("previewNetworks")}</LinkButton>
         <LinkButton href={`/b/${brandId}/calendar`} variant="primary">{t("sendApproval")}</LinkButton>
       </PageHeader>
@@ -117,6 +161,20 @@ export function StudioScreen() {
                 <span className="flex flex-col"><span className="font-semibold">{c.name}</span><span className="text-xs text-muted">{t(`media.used.${c.id}`)}</span></span>
               </div>
             ))}
+            {tab === "transcript" && (
+              <ol className="m-0 flex list-none flex-col gap-1 p-0">
+                {videoItems.map((it, i) => (
+                  <li key={it.id}>
+                    <button type="button" onClick={() => seek(it.start)} aria-current={seg === i ? "true" : undefined}
+                      className={cx("flex min-h-11 w-full gap-2.5 rounded-rs px-2 py-1.5 text-left text-[13px]", seg === i ? "bg-soft" : "hover:bg-s2")}>
+                      <span className="w-10 flex-none font-mono text-xs text-muted">{formatClock(it.start)}</span>
+                      <span>{t.rich(`preview.segments.${i}.caption`, { hl: (c) => <strong>{c}</strong> })}</span>
+                    </button>
+                  </li>
+                ))}
+                <li className="pt-1 text-xs text-muted">{t("transcriptNote")}</li>
+              </ol>
+            )}
             {tab === "brand" && (
               <>
                 <div className="flex items-center gap-2.5">
@@ -136,7 +194,7 @@ export function StudioScreen() {
               </>
             )}
             {tab === "music" && TRACKS.map((k) => (
-              <button key={k} type="button" aria-pressed={track === k} onClick={() => setTrack(k)}
+              <button key={k} type="button" aria-pressed={track === k} onClick={() => change({ track: k })}
                 className={cx("flex min-h-11 items-center justify-between gap-2 rounded-rs border px-3 py-2 text-left", track === k ? "border-accent bg-soft" : "border-line")}>
                 <span className="flex flex-col"><span className="font-semibold">{t(`media.tracks.${k}`)}</span><span className="text-xs text-muted">{t("media.trackNote")}</span></span>
                 {track === k && <span className="text-xs font-semibold text-accent">{t("media.selected")}</span>}
@@ -163,12 +221,15 @@ export function StudioScreen() {
         </Card>
 
         <section aria-label={t("preview.label")} className="flex min-w-0 flex-[1_1_330px] flex-col items-center gap-3">
+          <div role="group" aria-label={t("cut.label")} className="flex gap-1.5">
+            {(["ai", "raw"] as const).map((k) => <Chip key={k} active={cut === k} onClick={() => setCut(k)}>{t(`cut.${k}`)}</Chip>)}
+          </div>
           <div className="relative w-full overflow-hidden rounded-r border border-line bg-s2" style={{ aspectRatio: ASPECT_RATIO[aspect], maxWidth: FRAME_WIDTH[aspect] }} data-aspect={aspect}>
             <div data-picture-slot className="absolute inset-0 grid place-items-center bg-s2 text-[13px] text-muted">{t("preview.picture")}</div>
-            <div className="absolute inset-x-4 top-5 rounded-rs bg-bg/70 px-2.5 py-2 text-center text-[13px] font-semibold text-ink">{t(`preview.segments.${seg}.tag`)}</div>
-            <div className="absolute inset-x-[18px] bottom-[88px] text-center text-2xl font-bold leading-[1.15] text-ink [text-shadow:0_2px_6px_rgba(0,0,0,0.6)]">
+            <div className="absolute inset-x-4 top-5 rounded-rs bg-bg/70 px-2.5 py-2 text-center text-[13px] font-semibold text-ink">{cut === "raw" ? t("cut.rawTag") : t(`preview.segments.${seg}.tag`)}</div>
+            {cut === "ai" && <div className="absolute inset-x-[18px] bottom-[88px] text-center text-2xl font-bold leading-[1.15] text-ink [text-shadow:0_2px_6px_rgba(0,0,0,0.6)]">
               {t.rich(`preview.segments.${seg}.caption`, { hl: (c) => <span className="rounded bg-accent px-1.5 text-on [text-shadow:none]">{c}</span> })}
-            </div>
+            </div>}
           </div>
           <div className="flex flex-wrap items-center justify-center gap-3 text-[13px] text-muted">
             <button type="button" aria-label={playing ? t("preview.pause") : t("preview.play")} onClick={togglePlay} className="grid size-11 place-items-center rounded-full border-0 bg-ink text-bg">
@@ -181,7 +242,7 @@ export function StudioScreen() {
             <span aria-hidden="true">{t("preview.time", { now: formatClock(now), total: formatClock(DURATION) })}</span>
             <div role="group" aria-label={t("preview.aspect")} className="flex gap-1">
               {ASPECTS.map((a) => (
-                <button key={a} type="button" aria-pressed={aspect === a} onClick={() => setAspect(a)}
+                <button key={a} type="button" aria-pressed={aspect === a} onClick={() => change({ aspect: a })}
                   className={cx("min-h-11 min-w-11 rounded-rs px-2", aspect === a ? "bg-line text-ink" : "text-muted")}>{a}</button>
               ))}
             </div>
@@ -192,7 +253,7 @@ export function StudioScreen() {
           <h2 className="m-0 text-base">{t("ai.title")}</h2>
           <div role="group" aria-label={t("ai.presets")} className="flex flex-wrap gap-1.5">
             {PRESETS.map((p) => (
-              <Chip key={p.k} active={preset === p.k} onClick={() => { setPreset(p.k); setPacing(p.pacing); }}>{t(`ai.preset.${p.k}`)}</Chip>
+              <Chip key={p.k} active={preset === p.k} onClick={() => change({ preset: p.k, pacing: p.pacing })}>{t(`ai.preset.${p.k}`)}</Chip>
             ))}
           </div>
           <div className="flex flex-col gap-2.5 text-[13px]">
@@ -201,7 +262,22 @@ export function StudioScreen() {
             ))}
             <div className="flex flex-col gap-1.5">
               <div className="flex justify-between gap-2"><Label htmlFor="pacing">{t("ai.pacing")}</Label><span>{t("ai.pacingValue", { value: pacing })}</span></div>
-              <Input id="pacing" type="range" min={0} max={100} value={pacing} onChange={(e) => setPacing(Number(e.target.value))} className="accent-[var(--bd-accent)] border-0 bg-transparent px-0" />
+              <Input id="pacing" type="range" min={0} max={100} value={pacing} onChange={(e) => change({ pacing: Number(e.target.value) })} className="accent-[var(--bd-accent)] border-0 bg-transparent px-0" />
+            </div>
+          </div>
+          <div className="flex flex-col gap-2">
+            <span className="text-[13px] text-muted">{t("transitions.label")}</span>
+            <div role="group" aria-label={t("transitions.label")} className="grid grid-cols-5 gap-1.5">
+              {TRANSITIONS.map((k) => (
+                <button key={k} type="button" aria-pressed={transition === k} onClick={() => change({ transition: k })}
+                  className={cx("flex min-h-11 flex-col items-stretch gap-1 rounded-rs border p-1 text-[11px]", transition === k ? "border-accent text-ink" : "border-line text-muted")}>
+                  <span aria-hidden="true" className="relative block h-8 overflow-hidden rounded-[4px] bg-s2">
+                    <span className={cx("absolute inset-0 bg-soft", bold && transition === k && `t-${k}`)} />
+                    {k === "slash" && <span className={cx("absolute inset-y-0 left-0 w-1/3 bg-accent", bold && transition === k ? "t-slash-band" : "hidden")} />}
+                  </span>
+                  {t(`transitions.${k}`)}
+                </button>
+              ))}
             </div>
           </div>
           <Label htmlFor="ask" className="text-[13px]">{t("ai.askLabel")}</Label>
@@ -214,6 +290,7 @@ export function StudioScreen() {
               setLiveMsg(""); void cloud.startAutoEdit({ clip, aspect, maxSec: 45, lang: brand?.contentLanguage ?? "es" });
             }}>{working ? t("ai.recutting") : t("ai.recut")}</Button>
           {liveMsg && <p role="alert" className="m-0 text-sm text-warn">{liveMsg}</p>}
+          <p className="m-0 text-xs text-muted">{t("exportNote", { width: edl.width, height: edl.height, fps: edl.fps })}</p>
           <DesktopRender edl={cloud.job?.status === "done" && cloud.job.type === "autoedit" && cloud.job.result?.edl ? cloud.job.result.edl : edl} title={brand?.name ?? "reel"} />
           {cloud.live && <StudioJob job={cloud.job} clips={cloud.clips} onRender={cloud.startRender} getUrl={cloud.url} />}
           <div aria-live="polite">
