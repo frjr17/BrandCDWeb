@@ -85,8 +85,8 @@ export function ReportsScreen() {
               </tr></thead>
               <tbody>
                 {COMPETITORS.map((c) => (
-                  <tr key={c.id} className={cx("border-t border-line", c.id === "self" && "font-semibold")}>
-                    <th scope="row" className="py-2.5 text-left font-[inherit]">{c.id === "self" ? brand.name : c.name}</th>
+                  <tr key={c.id} className="border-t border-line">
+                    <th scope="row" className={cx("py-2.5 text-left", c.id === "self" ? "font-semibold" : "font-normal")}>{c.id === "self" ? brand.name : c.name}</th>
                     <td className={c.growth >= 0 ? "text-ok" : "text-danger"}>{c.growth > 0 ? "+" : ""}{c.growth}%</td>
                     <td>{f.number(c.perWeek)}</td>
                     <td>{f.number(c.engagement / 100, { style: "percent", maximumFractionDigits: 1 })}</td>
