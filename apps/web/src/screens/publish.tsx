@@ -4,7 +4,7 @@ import { useSearchParams } from "next/navigation";
 import { useFormatter, useTranslations } from "next-intl";
 import { SAVED_SETS, canPublish, checkText, detectClaims, type Network, type Post } from "@brandcd/domain";
 import { useAi } from "@/lib/ai-client";
-import { Button, Card, Chip, Label, Input, LinkButton, PageHeader, Textarea, cx } from "@/components/ui";
+import { Button, Card, Chip, Label, Toggle, Input, LinkButton, PageHeader, Textarea, cx } from "@/components/ui";
 import { useCurrentBrand, useData, useRepo } from "@/lib/providers";
 
 type Log = "live" | "processing" | "failed";
@@ -142,10 +142,7 @@ export function PublishScreen() {
             <Input id="fc" value={post.firstComment ?? ""} onChange={(e) => patch({ firstComment: e.target.value })} />
             <Label htmlFor="alt">{t("altText")}</Label>
             <Input id="alt" value={post.altText ?? ""} onChange={(e) => patch({ altText: e.target.value })} />
-            <label className="flex min-h-11 cursor-pointer items-center justify-between gap-3 text-[13px]">
-              <span>{t("aiLabel")}<br /><span className="text-xs text-muted">{t("aiLabelHint")}</span></span>
-              <input type="checkbox" role="switch" checked={aiLabel} onChange={(e) => setAiLabel(e.target.checked)} className="size-5 accent-[var(--bd-accent)]" />
-            </label>
+            <Toggle label={t("aiLabel")} hint={t("aiLabelHint")} checked={aiLabel} onChange={setAiLabel} />
             <div className="flex flex-col gap-1 text-[13px]">
               <span className="text-muted">{t("trackedLink")}</span>
               <code className="break-all rounded-rs bg-bg px-2 py-1.5 text-xs">{`?utm_source=${net}&utm_medium=social&utm_campaign=${post.id}`}</code>

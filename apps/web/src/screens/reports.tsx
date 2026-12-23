@@ -3,7 +3,7 @@ import { useMemo, useState, type CSSProperties } from "react";
 import { useFormatter, useTranslations } from "next-intl";
 import { COMPETITORS, INSIGHTS } from "@brandcd/domain";
 import { deriveTheme, toCssVars } from "@brandcd/tokens";
-import { Button, PageHeader, cx } from "@/components/ui";
+import { Button, PageHeader, Toggle, cx } from "@/components/ui";
 import { Reveal } from "@/components/motion";
 import { useCurrentBrand, useData } from "@/lib/providers";
 
@@ -38,10 +38,7 @@ export function ReportsScreen() {
         <Reveal index={0} as="section" label={t("sectionsTitle")} className="flex min-w-0 flex-[1_1_220px] flex-col gap-1 rounded-r border border-line bg-s1 p-4 text-[13px]" >
           <h2 className="m-0 mb-1 text-base">{t("sectionsTitle")}</h2>
           {SECTIONS.map((s) => (
-            <label key={s} className="flex min-h-11 cursor-pointer items-center gap-3">
-              <input type="checkbox" checked={on[s]} onChange={(e) => setOn({ ...on, [s]: e.target.checked })} className="size-[18px] accent-[var(--bd-accent)]" />
-              {t(`sections.${s}`)}
-            </label>
+            <Toggle key={s} kind="check" label={t(`sections.${s}`)} checked={on[s]} onChange={(v) => setOn({ ...on, [s]: v })} />
           ))}
           <dl className="m-0 mt-2 grid grid-cols-[auto_1fr] gap-x-3 gap-y-2 border-t border-line pt-3">
             <dt className="text-muted">{t("look")}</dt><dd className="m-0 text-right">{t("lookValue", { brand: brand.name })}</dd>

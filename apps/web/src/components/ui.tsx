@@ -46,3 +46,24 @@ export function PageHeader({ kicker, title, children }: { kicker: ReactNode; tit
     </header>
   );
 }
+
+/** A labelled switch or checkbox. The whole row is the 44 px target; the native input stays for keyboard and screen readers. */
+export function Toggle({ label, hint, checked, onChange, kind = "switch", className }: {
+  label: ReactNode; hint?: ReactNode; checked: boolean; onChange: (v: boolean) => void; kind?: "switch" | "check"; className?: string;
+}) {
+  const ring = "peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-accent";
+  return (
+    <label className={cx("relative flex min-h-11 cursor-pointer items-center gap-3 text-[13px]", kind === "switch" ? "justify-between" : "justify-start", className)}>
+      <input type="checkbox" role={kind === "switch" ? "switch" : undefined} checked={checked} onChange={(e) => onChange(e.target.checked)} className="peer sr-only" />
+      {kind === "check" && (
+        <span aria-hidden="true" className={cx("order-first grid size-5 flex-none place-items-center rounded-[4px] border border-line text-on peer-checked:border-accent peer-checked:bg-accent", ring)}>
+          {checked ? <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3"><path d="m5 12 5 5 9-10" /></svg> : null}
+        </span>
+      )}
+      <span className={cx("flex flex-col", kind === "check" && "order-2")}>{label}{hint ? <span className="text-xs text-muted">{hint}</span> : null}</span>
+      {kind === "switch" && (
+        <span aria-hidden="true" className={cx("relative h-6 w-10 flex-none rounded-full bg-line transition-colors after:absolute after:left-0.5 after:top-0.5 after:size-5 after:rounded-full after:bg-ink after:transition-transform peer-checked:bg-accent peer-checked:after:translate-x-4 order-3", ring)} />
+      )}
+    </label>
+  );
+}

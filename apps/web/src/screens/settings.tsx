@@ -1,7 +1,7 @@
 "use client";
 import { useState, type ReactNode } from "react";
 import { useTranslations } from "next-intl";
-import { Button, Chip, PageHeader, cx } from "@/components/ui";
+import { Button, Chip, PageHeader, Toggle, cx } from "@/components/ui";
 import { TeamCard } from "@/components/team-card";
 import { useData, useWorkspace, type Motion } from "@/lib/providers";
 
@@ -25,14 +25,6 @@ function Section({ id, title, children }: { id: string; title: string; children:
   );
 }
 
-function Toggle({ label, on, onChange }: { label: string; on: boolean; onChange: (v: boolean) => void }) {
-  return (
-    <label className="flex min-h-11 cursor-pointer items-center justify-between gap-4 text-[13px]">
-      <span>{label}</span>
-      <input type="checkbox" role="switch" checked={on} onChange={(e) => onChange(e.target.checked)} className="size-5 accent-[var(--bd-accent)]" />
-    </label>
-  );
-}
 
 export function SettingsScreen() {
   const t = useTranslations("settings");
@@ -97,14 +89,14 @@ export function SettingsScreen() {
           <Section id="approval" title={t("nav.approval")}>
             <p className="m-0 text-[13px] text-muted">{t("approvalBody")}</p>
             {(["internal", "check", "client"] as const).map((k) => (
-              <Toggle key={k} label={t(`steps.${k}`)} on={steps[k]} onChange={(v) => setSteps({ ...steps, [k]: v })} />
+              <Toggle key={k} label={t(`steps.${k}`)} checked={steps[k]} onChange={(v) => setSteps({ ...steps, [k]: v })} />
             ))}
             <p className="m-0 text-xs text-muted">{t("approvalRule")}</p>
           </Section>
 
           <Section id="ai" title={t("nav.ai")}>
-            <Toggle label={t("aiLabel")} on={ai.label} onChange={(v) => setAi({ ...ai, label: v })} />
-            <Toggle label={t("aiConsent")} on={ai.consent} onChange={(v) => setAi({ ...ai, consent: v })} />
+            <Toggle label={t("aiLabel")} checked={ai.label} onChange={(v) => setAi({ ...ai, label: v })} />
+            <Toggle label={t("aiConsent")} checked={ai.consent} onChange={(v) => setAi({ ...ai, consent: v })} />
           </Section>
 
           <Section id="privacy" title={t("nav.privacy")}>
@@ -121,7 +113,7 @@ export function SettingsScreen() {
 
           <Section id="notify" title={t("nav.notify")}>
             {(["approvals", "expired", "trends", "digest"] as const).map((k) => (
-              <Toggle key={k} label={t(`notify.${k}`)} on={notify[k]} onChange={(v) => setNotify({ ...notify, [k]: v })} />
+              <Toggle key={k} label={t(`notify.${k}`)} checked={notify[k]} onChange={(v) => setNotify({ ...notify, [k]: v })} />
             ))}
           </Section>
 
