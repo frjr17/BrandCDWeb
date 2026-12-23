@@ -1,0 +1,24 @@
+{
+  "kicker": "Today · Phone",
+  "title": "{count, plural, =0 {Nothing needs you} one {# thing needs you} other {# things need you}}",
+  "needs": "Needs you",
+  "allClear": "All clear. Nothing waits on you right now.",
+  "tag": {
+    "changes": "Client asked for changes",
+    "check": "Waiting for the Approver's check",
+    "expired": "Sign-in expired",
+    "lead": "Possible client in the inbox"
+  },
+  "expiredText": "Reconnect {brand}'s account",
+  "goingOut": "Going out today",
+  "nothingToday": "Nothing is scheduled for today.",
+  "tabs": "Main sections",
+  "tab": {
+    "today": "Today",
+    "approvals": "Approvals",
+    "create": "Create",
+    "inbox": "Inbox",
+    "more": "More"
+  },
+  "nextUp": "Next going out"
+}

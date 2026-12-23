@@ -1,0 +1,24 @@
+{
+  "kicker": "Hoy · Teléfono",
+  "title": "{count, plural, =0 {Nada te necesita} one {# cosa te necesita} other {# cosas te necesitan}}",
+  "needs": "Te necesita",
+  "allClear": "Todo al día. Nada espera por ti ahora.",
+  "tag": {
+    "changes": "El cliente pidió cambios",
+    "check": "Esperando la revisión del Aprobador",
+    "expired": "Sesión vencida",
+    "lead": "Posible cliente en la bandeja"
+  },
+  "expiredText": "Vuelve a conectar la cuenta de {brand}",
+  "goingOut": "Sale hoy",
+  "nothingToday": "No hay nada programado para hoy.",
+  "tabs": "Secciones principales",
+  "tab": {
+    "today": "Hoy",
+    "approvals": "Aprobaciones",
+    "create": "Crear",
+    "inbox": "Bandeja",
+    "more": "Más"
+  },
+  "nextUp": "Lo próximo que sale"
+}
