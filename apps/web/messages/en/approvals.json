@@ -1,0 +1,65 @@
+{
+  "kicker": "{brand} · Approvals · Steps: internal → check → client",
+  "title": "Every post, every step, one board",
+  "remind": "Remind waiting approvers",
+  "reminded": "Reminder noted. Email reminders arrive in a later phase.",
+  "col": {
+    "draft": "Draft",
+    "check": "Check before the client",
+    "client": "Client",
+    "changes": "Changes asked",
+    "scheduled": "Approved and scheduled"
+  },
+  "empty": "Nothing here.",
+  "noDate": "No date",
+  "kind": {
+    "reel": "Reel",
+    "carousel": "Carousel",
+    "text": "Text post",
+    "story": "Story",
+    "card": "Card"
+  },
+  "state": {
+    "draft": "Draft",
+    "needs_check": "Waiting for the check",
+    "ready_for_client": "Waiting for the client",
+    "changes_requested": "Changes asked",
+    "approved": "Approved",
+    "scheduled": "Scheduled",
+    "publishing": "Publishing",
+    "published": "Published",
+    "failed": "Failed",
+    "on_hold": "On hold"
+  },
+  "stepsNote": "Nothing is published without the client's current approval. Editing an approved post sends it back to draft.",
+  "detail": "Post detail: {title}",
+  "steps": {
+    "internal": "Internal review",
+    "check": "Ask Approver to check",
+    "client": "Client"
+  },
+  "stepState": {
+    "done": "Done",
+    "now": "Waiting",
+    "changes": "Changes asked",
+    "todo": "Not yet"
+  },
+  "comments": "Comments",
+  "atSec": "at {time}",
+  "commentLabel": "Add a comment",
+  "commentPlaceholder": "Reply or leave a note…",
+  "send": "Send",
+  "you": "You",
+  "activity": "Last edit {edited} · Last approval {approved}",
+  "sendCheck": "Send to check",
+  "sentCheck": "Sent to the check before the client.",
+  "sendClient": "Send to the client",
+  "sentClient": "Sent to the client for approval.",
+  "clientApproves": "Only the client approves. They get a link on their phone.",
+  "approve": "Approve + schedule",
+  "requestChanges": "Request changes",
+  "changesMsg": "Changes requested.",
+  "newVersion": "Make a new version in Studio",
+  "preview": "Preview per network",
+  "momentTitle": "Approved and scheduled"
+}

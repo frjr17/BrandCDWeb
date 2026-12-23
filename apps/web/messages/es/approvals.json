@@ -1,0 +1,65 @@
+{
+  "kicker": "{brand} · Aprobaciones · Pasos: interno → revisión → cliente",
+  "title": "Cada publicación, cada paso, un tablero",
+  "remind": "Recordar a quienes deben aprobar",
+  "reminded": "Recordatorio anotado. Los recordatorios por correo llegan en una fase posterior.",
+  "col": {
+    "draft": "Borrador",
+    "check": "Revisión antes del cliente",
+    "client": "Cliente",
+    "changes": "Piden cambios",
+    "scheduled": "Aprobado y programado"
+  },
+  "empty": "Nada aquí.",
+  "noDate": "Sin fecha",
+  "kind": {
+    "reel": "Reel",
+    "carousel": "Carrusel",
+    "text": "Texto",
+    "story": "Historia",
+    "card": "Tarjeta"
+  },
+  "state": {
+    "draft": "Borrador",
+    "needs_check": "Esperando la revisión",
+    "ready_for_client": "Esperando al cliente",
+    "changes_requested": "Piden cambios",
+    "approved": "Aprobado",
+    "scheduled": "Programado",
+    "publishing": "Publicando",
+    "published": "Publicado",
+    "failed": "Falló",
+    "on_hold": "En pausa"
+  },
+  "stepsNote": "Nada se publica sin la aprobación vigente del cliente. Editar una publicación aprobada la regresa a borrador.",
+  "detail": "Detalle de la publicación: {title}",
+  "steps": {
+    "internal": "Revisión interna",
+    "check": "Pedir al aprobador que revise",
+    "client": "Cliente"
+  },
+  "stepState": {
+    "done": "Listo",
+    "now": "En espera",
+    "changes": "Piden cambios",
+    "todo": "Aún no"
+  },
+  "comments": "Comentarios",
+  "atSec": "en {time}",
+  "commentLabel": "Agregar un comentario",
+  "commentPlaceholder": "Responde o deja una nota…",
+  "send": "Enviar",
+  "you": "Tú",
+  "activity": "Última edición {edited} · Última aprobación {approved}",
+  "sendCheck": "Enviar a revisión",
+  "sentCheck": "Enviado a la revisión antes del cliente.",
+  "sendClient": "Enviar al cliente",
+  "sentClient": "Enviado al cliente para aprobar.",
+  "clientApproves": "Solo el cliente aprueba. Recibe un enlace en su teléfono.",
+  "approve": "Aprobar y programar",
+  "requestChanges": "Pedir cambios",
+  "changesMsg": "Cambios solicitados.",
+  "newVersion": "Crear una nueva versión en Studio",
+  "preview": "Vista previa por red",
+  "momentTitle": "Aprobado y programado"
+}
