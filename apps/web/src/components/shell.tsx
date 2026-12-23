@@ -160,7 +160,6 @@ function CommandPalette({ open, onClose }: { open: boolean; onClose: () => void 
   const input = useRef<HTMLInputElement>(null);
   useEffect(() => {
     if (!open) return;
-    setQ("");
     input.current?.focus();
     const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") onClose(); };
     window.addEventListener("keydown", onKey);
@@ -288,7 +287,7 @@ export function AppShell({ children }: { children: ReactNode }) {
           <main id="main" key={pathname} className="bd-enter bd-route box-border flex min-w-0 flex-col gap-6 px-10 pb-12 pt-8 max-sm:px-4">{children}</main>
         </div>
       </div>
-      <CommandPalette open={search} onClose={() => setSearch(false)} />
+      <CommandPalette key={search ? "open" : "closed"} open={search} onClose={() => setSearch(false)} />
     </div>
   );
 }

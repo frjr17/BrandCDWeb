@@ -75,9 +75,9 @@ export function RouteWipe({ routeKey }: { routeKey: string }) {
   useEffect(() => {
     if (first.current) { first.current = false; return; }
     if (!bold) return;
-    setRun((n) => n + 1);
-    const id = window.setTimeout(() => setRun(0), 760);
-    return () => window.clearTimeout(id);
+    const start = window.setTimeout(() => setRun((n) => n + 1), 0);
+    const end = window.setTimeout(() => setRun(0), 760);
+    return () => { window.clearTimeout(start); window.clearTimeout(end); };
   }, [routeKey, bold]);
   if (!run) return null;
   return <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-30 overflow-hidden"><div key={run} className="bd-wipe-band absolute -inset-y-[10%] left-0 w-3/5 bg-accent" /></div>;

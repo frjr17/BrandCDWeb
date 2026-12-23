@@ -57,14 +57,18 @@ export function useBoldMotion(): boolean {
  * so the skeletons can be seen against the in-memory repo. Returns true when section `index` may show.
  */
 export function useSectionReady(index: number): boolean {
-  const [ready, setReady] = useState(true);
+  const demo = useSyncExternalStore(
+    () => () => {},
+    () => new URLSearchParams(window.location.search).get("loading") === "demo",
+    () => false,
+  );
+  const [done, setDone] = useState(false);
   useEffect(() => {
-    if (new URLSearchParams(window.location.search).get("loading") !== "demo") return;
-    setReady(false);
-    const id = window.setTimeout(() => setReady(true), 350 + index * 280 + (index % 3) * 120);
+    if (!demo) return;
+    const id = window.setTimeout(() => setDone(true), 350 + index * 280 + (index % 3) * 120);
     return () => window.clearTimeout(id);
-  }, [index]);
-  return ready;
+  }, [demo, index]);
+  return !demo || done;
 }
 
 /** Applies the active brand's tokens as CSS variables to everything inside. */
