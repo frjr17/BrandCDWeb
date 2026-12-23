@@ -1,8 +1,77 @@
 {
   "signOut": "Cerrar sesión",
-  "skip": "Saltar al contenido", "main": "Principal", "allBrands": "Todas las marcas", "switchBrand": "Cambiar de marca",
-  "connected": "Cuentas conectadas", "language": "Idioma",
-  "nav": { "home": "Inicio", "pulse": "Pulse", "ideas": "Ideas", "plan": "Plan", "studio": "Studio", "calendar": "Calendario", "inbox": "Bandeja", "insights": "Métricas", "brand-kit": "Kit de marca" },
-  "networks": { "instagram": "Instagram", "tiktok": "TikTok", "linkedin": "LinkedIn", "facebook": "Facebook" },
-  "common": { "sampleData": "Datos de ejemplo", "cancel": "Cancelar", "save": "Guardar", "close": "Cerrar" }
+  "skip": "Saltar al contenido",
+  "main": "Principal",
+  "allBrands": "Todas las marcas",
+  "switchBrand": "Cambiar de marca",
+  "connected": "Cuentas conectadas",
+  "language": "Idioma",
+  "nav": {
+    "home": "Inicio",
+    "pulse": "Pulse",
+    "ideas": "Ideas",
+    "plan": "Plan de contenido",
+    "studio": "Studio",
+    "calendar": "Calendario",
+    "inbox": "Bandeja",
+    "insights": "Métricas",
+    "brand-kit": "Kit de marca",
+    "library": "Biblioteca",
+    "approvals": "Aprobaciones",
+    "reports": "Informes",
+    "settings": "Ajustes"
+  },
+  "networks": {
+    "instagram": "Instagram",
+    "tiktok": "TikTok",
+    "linkedin": "LinkedIn",
+    "facebook": "Facebook"
+  },
+  "common": {
+    "sampleData": "Datos de ejemplo",
+    "cancel": "Cancelar",
+    "save": "Guardar",
+    "close": "Cerrar"
+  },
+  "groups": {
+    "plan": "Planear",
+    "create": "Crear",
+    "publish": "Publicar",
+    "engage": "Conversar",
+    "measure": "Medir",
+    "brand": "Marca"
+  },
+  "groupsSearch": {
+    "posts": "Publicaciones",
+    "ideas": "Ideas",
+    "inbox": "Bandeja",
+    "pulse": "Pulse",
+    "screens": "Pantallas"
+  },
+  "loading": "Cargando",
+  "create": "Crear",
+  "help": "Ayuda y atajos",
+  "account": "Tu cuenta",
+  "search": "Buscar",
+  "searchPlaceholder": "Busca publicaciones, ideas, personas…",
+  "searchHint": "Enter abre el primer resultado · Esc cierra",
+  "noResults": "No hay coincidencias. Prueba otra palabra.",
+  "screen": "Pantalla",
+  "badge": "{count} pendientes",
+  "notifications": "Notificaciones, {count} nuevas",
+  "notificationsTitle": "Notificaciones · {count}",
+  "notifyEmpty": "Estás al día.",
+  "notifySettings": "Ajustes de notificaciones",
+  "notify": {
+    "needsYou": "TE NECESITA",
+    "failed": "FALLÓ",
+    "waiting": "ESPERANDO AL CLIENTE",
+    "lead": "POSIBLE CLIENTE",
+    "pulse": "PULSE",
+    "changes": "Piden cambios en «{title}»",
+    "expired": "{brand}: venció la conexión de una cuenta",
+    "waitingClient": "«{title}» espera al cliente",
+    "leadText": "{person} preguntó algo de posible cliente",
+    "pulseText": "{title} sube rápido (encaje {fit})"
+  }
 }

@@ -1,8 +1,77 @@
 {
   "signOut": "Sign out",
-  "skip": "Skip to content", "main": "Main", "allBrands": "All brands", "switchBrand": "Switch brand",
-  "connected": "Connected accounts", "language": "Language",
-  "nav": { "home": "Home", "pulse": "Pulse", "ideas": "Ideas", "plan": "Plan", "studio": "Studio", "calendar": "Calendar", "inbox": "Inbox", "insights": "Insights", "brand-kit": "Brand kit" },
-  "networks": { "instagram": "Instagram", "tiktok": "TikTok", "linkedin": "LinkedIn", "facebook": "Facebook" },
-  "common": { "sampleData": "Sample data", "cancel": "Cancel", "save": "Save", "close": "Close" }
+  "skip": "Skip to content",
+  "main": "Main",
+  "allBrands": "All brands",
+  "switchBrand": "Switch brand",
+  "connected": "Connected accounts",
+  "language": "Language",
+  "nav": {
+    "home": "Home",
+    "pulse": "Pulse",
+    "ideas": "Ideas",
+    "plan": "Content plan",
+    "studio": "Studio",
+    "calendar": "Calendar",
+    "inbox": "Inbox",
+    "insights": "Insights",
+    "brand-kit": "Brand kit",
+    "library": "Library",
+    "approvals": "Approvals",
+    "reports": "Reports",
+    "settings": "Settings"
+  },
+  "networks": {
+    "instagram": "Instagram",
+    "tiktok": "TikTok",
+    "linkedin": "LinkedIn",
+    "facebook": "Facebook"
+  },
+  "common": {
+    "sampleData": "Sample data",
+    "cancel": "Cancel",
+    "save": "Save",
+    "close": "Close"
+  },
+  "groups": {
+    "plan": "Plan",
+    "create": "Create",
+    "publish": "Publish",
+    "engage": "Engage",
+    "measure": "Measure",
+    "brand": "Brand"
+  },
+  "groupsSearch": {
+    "posts": "Posts",
+    "ideas": "Ideas",
+    "inbox": "Inbox",
+    "pulse": "Pulse",
+    "screens": "Screens"
+  },
+  "loading": "Loading",
+  "create": "Create",
+  "help": "Help and shortcuts",
+  "account": "Your account",
+  "search": "Search",
+  "searchPlaceholder": "Search posts, ideas, people…",
+  "searchHint": "Enter opens the first result · Esc closes",
+  "noResults": "Nothing matches. Try another word.",
+  "screen": "Screen",
+  "badge": "{count} waiting",
+  "notifications": "Notifications, {count} new",
+  "notificationsTitle": "Notifications · {count}",
+  "notifyEmpty": "You're all caught up.",
+  "notifySettings": "Notification settings",
+  "notify": {
+    "needsYou": "NEEDS YOU",
+    "failed": "FAILED",
+    "waiting": "WAITING ON THE CLIENT",
+    "lead": "POSSIBLE CLIENT",
+    "pulse": "PULSE",
+    "changes": "Changes asked on “{title}”",
+    "expired": "{brand}: an account connection expired",
+    "waitingClient": "“{title}” is waiting for the client",
+    "leadText": "{person} asked something a client would ask",
+    "pulseText": "{title} is rising fast (fit {fit})"
+  }
 }
